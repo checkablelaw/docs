@@ -33,9 +33,9 @@ You don't have to implement a standard to use it. These tools run the checks for
 |---|---|
 | [Checkable CLI](https://github.com/checkablelaw/cli) | Checks law, registers and seals from your terminal with one command, `check` |
 | [VCRS for PHP](https://github.com/checkablelaw/vcrs-php) | Validates a claimant register from PHP |
-| [VLRS check](https://github.com/checkablelaw/vlrs-check) | Checks in GitHub Actions that a project's `formalisation.json` and fault rows match the shared format. A fault row is one entry that describes a possible problem with a reference |
+| [VLRS check](https://github.com/checkablelaw/actions/tree/main/vlrs-check) | Checks in GitHub Actions that a project's `formalisation.json` and fault rows match the shared format. A fault row is one entry that describes a possible problem with a reference |
 
-Checkable CLI and VCRS for PHP are pre-releases.
+Checkable CLI and VCRS for PHP are pre-releases. VLRS check is in alpha and has no release yet.
 
 If you would rather write your own, each standard publishes test vectors: cases with the answer an implementation must give.
 

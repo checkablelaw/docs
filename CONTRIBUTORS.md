@@ -17,7 +17,7 @@ The guides repeat short parts of these works. Each part keeps the licence of the
 | [SEAL](https://github.com/checkablelaw/seal) | A few phrases from its specification | CC BY 4.0 |
 | [Checkable CLI](https://github.com/checkablelaw/cli) | Its messages, and the commands that install it | Apache 2.0 |
 | [VCRS for PHP](https://github.com/checkablelaw/vcrs-php) | Its class names and results | Apache 2.0 |
-| [VLRS check](https://github.com/checkablelaw/vlrs-check) | Its example workflow and its report | Apache 2.0 |
+| [VLRS check](https://github.com/checkablelaw/actions/tree/main/vlrs-check) | Its example workflow and its report | Apache 2.0 |
 | Basiswettenbestand, the Dutch register of legislation | Identifiers, file addresses and a few words of law | CC0 1.0 |
 
 The pages follow the shape of [Laravel's documentation](https://github.com/laravel/docs). None of their text was copied from it.
