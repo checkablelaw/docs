@@ -1,0 +1,107 @@
+# VLRS check
+
+- [Introduction](#introduction)
+- [Adding the workflow](#adding-the-workflow)
+- [Failing the build](#failing-the-build)
+- [Choosing the folder](#choosing-the-folder)
+- [Running it locally](#running-it-locally)
+- [Using your own fault file](#using-your-own-fault-file)
+- [Next steps](#next-steps)
+
+## Introduction
+
+[VLRS check](https://github.com/checkablelaw/vlrs-check) is a GitHub Action for projects that report faults in legal references. On every push it reads your `formalisation.json` and your fault rows and tells you whether they still match the format VLRS shares with other projects.
+
+It looks for mistakes that slip in while a project grows: an id used twice, a date that doesn't exist, a row without a source, or a summary whose counts no longer equal the rows. It needs no token, and by default it opens no connection.
+
+> [!NOTE]
+> VLRS check reads the format of your rows. To compare a citation with the publisher's file, use [`check law`](checking-law.md).
+
+## Adding the workflow
+
+To use the action, add this file to your repository as `.github/workflows/vlrs-check.yml`:
+
+```yaml
+name: VLRS check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: checkablelaw/vlrs-check@be459023704067d0cae0be2eec525b05720079c3
+```
+
+Both actions are pinned to a commit, so a later change to either one can't alter your build without your review. VLRS check has no tagged release yet.
+
+After the next push, open the run on GitHub. The job summary holds a table with each check, how many values it tested and how many issues it found.
+
+## Failing the build
+
+By default the action reports issues and lets the build pass, so you can add it to a project that still has some. Once your rows are clean, set `fail-on` to `issues` to keep them that way:
+
+```yaml
+      - uses: checkablelaw/vlrs-check@be459023704067d0cae0be2eec525b05720079c3
+        with:
+          fail-on: issues
+```
+
+## Choosing the folder
+
+The action looks in the root of your repository, in a folder named `vlrs` and one folder down from the root. If your files live somewhere else, name the folder with `path`:
+
+```yaml
+      - uses: checkablelaw/vlrs-check@be459023704067d0cae0be2eec525b05720079c3
+        with:
+          path: research/results-2026
+```
+
+[The action's README](https://github.com/checkablelaw/vlrs-check#options) lists the other options and the limits on file size and number of rows.
+
+## Running it locally
+
+You can run the same check before you push. It's one Python file with no dependencies. Clone the action, and clone the VLRS repository for an example to check:
+
+```sh
+git clone --depth 1 https://github.com/checkablelaw/vlrs-check
+git clone --depth 1 https://github.com/checkablelaw/vlrs
+```
+
+Then set `VC_PATH` to the folder you want to check:
+
+```sh
+VC_PATH=vlrs/runs/nl python3 -I -B vlrs-check/vlrs_check.py
+```
+
+The report opens with the files it found, followed by the table you see on GitHub:
+
+```text
+## VLRS check: `nl`
+
+- formalisation.json: jurisdiction 'NL', as_of '2026-12-09', as_known_on '2026-12-09'
+- results/faults.csv: 933 rows, results/faults.jsonl: 933 rows; totals count results/faults.jsonl
+
+| Check | Tested | Issues |
+|---|---:|---:|
+| formalisation.json parses | 1 | 0 |
+| formalisation.json dates are real days | 4 | 0 |
+| faults.csv and faults.jsonl hold the same ids | 1 | 0 |
+```
+
+To get exit code 1 when there are issues, as `fail-on` does on GitHub, set `VC_FAIL_ON=issues` as well.
+
+## Using your own fault file
+
+If your project already keeps its faults in a format of its own, you don't have to rewrite them. The action's repository includes `adapt.py`, which reads a CSV, JSON or Markdown file and writes the shared format, following a map that says which of your columns fills which field.
+
+It comes with nine maps, made for existing projects, that you can copy from. [The README](https://github.com/checkablelaw/vlrs-check#adapt-your-own-fault-file) shows the command and explains how a map works.
+
+## Next steps
+
+Your rows now have the right format. To check the citations behind them, read [checking law](checking-law.md).
+
+---
+
+Checked on 22 December 2026 with `checkablelaw/vlrs-check` at commit `be45902` and `checkablelaw/vlrs` at commit `8bdc2ca`, run locally on macOS, Apple silicon.

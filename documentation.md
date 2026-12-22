@@ -2,6 +2,20 @@
     - [Introduction](introduction.md)
     - [Installation](installation.md)
     - [Your first check](first-check.md)
+- ## Core concepts
+    - [Citations and dates](citations-and-dates.md)
+    - [Fingerprints](fingerprints.md)
+    - [What a check proves](what-a-check-proves.md)
+- ## Checkable CLI
+    - [Checking law](checking-law.md)
+    - [Checking a register](checking-a-register.md)
+    - [Checking a seal](checking-a-seal.md)
+    - [Output and exit codes](output.md)
+- ## Other tools
+    - [VLRS check](vlrs-check.md)
+    - [VCRS for PHP](vcrs-for-php.md)
+- ## Standards
+    - [The standards](standards.md)
 - ## Contributing
     - [Contribution guide](https://github.com/checkablelaw/.github/blob/main/CONTRIBUTING.md)
     - [Governance](https://github.com/checkablelaw/.github/blob/main/GOVERNANCE.md)

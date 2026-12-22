@@ -1,0 +1,61 @@
+# The standards
+
+- [Introduction](#introduction)
+- [Choosing a standard](#choosing-a-standard)
+- [VLRS](#vlrs)
+- [VCRS](#vcrs)
+- [Seal](#seal)
+- [Versions and citing](#versions-and-citing)
+- [Building your own checker](#building-your-own-checker)
+
+## Introduction
+
+These docs explain how to use the standards. The standards themselves hold the rules, and where the two differ, the standard decides. This page helps you find the right text and the right version of it.
+
+## Choosing a standard
+
+| You want to | Use |
+|---|---|
+| Cite a law so that someone else can check it | [VLRS](#vlrs) |
+| Report that one provision refers to another that no longer exists | [VLRS](#vlrs) |
+| Show who stands behind a collective action | [VCRS](#vcrs) |
+| Show that a file existed no later than a certain time | [Seal](#seal) |
+
+VLRS and VCRS both rest on Seal for their fingerprints, so you use it even when you don't read it.
+
+## VLRS
+
+The Verified Legal Reference Standard covers citations of law and references between provisions. Start with [the core](https://vlrs.org/core), which is the same in every jurisdiction. An annex then maps it to one publisher's register. The Netherlands has [the first annex](https://github.com/checkablelaw/vlrs/blob/main/annexes/nl.md).
+
+The current release is 0.1.0-beta.1, and 0.1.0-beta.2 is open for comment. The source is in [checkablelaw/vlrs](https://github.com/checkablelaw/vlrs).
+
+## VCRS
+
+The Verified Claimant Register Standard covers the register of people behind a collective action. [The core](https://vcrs.org/core) sets how a record is graded, how coverage is measured and what an auditor checks. The annexes add what the law of one country requires.
+
+If you sit on the board of a representative organisation, [the self-assessment](https://github.com/checkablelaw/vcrs/blob/main/checklist/self-assessment.md) asks the same things as plain questions.
+
+The current release is 0.2.0-beta.1, and 0.2.0-beta.2 is open for comment. The source is in [checkablelaw/vcrs](https://github.com/checkablelaw/vcrs).
+
+## Seal
+
+Seal covers the fingerprint, the canonical form of JSON and the statement that names sealed files. [The specification](https://github.com/checkablelaw/seal/blob/main/SPEC.md) is short enough to read in one sitting. The current release is 1.0.
+
+## Versions and citing
+
+A released version never changes and keeps its own address, so you can cite it in a filing or a contract. A draft changes until its release. [VLRS](https://vlrs.org/versions) and [VCRS](https://vcrs.org/versions) each list their versions.
+
+Name the version, the core and the annex, with the address of that version:
+
+```text
+VLRS 0.1.0-beta.1, core and Annex NL, https://vlrs.org/v/0.1.0-beta.1
+```
+
+> [!NOTE]
+> A tool has its own version number. Run `check --supports` to see [which versions of the standards](installation.md#supported-versions) your copy checks against.
+
+## Building your own checker
+
+You don't need our tools to follow a standard. Each one publishes test vectors, which are cases with the answer an implementation must give. If your program gives every answer, it agrees with the standard on every case the vectors cover.
+
+You'll find them in the `vectors` folder of each repository. The text, the schemas and the vectors of all three standards are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
