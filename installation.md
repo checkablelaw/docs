@@ -1,62 +1,116 @@
 # Installation
 
-- [Installing Checkable CLI](#installing-checkable-cli)
-    - [Downloading a binary](#downloading-a-binary)
-    - [Verifying the download](#verifying-the-download)
-    - [Adding it to your path](#adding-it-to-your-path)
+- [What you need](#what-you-need)
+- [Downloading and verifying](#downloading-and-verifying)
+    - [macOS on Apple silicon](#macos-on-apple-silicon)
+    - [macOS on Intel](#macos-on-intel)
+    - [Linux on Intel or AMD](#linux-on-intel-or-amd)
+    - [Linux on Arm](#linux-on-arm)
+- [Adding it to your path](#adding-it-to-your-path)
 - [Building from source](#building-from-source)
 - [Supported versions](#supported-versions)
 - [Network use](#network-use)
 - [Next steps](#next-steps)
 
-## Installing Checkable CLI
-
 Checkable CLI gives you one command, `check`, which checks citations, registers and seals on your own machine. Release 0.1.0 runs on macOS and Linux. It has no Windows binary.
 
-### Downloading a binary
+## What you need
 
-First, find the file for your platform:
+You need `curl` and your system's CA certificates to download the binary, and Git to get the files for [your first check](first-check.md).
 
-| Platform | File |
+macOS comes with `curl` and the certificates. If `git --version` fails, install Git with Apple's command line tools:
+
+```sh
+xcode-select --install
+```
+
+A new Ubuntu or Debian system can lack all three. This installs them:
+
+```sh
+sudo apt-get update
+sudo apt-get install -y curl ca-certificates git
+```
+
+## Downloading and verifying
+
+Each platform has its own binary. To see which one you need, ask your system what it is:
+
+```sh
+uname -sm
+```
+
+| It prints | Go to |
 |---|---|
-| macOS on Apple silicon | `check-0.1.0-aarch64-apple-darwin` |
-| macOS on Intel | `check-0.1.0-x86_64-apple-darwin` |
-| Linux on x86_64 | `check-0.1.0-x86_64-unknown-linux-musl` |
-| Linux on arm64 | `check-0.1.0-aarch64-unknown-linux-musl` |
+| `Darwin arm64` | [macOS on Apple silicon](#macos-on-apple-silicon) |
+| `Darwin x86_64` | [macOS on Intel](#macos-on-intel) |
+| `Linux x86_64` | [Linux on Intel or AMD](#linux-on-intel-or-amd) |
+| `Linux aarch64` | [Linux on Arm](#linux-on-arm) |
 
-Then set `bin` to that file and download it, together with the fingerprints the release publishes:
+The commands for your platform download the binary with the fingerprints the release publishes, and compare the two. When they match, the last line is the file's name followed by `OK`.
+
+> [!WARNING]
+> If you see `FAILED` or no `OK`, don't run the binary. Delete it and download it again.
+
+### macOS on Apple silicon
+
+For a Mac with an M1 chip or later:
 
 ```sh
 bin=check-0.1.0-aarch64-apple-darwin
 release=https://github.com/checkablelaw/checkable-cli/releases/download/v0.1.0
 curl -fLO "$release/$bin" -fLO "$release/SHA256SUMS"
+grep "  $bin\$" SHA256SUMS | sed 's/^sha256://' | shasum -a 256 -c -
 ```
 
-### Verifying the download
+### macOS on Intel
 
-Before you run the binary, compare its fingerprint with the one the release lists:
+For a Mac with an Intel processor:
 
 ```sh
-want=$(grep "  $bin\$" SHA256SUMS | cut -d' ' -f1)
-got="sha256:$(shasum -a 256 "$bin" | cut -d' ' -f1)"
-[ "$got" = "$want" ] && echo "fingerprint matches" || echo "fingerprint differs"
+bin=check-0.1.0-x86_64-apple-darwin
+release=https://github.com/checkablelaw/checkable-cli/releases/download/v0.1.0
+curl -fLO "$release/$bin" -fLO "$release/SHA256SUMS"
+grep "  $bin\$" SHA256SUMS | sed 's/^sha256://' | shasum -a 256 -c -
 ```
 
-On Linux, use `sha256sum` in place of `shasum -a 256`.
+### Linux on Intel or AMD
 
-> [!WARNING]
-> If this prints `fingerprint differs`, don't run the binary. Delete it and download it again.
+For a computer or server with a 64-bit Intel or AMD processor:
 
-### Adding it to your path
+```sh
+bin=check-0.1.0-x86_64-unknown-linux-musl
+release=https://github.com/checkablelaw/checkable-cli/releases/download/v0.1.0
+curl -fLO "$release/$bin" -fLO "$release/SHA256SUMS"
+grep "  $bin\$" SHA256SUMS | sed 's/^sha256://' | sha256sum -c -
+```
 
-Once the fingerprint matches, install the binary as `check` in a folder on your path:
+### Linux on Arm
+
+For a computer or server with a 64-bit Arm processor:
+
+```sh
+bin=check-0.1.0-aarch64-unknown-linux-musl
+release=https://github.com/checkablelaw/checkable-cli/releases/download/v0.1.0
+curl -fLO "$release/$bin" -fLO "$release/SHA256SUMS"
+grep "  $bin\$" SHA256SUMS | sed 's/^sha256://' | sha256sum -c -
+```
+
+## Adding it to your path
+
+Once you see `OK`, install the binary as `check`. Run this in the same terminal, because it uses the `bin` you set there:
 
 ```sh
 mkdir -p ~/.local/bin
 install -m 755 "$bin" ~/.local/bin/check
+export PATH="$HOME/.local/bin:$PATH"
+check --version
 ```
 
-If your shell can't find `check` afterwards, add `export PATH="$HOME/.local/bin:$PATH"` to its profile and open a new terminal.
+```text
+check 0.1.0
+```
+
+You can use `check` in this terminal right away. To have it in every new one, add the `export` line to `~/.zshrc` on macOS or `~/.bashrc` on Ubuntu and Debian.
 
 ## Building from source
 
@@ -97,4 +151,4 @@ With `check` installed, [run your first check](first-check.md).
 
 ---
 
-Checked on 22 December 2026 with Checkable CLI 0.1.0 on macOS, Apple silicon.
+Checked on 22 December 2026 with Checkable CLI 0.1.0 on macOS 27 on Apple silicon and Ubuntu 24.04 on x86_64. The macOS file for Intel ran under Rosetta, and the Linux file for Arm in an emulator.

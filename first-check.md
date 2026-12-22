@@ -11,7 +11,7 @@
 
 Check a real citation of Dutch law, break it and watch the check fail. Then verify the same citation with standard commands, so you don't have to take our tool's word for it.
 
-Before you start, [install Checkable CLI](installation.md) and make sure you have Git.
+Before you start, [install Checkable CLI](installation.md) and make sure you have [Git](installation.md#what-you-need).
 
 ## Checking a citation
 
@@ -119,4 +119,4 @@ If you see `names 0.1.0-beta.2, not 0.1.0-beta.1` or `the keyword 'maxProperties
 
 ---
 
-Checked on 22 December 2026 with Checkable CLI 0.1.0 and `checkablelaw/vlrs` at commit `8bdc2ca`, on macOS, Apple silicon.
+Checked on 22 December 2026 with Checkable CLI 0.1.0 and `checkablelaw/vlrs` at commit `8bdc2ca`, on macOS, Apple silicon. The checks before "Verifying it without Checkable CLI" also ran on Ubuntu 24.04, x86_64.
