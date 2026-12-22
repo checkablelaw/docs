@@ -10,7 +10,7 @@
 
 ## Introduction
 
-These docs explain how to use the standards. The standards themselves hold the rules, and where the two differ, the standard decides. This page helps you find the right text and the right version of it.
+These docs explain how to use the standards. The rules are in the standards themselves, and where the two differ, the standard decides.
 
 ## Choosing a standard
 

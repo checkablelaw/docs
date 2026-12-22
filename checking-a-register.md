@@ -13,7 +13,7 @@
 
 A claimant register records the people who support or join a collective action. The `check register` command reads an export of that register and works out from the facts what [VCRS](https://vcrs.org) says about it: the grade of every record, the coverage of the class and the fingerprints that fix the register on a day.
 
-Your machine does all the work. The export stays where it is, and none of its records are sent anywhere.
+The check runs on your own machine and sends the export nowhere.
 
 ## Getting the example
 
@@ -96,13 +96,13 @@ The auditor's check, regeneration before each hearing and the representative's c
 
 ## Showing that a record is included
 
-A person in the register may want to know that their record was counted, and nobody else's data should be needed to show it. You can give them an inclusion proof for their record:
+If a person asks whether their record was in the register, you can show it without revealing anyone else's. Give them an inclusion proof for their record:
 
 ```sh
 check register proof vcrs/templates/register.json --records=vcrs/templates/records.csv --record=r-0001 > proof.json
 ```
 
-You also publish the manifest, which commits to the whole register without listing its records. Use `--json` here, because `verify` reads the JSON form:
+They also need the manifest, which commits to the whole register without listing its records. Use `--json` here, because `verify` reads the JSON form:
 
 ```sh
 check register manifest vcrs/templates/register.json --records=vcrs/templates/records.csv --json > manifest.json
@@ -120,6 +120,8 @@ check register verify proof.json --manifest=manifest.json
 ```
 
 The proof shows that the record was in the register when the manifest was fixed. The manifest's own timestamp shows when that was, and this command doesn't check it.
+
+A proof doesn't show that the record counts towards the coverage. Records at grade D have a proof too.
 
 ## Drafting a conformance statement
 

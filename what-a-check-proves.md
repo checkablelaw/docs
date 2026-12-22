@@ -2,14 +2,14 @@
 
 - [Introduction](#introduction)
 - [What each check covers](#what-each-check-covers)
-- [The label is yours to read](#the-label-is-yours-to-read)
+- [Labels are not checked](#labels-are-not-checked)
 - [Runs are checked for format](#runs-are-checked-for-format)
 - [Reporting a result](#reporting-a-result)
 - [Next steps](#next-steps)
 
 ## Introduction
 
-When `check` prints `ok`, it has compared something specific. This page says what that is for each kind of file, and what is left for you or for someone else to establish. Read it before you tell a client, a court or a colleague that something has been checked.
+When `check` prints `ok`, it has compared something specific, and what it compared depends on the kind of file. Know the difference before you tell a client, a court or a colleague that something has been checked.
 
 ## What each check covers
 
@@ -23,7 +23,7 @@ When `check` prints `ok`, it has compared something specific. This page says wha
 
 None of these checks gives a legal opinion. The publisher stays the authority on what the law says, and an auditor establishes what a register can claim.
 
-## The label is yours to read
+## Labels are not checked
 
 `check` compares fingerprints with bytes. The name of the article is a label beside them, and `check` doesn't compare it. To see this, change the article number in a valid citation. You need the [VLRS repository](https://github.com/checkablelaw/vlrs) for this:
 
@@ -48,7 +48,9 @@ The bytes are still those of article 119a. Reading them is the last step of the 
 A run can hold thousands of rows, and `check law` reads each one against its schema. It doesn't hash the publisher's files behind them. The same goes for a `.jsonl` file of references or fault rows.
 
 > [!WARNING]
-> A run that passes has the right shape. To check the bytes behind a row, check its citation or its reference in a file of its own.
+> A run still passes when a row states the wrong fingerprint.
+
+To check the bytes behind a reference in a run, copy its `source` to a file of its own. If the row doesn't say where the file came from, add the publisher's address as `publisher_url`. None of the rows in the VLRS repository's Dutch run has one. Then [check it as a citation](checking-law.md#checking-your-own-citation) with `--fetch`.
 
 ## Reporting a result
 
@@ -56,7 +58,7 @@ Say what you checked and with what. "Checked with Checkable CLI 0.1.0 against VL
 
 ## Next steps
 
-Put this into practice by [checking law](checking-law.md), [checking a register](checking-a-register.md) or [checking a seal](checking-a-seal.md).
+Continue with [checking law](checking-law.md), [checking a register](checking-a-register.md) or [checking a seal](checking-a-seal.md).
 
 ---
 

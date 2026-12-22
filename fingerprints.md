@@ -54,7 +54,7 @@ check seal fingerprint edited.txt
 sha256:90fcc0195f9e7e7bfcfac3fe390b03c98a08886d1d24f3df6d210a9351875c10
 ```
 
-The new fingerprint has nothing in common with the old one. It tells you that the file changed, and leaves you to find out where.
+One letter changed, and the two fingerprints look unrelated. They tell you that the files differ. To find out where, compare the files themselves.
 
 > [!NOTE]
 > Take the fingerprint of the file exactly as the publisher served it. If your editor changes a line ending or your parser rewrites the XML, you get another fingerprint for the same words.
@@ -89,9 +89,10 @@ check seal canonical two.json
 
 A matching fingerprint shows that two files are the same, byte for byte. It doesn't show who made the file, when it was made or whether its contents are true.
 
-Two of the standards build on that:
+Each standard adds something to it:
 
-- A VLRS citation adds where the file came from and which passage you mean, so a reader can fetch it and compare.
+- A VLRS citation says which law and which passage you mean, so a reader can get the publisher's file and compare.
+- A VCRS manifest has one fingerprint for a whole register, so a later change to any record shows.
 - A Seal statement can be stamped in time, which shows that the file existed no later than that moment.
 
 ## Next steps

@@ -12,7 +12,7 @@
 
 Laws change, and so do the files that publish them. A citation that names only an article leaves the reader guessing which text you read. VLRS citations close that gap by naming one version of the text, the bytes you read and the dates your answer depends on.
 
-This page explains those ideas. [VLRS](https://vlrs.org/core) holds the rules.
+The rules themselves are in [VLRS](https://vlrs.org/core).
 
 ## What a citation points at
 
@@ -31,7 +31,7 @@ The first four tell a person where to look. The last two let a program check tha
 
 ## The two dates
 
-A question about the law has two dates in it, even when only one is spoken. If someone asks what the law said on 1 March 2012, you also need to know whose view of the register to use: the one from that day, or the one after later corrections. A citation can state both:
+A question about what the law said involves two dates. If someone asks what the law said on 1 March 2012, you also need to know whose view of the register to use: the one from that day, or the one after later corrections. A citation can state both:
 
 - `as_of` is the day whose law you ask about.
 - `as_known_on` is the day whose view of the register you use.
@@ -45,7 +45,7 @@ The VLRS repository holds a real case in which the second date changes the answe
 | 2012-03-01 | 2012-03-01 | `2012-01-20_0` | `sha256:37e1a171...` |
 | 2012-03-01 | 2012-07-01 | `2012-01-20_1` | `sha256:07db21bd...` |
 
-Both versions apply from 20 January 2012. The publisher replaced the first with the second on 13 June 2012, so a reader in March and a reader in July got different files for the same day. In this case the words of the article stayed the same. Without the second date, you couldn't tell which file a citation meant.
+Both versions apply from 20 January 2012. The publisher replaced the first with the second on 13 June 2012, so a reader in March and a reader in July got different files for the same day. In this case the words of the article stayed the same. With only the first date, the question has two answers.
 
 To check both citations, clone the [VLRS repository](https://github.com/checkablelaw/vlrs) if you haven't already, and pass the case to `check law`:
 

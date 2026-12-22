@@ -11,7 +11,7 @@
 
 ## Introduction
 
-The `check law` command checks citations of law and references between provisions against [VLRS](https://vlrs.org). You give it one file or folder, and its first line says what it took that for.
+The `check law` command checks citations of law and references between provisions against [VLRS](https://vlrs.org). Give it one file or folder. The first line of the output says what `check` took it for.
 
 | You pass | `check law` checks |
 |---|---|
@@ -83,7 +83,7 @@ Laws refer to each other, and a reference can outlive the article it points at. 
 | `dangling` | No version held prints the target or marks it as ended |
 | `undetermined` | The versions held can't settle it, and the reference says why |
 
-The VLRS repository has a case for each. In this one, article 15.37 of the Environment and Planning Act, in force from 1 January 2024, refers to article 30a of the Code of Civil Procedure. The register stopped printing that article on 1 May 2023:
+The [VLRS repository](https://github.com/checkablelaw/vlrs) has a case for each, so clone it if you haven't already. In this one, article 15.37 of the Environment and Planning Act, in force from 1 January 2024, refers to article 30a of the Code of Civil Procedure. The register stopped printing that article on 1 May 2023:
 
 ```sh
 check law vlrs/releases/0.1.0-beta.1/vectors/nl/ended-before-source.json --cache vlrs/checker/cache
@@ -119,7 +119,7 @@ You get a line for each check and a total at the end:
 1104 row(s), 2063 check(s), 0 failure(s)
 ```
 
-When a row fails, its line starts with `FAIL` and names the file, the line number and the field. To see only those lines, filter the output:
+When a row fails, its line starts with `FAIL` and names the file and the line number. The field and the problem follow below it. To see only the failures, filter the output:
 
 ```sh
 check law vlrs/runs/nl | grep -A 3 '^FAIL'

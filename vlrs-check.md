@@ -100,7 +100,7 @@ It comes with nine maps, made for existing projects, that you can copy from. [Th
 
 ## Next steps
 
-Your rows now have the right format. To check the citations behind them, read [checking law](checking-law.md).
+To check the citations behind your rows, read [checking law](checking-law.md).
 
 ---
 

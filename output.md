@@ -24,7 +24,7 @@ Every command ends with one of three codes:
 | 1 | A check failed |
 | 2 | `check` couldn't run, for example because a file is missing or an option is unknown |
 
-Treat 1 and 2 differently. Code 1 tells you something about the file. Code 2 tells you that nothing was checked:
+Treat 1 and 2 differently. With code 1, read the output to see which check failed. With code 2, nothing was checked. This script tells the three codes apart:
 
 ```sh
 citation=vlrs/releases/0.1.0-beta.1/vectors/nl/citation-verifies.json
@@ -32,7 +32,7 @@ check law "$citation" --cache vlrs/checker/cache > /dev/null
 
 case $? in
   0) echo "the citation matches" ;;
-  1) echo "the citation doesn't match" ;;
+  1) echo "the check failed" ;;
   *) echo "nothing was checked" ;;
 esac
 ```
@@ -42,7 +42,9 @@ the citation matches
 ```
 
 > [!WARNING]
-> Code 0 covers what was checked. `check` can also report a line as skipped or not checked, such as a file that a seal names and you didn't pass. Those lines don't change the code.
+> `check law` also exits with 1 when it can't find the publisher's file. The citation may be fine. If the problem says `is not in the cache`, add `--fetch` and check again before you call the citation wrong.
+
+Code 0 covers what was checked. `check` can also report a line as skipped or not checked, such as a file that a seal names and you didn't pass. Those lines don't change the code.
 
 ## JSON output
 
