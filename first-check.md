@@ -38,7 +38,7 @@ ok   vlrs/releases/0.1.0-beta.1/vectors/nl/citation-verifies.json 1 citation(s):
 
 ## Reading the citation
 
-The last of those checks compared the citation with the publisher's file. If you open the citation, you'll find what it needed:
+The last of those checks compared the citation with the publisher's file. The JSON file you passed is a test vector, a case with its expected answer, and it holds the citation under `expected.citation`. These are the fields the check needed:
 
 ```json
 "rendition": "2019-04-01_0",

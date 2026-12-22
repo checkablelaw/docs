@@ -11,7 +11,7 @@
 
 Checkable Law publishes open standards and tools for legal claims that anyone can check. If your software, your research or your register says something about the law, these help someone else verify it without having to trust you.
 
-Imagine your application tells a customer what article 119a said on 1 June 2019. To check that, the customer needs to know which version of the law you read, where the article sits in it and which bytes you saw. A checkable citation states all three. Anyone can then fetch the publisher's file, compute its fingerprint and read the same bytes you did.
+Imagine your application tells a customer what article 119a said on 1 June 2019. To check that, the customer needs to know which version of the law you read, where the article sits in it and which bytes you saw. A checkable citation states all three. Anyone with a copy of the publisher's file can then check it against the fingerprint and read the same bytes you did.
 
 ## The standards
 
@@ -33,7 +33,7 @@ You don't have to implement a standard to use it. These tools run the checks for
 |---|---|
 | [Checkable CLI](https://github.com/checkablelaw/checkable-cli) | Checks law, registers and seals from your terminal with one command, `check` |
 | [VCRS for PHP](https://github.com/checkablelaw/vcrs-php) | Validates a claimant register from PHP |
-| [VLRS check](https://github.com/checkablelaw/vlrs-check) | Checks in GitHub Actions that a project's `formalisation.json` and fault rows match the shared format |
+| [VLRS check](https://github.com/checkablelaw/vlrs-check) | Checks in GitHub Actions that a project's `formalisation.json` and fault rows match the shared format. A fault row is one entry that describes a possible problem with a reference |
 
 Checkable CLI and VCRS for PHP are pre-releases.
 
@@ -44,7 +44,7 @@ If you would rather write your own, each standard publishes test vectors: cases 
 When `check` passes a citation, the bytes it points at match its fingerprints. It leaves the reading to you: open those bytes and confirm that they are the article the citation names.
 
 > [!WARNING]
-> A pass doesn't show what the text means, that it governs your case or that the publisher still serves the same file. The official publisher stays the authority on the law, and nothing here is legal advice.
+> A pass doesn't show what the text means, that it governs your case or that the publisher still serves the same file. The publisher's file may itself be a consolidated text, while the authentic law is published elsewhere. Nothing here is legal advice.
 
 [Section 5.5 of VLRS](https://github.com/checkablelaw/vlrs/blob/main/core.md#55-what-a-checked-citation-does-not-show) sets out these limits.
 
@@ -54,4 +54,4 @@ When `check` passes a citation, the bytes it points at match its fingerprints. I
 
 ## Next steps
 
-[Install Checkable CLI](installation.md), then [run your first check](first-check.md) on a real citation of Dutch law.
+[Install Checkable CLI](installation.md), then [run your first check](first-check.md) on a real citation of Dutch law. If you work with a claimant register or a sealed file, go from the installation to [checking a register](checking-a-register.md) or [checking a seal](checking-a-seal.md).

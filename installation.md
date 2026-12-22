@@ -86,7 +86,10 @@ check 0.1.0
 
 ## Network use
 
-By default, `check` works offline and reads only the files you give it. When it needs a publisher's file you don't have, pass `--fetch` and it downloads the file from the publisher.
+By default, `check` works offline and reads only the files you give it. When it needs a publisher's file you don't have, pass `--fetch` and it downloads the file. It only fills gaps: a file that is already in the cache isn't downloaded again.
+
+> [!WARNING]
+> The download address comes from the file you check. If someone else wrote that file, make sure its URLs lead to the publisher before you add `--fetch`.
 
 ## Next steps
 

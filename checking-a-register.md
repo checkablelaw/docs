@@ -13,6 +13,8 @@
 
 A claimant register records the people who support or join a collective action. The `check register` command reads an export of that register and works out from the facts what [VCRS](https://vcrs.org) says about it: the grade of every record, the coverage of the class and the fingerprints that fix the register on a day.
 
+The class is everyone the representative acts for, whether or not they signed up. Each record gets a grade from A to D, which says how well it is shown to be a real, distinct member of that class. A level, such as Verified, is something else: the representative claims it for the register as a whole.
+
 The check runs on your own machine and sends the export nowhere.
 
 ## Getting the example
@@ -76,7 +78,7 @@ The next table says why records hold their grade. Two records are at C because t
 
 ### Changing a record
 
-The snapshot root and the manifest are fingerprints of the register on its reference date. If a record changes after they were fixed, the check shows it. Change the day one person joined:
+The snapshot root and the manifest are fingerprints of the register on its reference date. If a record changes afterwards, checking it against the original fingerprints shows the change. The example states those fingerprints, so change the day one person joined:
 
 ```sh
 sed 's/r-0004,natural,active,,2026-09-03/r-0004,natural,active,,2026-09-04/' vcrs/templates/records.csv > changed.csv
@@ -119,7 +121,7 @@ check register verify proof.json --manifest=manifest.json
   The manifest sha256:936bdba09f5bbd38436b7a521fd55dd05c6c124517d1206fdb4ac50fe8b550a3 commits to that root: check its anchor's timestamp against this fingerprint.
 ```
 
-The proof shows that the record was in the register when the manifest was fixed. The manifest's own timestamp shows when that was, and this command doesn't check it.
+The proof ties this record's id and fingerprint to the snapshot root in the manifest you passed. It doesn't show when that manifest existed. For that, check its timestamp, which is kept outside the manifest, against the manifest's fingerprint. The timestamp can be later than the reference date.
 
 A proof doesn't show that the record counts towards the coverage. Records at grade D have a proof too.
 

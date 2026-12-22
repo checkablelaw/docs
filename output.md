@@ -22,18 +22,22 @@ Every command ends with one of three codes:
 |---|---|
 | 0 | Everything that was checked passed |
 | 1 | A check failed |
-| 2 | `check` couldn't run, for example because a file is missing or an option is unknown |
+| 2 | `check` couldn't run or couldn't write its output, for example because a file is missing or an option is unknown |
 
-Treat 1 and 2 differently. With code 1, read the output to see which check failed. With code 2, nothing was checked. This script tells the three codes apart:
+Treat 1 and 2 differently. With code 1, read the output to see which check failed. With code 2, you have no usable result. This script tells the three codes apart. The `if` lets it read the code even under `set -e`, which would otherwise stop the script at the failed check:
 
 ```sh
 citation=vlrs/releases/0.1.0-beta.1/vectors/nl/citation-verifies.json
-check law "$citation" --cache vlrs/checker/cache > /dev/null
+if check law "$citation" --cache vlrs/checker/cache > /dev/null; then
+  code=0
+else
+  code=$?
+fi
 
-case $? in
+case $code in
   0) echo "the citation matches" ;;
   1) echo "the check failed" ;;
-  *) echo "nothing was checked" ;;
+  *) echo "no usable result" ;;
 esac
 ```
 
@@ -42,9 +46,9 @@ the citation matches
 ```
 
 > [!WARNING]
-> `check law` also exits with 1 when it can't find the publisher's file. The citation may be fine. If the problem says `is not in the cache`, add `--fetch` and check again before you call the citation wrong.
+> `check law` also exits with 1 when it can't find the publisher's file. The citation may be fine. If the problem says `is not in the cache`, make sure the address it names is the publisher's, add `--fetch` and check again.
 
-Code 0 covers what was checked. `check` can also report a line as skipped or not checked, such as a file that a seal names and you didn't pass. Those lines don't change the code.
+Code 0 covers what was checked. `check` can also report a line as skipped or not checked, such as a file that a seal names and you didn't pass. Those lines don't change the code, so [look for them in the output](checking-a-seal.md#checking-the-statement).
 
 ## JSON output
 
@@ -78,7 +82,7 @@ This is the same object, laid out for reading, with the two passing lines left o
 }
 ```
 
-Each entry in `lines` is one line of the normal output. If you have [jq](https://jqlang.org), you can print only the problems:
+Each entry in `lines` is one line of the normal output. If you have [jq](https://jqlang.org), you can print only the problems. A pipe ends with the exit code of `jq`, so take the code of `check` in a separate step, as above:
 
 ```sh
 check law broken.json --cache vlrs/checker/cache --json | jq -r '.lines[] | select(.status == "fail") | .problems[]'

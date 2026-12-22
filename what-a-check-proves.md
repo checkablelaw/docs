@@ -15,13 +15,13 @@ When `check` prints `ok`, it has compared something specific, and what it compar
 
 | You check | A pass shows | A pass leaves open |
 |---|---|---|
-| A citation | The publisher's file and the passage have the fingerprints the citation states | Whether the passage is the article named, and whether it applies to your case |
-| A reference | The same for its source, and that its result follows from the dates it states | Whether the drafter meant that article, and what the law says about it |
-| A run's folder | Every row has the format and the version the standard asks for | Whether the bytes behind each row match |
+| A citation | The file you hold has the fingerprint the citation states, and so has the passage if the citation gives it one | Where the file came from, whether the passage is the article named, and whether it applies to your case |
+| A reference | The same for its source and, if it cites one, its target. If it states a result, that the result follows from its dates | Whether the drafter meant that article, and what the law says about it |
+| A run's folder | Every row has the right format, and every version named is the one checked | Whether the bytes behind each row match |
 | A register | The grades, counts, root and manifest follow from the facts in the export | Whether those facts are true, and which level the register meets |
 | A seal | The statement follows Seal's rules, and the files you give are the ones it names | When it was sealed and who sealed it |
 
-None of these checks gives a legal opinion. The publisher stays the authority on what the law says, and an auditor establishes what a register can claim.
+None of these checks gives a legal opinion. A matching file isn't always the authentic law either: a publisher may serve a consolidated text, and the citation then says so with the caveat [`not_authentic`](citations-and-dates.md#caveats). What a register can claim is for an auditor to establish.
 
 ## Labels are not checked
 
@@ -45,7 +45,7 @@ The bytes are still those of article 119a. Reading them is the last step of the 
 
 ## Runs are checked for format
 
-A run can hold thousands of rows, and `check law` reads each one against its schema. It doesn't hash the publisher's files behind them. The same goes for a `.jsonl` file of references or fault rows.
+A run is a batch of checks published together. It can hold thousands of rows, and `check law` reads each one against its schema. It doesn't hash the publisher's files behind them. The same goes for a `.jsonl` file of references or fault rows.
 
 > [!WARNING]
 > A run still passes when a row states the wrong fingerprint.
@@ -54,7 +54,7 @@ To check the bytes behind a reference in a run, copy its `source` to a file of i
 
 ## Reporting a result
 
-Say what you checked and with what. "Checked with Checkable CLI 0.1.0 against VLRS 0.1.0-beta.1: the passage matches the publisher's file" is a statement anyone can repeat. "Verified by Checkable Law" isn't, because Checkable Law certifies no one's result.
+Say what you checked and with what. "Checked with Checkable CLI 0.1.0 against VLRS 0.1.0-beta.1: the file and the passage match the fingerprints in the citation" is a statement anyone can repeat. "Verified by Checkable Law" isn't, because Checkable Law certifies no one's result.
 
 ## Next steps
 

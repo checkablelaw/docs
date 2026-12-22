@@ -74,7 +74,7 @@ $register = Register::read("{$templates}/register.json", "{$templates}/records.c
 $report = Check::run($register, Annex::load($register->data['annex']));
 
 echo json_encode($report->counts())."\n";
-echo $report->verified() ? "verified\n" : "not verified\n";
+echo $report->verified() ? "stated values match\n" : "stated values differ\n";
 
 foreach ($report->findings as $finding) {
     echo "{$finding['pointer']}: {$finding['message']}\n";
@@ -89,10 +89,18 @@ php check.php
 
 ```text
 {"A":1,"B":2,"C":2,"D":2,"inactive":1}
-verified
+stated values match
 ```
 
-The `counts` method gives the active records per grade. The `verified` method says whether the fingerprints, the root and the manifest in the export are the ones its facts give. Anything that stands in the way is in `findings`, with a pointer to the place in the export. The example has none.
+The `counts` method gives the active records per grade, and the number that aren't active. Three other methods each answer a question of their own:
+
+| Method | What it tells you |
+|---|---|
+| `verified()` | Whether the grades, fingerprints, root and manifest the export states are the ones its facts give |
+| `consistent()` | Whether the export can be read in only one way, without a record id used twice, for example |
+| `level()` | The highest level whose export conditions all hold, or `null` if there is none |
+
+None of them says that the register meets the level Verified, which also takes an auditor. Every problem is in `findings`, with a pointer to the place in the export. The example has none.
 
 ### Handling an invalid export
 
@@ -112,7 +120,12 @@ try {
 
 ## Next steps
 
-If you want a second opinion on the same export, [check it with Checkable CLI](checking-a-register.md). If the two disagree, [open an issue](https://github.com/checkablelaw/vcrs-php/issues): one of them has a bug, or the standard has a gap.
+If you want a second opinion on the same export, [check it with Checkable CLI](checking-a-register.md). If the two disagree, one of them has a bug or the standard has a gap.
+
+If a check passes where it should fail, [report it privately](https://github.com/checkablelaw/vcrs-php/security/advisories/new), as [the security policy](https://github.com/checkablelaw/.github/blob/main/SECURITY.md) asks. For any other difference, [open an issue](https://github.com/checkablelaw/vcrs-php/issues).
+
+> [!WARNING]
+> Never put a real export in a report or an issue. Reproduce the difference with the example register or with made-up records.
 
 ---
 

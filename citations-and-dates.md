@@ -45,7 +45,9 @@ The VLRS repository holds a real case in which the second date changes the answe
 | 2012-03-01 | 2012-03-01 | `2012-01-20_0` | `sha256:37e1a171...` |
 | 2012-03-01 | 2012-07-01 | `2012-01-20_1` | `sha256:07db21bd...` |
 
-Both versions apply from 20 January 2012. The publisher replaced the first with the second on 13 June 2012, so a reader in March and a reader in July got different files for the same day. In this case the words of the article stayed the same. With only the first date, the question has two answers.
+Both versions apply from 20 January 2012. The publisher's list of versions, read on 10 December 2026, says that the second replaced the first on 13 June 2012. So that list selects a different file for each of the two dates. The words of the article are the same in both.
+
+The list doesn't show what a reader downloaded in 2012. Both citations say so with the caveat `windows_as_stated_now`, which is [explained below](#caveats).
 
 To check both citations, clone the [VLRS repository](https://github.com/checkablelaw/vlrs) if you haven't already, and pass the case to `check law`:
 
@@ -62,7 +64,7 @@ ok   vlrs/releases/0.1.0-beta.1/vectors/nl/known-on-changes-the-document.json 2 
 
 ### Choosing your dates
 
-For most questions, `as_of` is the day something happened: the purchase, the decision, the accident. If you want to know what the register shows today, use today's date for `as_known_on`. If you want to know what someone could have read at the time, use that earlier day.
+For most questions, `as_of` is the day something happened: the purchase, the decision, the accident. If you want to know what the register shows today, use today's date for `as_known_on`. If you want to know which version the register showed at an earlier time, use that day. For Dutch law, that answer rests on the dates the publisher states now.
 
 > [!WARNING]
 > These dates select a text. They don't tell you which text governs a case. Transitional rules can keep an old text alive or apply a new one to the past, and VLRS leaves that question out.

@@ -15,12 +15,14 @@ The `check law` command checks citations of law and references between provision
 
 | You pass | `check law` checks |
 |---|---|
-| A citation | Its format, and its fingerprints against the publisher's file |
-| A reference | The same for its source, and whether its result follows from its dates |
+| A citation | Its format, the fingerprint of the file and, if stated, the fingerprint of the passage |
+| A reference | The same for its source and, if cited, its target. If it states a result, whether that follows from its dates |
 | A test vector | The same for every citation or reference in it |
 | `formalisation.json` or a fault row | Its format |
 | A `.jsonl` file of references or fault rows | The format of each line |
-| A run's folder | The format of every row in it |
+| The folder of a run, a batch of checks published together | The format of every row in it |
+
+A fault row is one entry that describes a possible problem with a reference. It isn't proof of an error in the law.
 
 If you haven't used `check` before, start with [your first check](first-check.md).
 
@@ -53,7 +55,32 @@ A citation is a small JSON file. This one cites article 119a of Book 6 of the Du
 
 The `basis` says how you arrived at the citation: `mechanical` if a program computed it, `reading` if a person or a model found it in the words.
 
-These fields are enough for a check. If your answer depends on a day, add [the two dates](citations-and-dates.md#the-two-dates) and the caveats that apply.
+These fields are enough for a check. If your answer depends on a day, VLRS asks for more: [the two dates](citations-and-dates.md#the-two-dates), the period the version applied (`in_force`), the period the register showed it (`shown`, where the register states one) and the caveats that apply. The [full test vector](https://github.com/checkablelaw/vlrs/blob/main/releases/0.1.0-beta.1/vectors/nl/citation-verifies.json) has them all.
+
+To cite another article, you need its fingerprints and its place in the file. Take them from the publisher's file for the version you mean. This finds article 119a by its label and prints the fingerprint of the file, that of the article, and where the article starts and ends:
+
+```sh
+curl -fsS -o book6.xml https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0005289/2019-04-01_0/xml/BWBR0005289_2019-04-01_0.xml
+python3 - <<'PY'
+import hashlib
+
+data = open("book6.xml", "rb").read()
+start = data.rindex(b"<artikel ", 0, data.index(b'label="Artikel 119a"'))
+end = data.index(b"</artikel>", start) + len(b"</artikel>")
+
+print("sha256:" + hashlib.sha256(data).hexdigest())
+print("sha256:" + hashlib.sha256(data[start:end]).hexdigest())
+print(start, end)
+PY
+```
+
+```text
+sha256:c0c5433f5c4ca92aeee2faca17d1cfdef3597d8ec7ec1036b7b03971321af8a3
+sha256:431de57aef280d91267fbd297ee4745143852dc85d7ccf977df0f6bf4ec60e3b
+349072 361267
+```
+
+These are the values in the citation above. For another article, change the address and the label, then read the bytes between the two positions to confirm that you have the right one.
 
 ### Fetching the publisher's file
 
@@ -100,14 +127,23 @@ ok   vlrs/releases/0.1.0-beta.1/vectors/nl/ended-before-source.json 1 citation(s
 ok   its fault row against fault-row.schema.json
 ```
 
-The `replay` line means that `check` worked out the result again from the dates in the file and got the same answer.
+The `replay` line means that `check` worked out the result again from the dates in the file and got the same answer. In the line below it, P is the standard's name for the periods in which the register printed the target.
 
 > [!NOTE]
 > A reference that no longer resolves is a lead for a reader. It doesn't establish an error in the law. [Section 6.7 of VLRS](https://github.com/checkablelaw/vlrs/blob/main/core.md#67-what-a-resolution-does-not-say) says what else a result leaves open.
 
 ## Checking a run
 
-If your project checks many references at once, VLRS gives the results a shared layout: a folder with `formalisation.json` beside a `results` folder. Pass the folder itself. The VLRS repository holds a complete run on Dutch law that you can try:
+If your project checks many references at once, VLRS gives the results a shared layout. `check law` needs these four files in it, and reports a missing one:
+
+```text
+formalisation.json
+controls/seeded.jsonl
+results/faults.jsonl
+results/references.jsonl
+```
+
+Pass the folder that holds them. The VLRS repository holds a complete run on Dutch law that you can try:
 
 ```sh
 check law vlrs/runs/nl
@@ -125,14 +161,14 @@ When a row fails, its line starts with `FAIL` and names the file and the line nu
 check law vlrs/runs/nl | grep -A 3 '^FAIL'
 ```
 
-This run has no failures, so nothing is printed.
+This run has no failures, so nothing is printed. The exit code of this pipe is that of `grep`, so don't use it to tell whether the run passed.
 
 > [!WARNING]
 > For a run, `check law` checks the format of each row. It doesn't compare the rows with the publisher's files. See [what a check proves](what-a-check-proves.md#runs-are-checked-for-format).
 
 ## Checking against another version
 
-Each file names the version of VLRS it was made for, and release 0.1.0 of Checkable CLI checks against 0.1.0-beta.1. A file that names the 0.1.0-beta.2 draft fails with `names 0.1.0-beta.2, not 0.1.0-beta.1`.
+Release 0.1.0 of Checkable CLI checks against VLRS 0.1.0-beta.1. A test vector, a fault row and `formalisation.json` can name the version they were made for, and one that names the 0.1.0-beta.2 draft fails with `names 0.1.0-beta.2, not 0.1.0-beta.1`. A citation or a reference has no field for a version.
 
 To use the schemas in a copy of the standard instead of the built-in ones, pass its folder with `--standard <dir>`. Release 0.1.0 can't load the draft's schemas this way.
 

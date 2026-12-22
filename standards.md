@@ -31,7 +31,7 @@ The current release is 0.1.0-beta.1, and 0.1.0-beta.2 is open for comment. The s
 
 ## VCRS
 
-The Verified Claimant Register Standard covers the register of people behind a collective action. [The core](https://vcrs.org/core) sets how a record is graded, how coverage is measured and what an auditor checks. The annexes add what the law of one country requires.
+The Verified Claimant Register Standard covers the register of people behind a collective action. [The core](https://vcrs.org/core) sets how a record is graded, how coverage is measured and what an auditor checks. Each annex covers one country. It keeps apart what the law requires, what VCRS asks beyond the law before you can claim a level, and what it only recommends.
 
 If you sit on the board of a representative organisation, [the self-assessment](https://github.com/checkablelaw/vcrs/blob/main/checklist/self-assessment.md) asks the same things as plain questions.
 

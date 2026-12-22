@@ -28,7 +28,7 @@ sha256:a38554524329756e535aac3b9c74bbc40de98cd8220e3b576705c4cc58d37341
 A statement is a JSON object that points at that file. Its `form` names the layout and who issues it, and `over` says that the fingerprint was taken over the file's bytes:
 
 ```sh
-cat > statement.json <<'JSON'
+cat > agreement.json <<'JSON'
 {
   "form": "example.agreement/1",
   "file": {
@@ -45,12 +45,12 @@ JSON
 Pass the statement to `check seal`:
 
 ```sh
-check seal statement.json
+check seal agreement.json
 ```
 
 ```text
 checking a Seal statement
-ok   statement.json keeps the statement rules (Seal 1.0, section 3)
+ok   agreement.json keeps the statement rules (Seal 1.0, section 3)
 form example.agreement/1, fingerprint sha256:c487ffa839a18957b91b8cecc2f523b84979fcc36395815a8184b3fc3a8a2432
 not checked /file over bytes, sha256:a38554524329756e535aac3b9c74bbc40de98cd8220e3b576705c4cc58d37341: no file given that it is taken over
 the proof (OpenTimestamps) is not checked by this tool
@@ -59,19 +59,19 @@ the proof (OpenTimestamps) is not checked by this tool
 The statement follows the rules, and you see its own fingerprint. The file it names is `not checked`, because you haven't given it yet.
 
 > [!WARNING]
-> A line that says `not checked` doesn't change the exit code, so this command still exits with 0. In a script, pass every file the statement names.
+> A line that says `not checked` doesn't change the exit code, so this command still exits with 0. In a script, pass every file the statement names, then look for `not checked` in the output. With `--json`, those lines have the status `note`, and `not_checkable` stays 0.
 
 ### Checking the files it names
 
 Add the files after the statement:
 
 ```sh
-check seal statement.json agreement.txt
+check seal agreement.json agreement.txt
 ```
 
 ```text
 checking a Seal statement
-ok   statement.json keeps the statement rules (Seal 1.0, section 3)
+ok   agreement.json keeps the statement rules (Seal 1.0, section 3)
 form example.agreement/1, fingerprint sha256:c487ffa839a18957b91b8cecc2f523b84979fcc36395815a8184b3fc3a8a2432
 ok   /file over bytes, sha256:a38554524329756e535aac3b9c74bbc40de98cd8220e3b576705c4cc58d37341: agreement.txt
 the proof (OpenTimestamps) is not checked by this tool
@@ -83,14 +83,14 @@ Now suppose that someone sends you another version of the agreement and says tha
 
 ```sh
 printf 'The agreement, as one party read it.\n' > changed.txt
-check seal statement.json changed.txt
+check seal agreement.json changed.txt
 ```
 
 The statement holds no fingerprint for that file, so the check fails with exit code 1:
 
 ```text
 checking a Seal statement
-ok   statement.json keeps the statement rules (Seal 1.0, section 3)
+ok   agreement.json keeps the statement rules (Seal 1.0, section 3)
 form example.agreement/1, fingerprint sha256:c487ffa839a18957b91b8cecc2f523b84979fcc36395815a8184b3fc3a8a2432
 not checked /file over bytes, sha256:a38554524329756e535aac3b9c74bbc40de98cd8220e3b576705c4cc58d37341: no file given that it is taken over
 FAIL changed.txt is pointed at by the statement
