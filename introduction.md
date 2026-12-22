@@ -15,7 +15,7 @@ Imagine your application tells a customer what article 119a said on 1 June 2019.
 
 ## The standards
 
-A standard sets what a claim must state and how anyone checks it. There are four, each at its own stage:
+A standard sets what a claim must state and how anyone checks it. There are four:
 
 | Standard | What it covers |
 |---|---|
