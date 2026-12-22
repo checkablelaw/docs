@@ -1,8 +1,8 @@
-- ## Getting Started
+- ## Getting started
     - [Introduction](introduction.md)
     - [Installation](installation.md)
-    - [Your First Check](first-check.md)
+    - [Your first check](first-check.md)
 - ## Contributing
-    - [Contribution Guide](https://github.com/checkablelaw/.github/blob/main/CONTRIBUTING.md)
+    - [Contribution guide](https://github.com/checkablelaw/.github/blob/main/CONTRIBUTING.md)
     - [Governance](https://github.com/checkablelaw/.github/blob/main/GOVERNANCE.md)
     - [Security](https://github.com/checkablelaw/.github/blob/main/SECURITY.md)

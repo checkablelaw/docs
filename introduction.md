@@ -1,43 +1,57 @@
 # Introduction
 
-Checkable Law publishes open standards and tools for legal claims that anyone can check. Use them when your software, your research or your register makes a claim about law, and someone else has to be able to verify it.
+- [Meet Checkable Law](#meet-checkable-law)
+- [The standards](#the-standards)
+- [The tools](#the-tools)
+- [What a check covers](#what-a-check-covers)
+- [Who runs it](#who-runs-it)
+- [Next steps](#next-steps)
 
-Take the sentence "Article 119a said this on 1 June 2019". To check it, a reader needs to know which version of the text you read, where the article sits in it, and whether the text has changed since. A checkable citation carries all three. The reader fetches the publisher's file, computes its fingerprint, cuts out the same bytes and reads them, without trusting you or us.
+## Meet Checkable Law
 
-## Standards
+Checkable Law publishes open standards and tools for legal claims that anyone can check. If your software, your research or your register says something about the law, these help someone else verify it without having to trust you.
 
-A standard says what a claim must state and how anyone checks it.
+Imagine your application tells a customer what article 119a said on 1 June 2019. To check that, the customer needs to know which version of the law you read, where the article sits in it and which bytes you saw. A checkable citation states all three. Anyone can then fetch the publisher's file, compute its fingerprint and read the same bytes you did.
 
-| Standard | What it covers | Read it |
-|---|---|---|
-| VLRS, the Verified Legal Reference Standard | How to cite a text of law down to the byte, and how to resolve a reference between provisions against a date | [vlrs.org](https://vlrs.org) |
-| VCRS, the Verified Claimant Register Standard | How a claimant register shows who stands behind a collective action | [vcrs.org](https://vcrs.org) |
-| Seal | The fingerprint, the canonical JSON and the statement that VLRS and VCRS rest on | [checkablelaw/seal](https://github.com/checkablelaw/seal) |
+## The standards
+
+A standard sets what a claim must state and how anyone checks it. There are three:
+
+| Standard | What it covers |
+|---|---|
+| [VLRS](https://vlrs.org), the Verified Legal Reference Standard | How to cite a text of law down to the byte, and how to resolve a reference between provisions against a date |
+| [VCRS](https://vcrs.org), the Verified Claimant Register Standard | How a claimant register shows who stands behind a collective action |
+| [Seal](https://github.com/checkablelaw/seal) | The fingerprint, the canonical JSON and the statement that VLRS and VCRS rest on |
 
 VLRS and VCRS are drafts for consultation. Seal 1.0 is released.
 
-## Tools
+## The tools
 
-A tool runs the checks a standard describes. You can also write your own: each standard publishes test vectors, which are cases with the answer an implementation must give.
+You don't have to implement a standard to use it. These tools run the checks for you:
 
 | Tool | What it does |
 |---|---|
-| [Checkable CLI](https://github.com/checkablelaw/checkable-cli) | `check`, one binary that checks law against VLRS, registers against VCRS and seals against Seal |
+| [Checkable CLI](https://github.com/checkablelaw/checkable-cli) | Checks law, registers and seals from your terminal with one command, `check` |
 | [VCRS for PHP](https://github.com/checkablelaw/vcrs-php) | Validates a claimant register from PHP |
-| [VLRS check](https://github.com/checkablelaw/vlrs-check) | Checks the shape of a repository's fault rows in GitHub Actions |
+| [VLRS check](https://github.com/checkablelaw/vlrs-check) | Checks in GitHub Actions that a project's `formalisation.json` and fault rows match the shared format |
 
 Checkable CLI and VCRS for PHP are pre-releases.
 
+If you would rather write your own, each standard publishes test vectors: cases with the answer an implementation must give.
+
 ## What a check covers
 
-When `check` passes a citation, the bytes it points at match its fingerprints. You still read those bytes to confirm they are the article the citation names. A pass doesn't show what the text means, that it governs your case, or that the publisher still serves the same file. [Section 5.5 of VLRS](https://github.com/checkablelaw/vlrs/blob/main/core.md#55-what-a-checked-citation-does-not-show) lists the limits.
+When `check` passes a citation, the bytes it points at match its fingerprints. It leaves the reading to you: open those bytes and confirm that they are the article the citation names.
 
-The official publisher stays the authority on the law. Nothing here is legal advice.
+> [!WARNING]
+> A pass doesn't show what the text means, that it governs your case or that the publisher still serves the same file. The official publisher stays the authority on the law, and nothing here is legal advice.
+
+[Section 5.5 of VLRS](https://github.com/checkablelaw/vlrs/blob/main/core.md#55-what-a-checked-citation-does-not-show) sets out these limits.
 
 ## Who runs it
 
-[Steddle Group B.V.](https://steddle.com) hosts Checkable Law and drafts the standards. It also runs services that implement them, so it has an interest in them. Conformance never depends on a Steddle product. [The governance](https://github.com/checkablelaw/.github/blob/main/GOVERNANCE.md) says who decides.
+[Steddle Group B.V.](https://steddle.com) hosts Checkable Law and drafts the standards. It also runs services that implement them, so it has an interest in them. Conformance never depends on a Steddle product. [The draft governance](https://github.com/checkablelaw/.github/blob/main/GOVERNANCE.md) says who decides.
 
-## Next
+## Next steps
 
-[Install Checkable CLI](installation.md), then [run your first check](first-check.md).
+[Install Checkable CLI](installation.md), then [run your first check](first-check.md) on a real citation of Dutch law.

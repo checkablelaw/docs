@@ -1,10 +1,21 @@
 # Installation
 
-Install Checkable CLI to get `check`, the command that checks citations, registers and seals on your own machine. Download a binary, or build it from source with Rust.
+- [Installing Checkable CLI](#installing-checkable-cli)
+    - [Downloading a binary](#downloading-a-binary)
+    - [Verifying the download](#verifying-the-download)
+    - [Adding it to your path](#adding-it-to-your-path)
+- [Building from source](#building-from-source)
+- [Supported versions](#supported-versions)
+- [Network use](#network-use)
+- [Next steps](#next-steps)
 
-## Download a binary
+## Installing Checkable CLI
 
-Release 0.1.0 has a binary for each of these platforms:
+Checkable CLI gives you one command, `check`, which checks citations, registers and seals on your own machine. Release 0.1.0 runs on macOS and Linux. It has no Windows binary.
+
+### Downloading a binary
+
+First, find the file for your platform:
 
 | Platform | File |
 |---|---|
@@ -13,50 +24,55 @@ Release 0.1.0 has a binary for each of these platforms:
 | Linux on x86_64 | `check-0.1.0-x86_64-unknown-linux-musl` |
 | Linux on arm64 | `check-0.1.0-aarch64-unknown-linux-musl` |
 
-There's no Windows binary.
+Then set `bin` to that file and download it, together with the fingerprints the release publishes:
 
-1. Download the binary and the release's list of fingerprints. Set `bin` to the file for your platform:
+```sh
+bin=check-0.1.0-aarch64-apple-darwin
+release=https://github.com/checkablelaw/checkable-cli/releases/download/v0.1.0
+curl -fLO "$release/$bin" -fLO "$release/SHA256SUMS"
+```
 
-   ```sh
-   bin=check-0.1.0-aarch64-apple-darwin
-   release=https://github.com/checkablelaw/checkable-cli/releases/download/v0.1.0
-   curl -fLO "$release/$bin" -fLO "$release/SHA256SUMS"
-   ```
+### Verifying the download
 
-2. Compare the binary's fingerprint with the one the release lists. On Linux, use `sha256sum` in place of `shasum -a 256`:
+Before you run the binary, compare its fingerprint with the one the release lists:
 
-   ```sh
-   want=$(grep "  $bin\$" SHA256SUMS | cut -d' ' -f1)
-   got="sha256:$(shasum -a 256 "$bin" | cut -d' ' -f1)"
-   [ "$got" = "$want" ] && echo "fingerprint matches" || echo "fingerprint differs"
-   ```
+```sh
+want=$(grep "  $bin\$" SHA256SUMS | cut -d' ' -f1)
+got="sha256:$(shasum -a 256 "$bin" | cut -d' ' -f1)"
+[ "$got" = "$want" ] && echo "fingerprint matches" || echo "fingerprint differs"
+```
 
-   Continue only when it prints `fingerprint matches`.
+On Linux, use `sha256sum` in place of `shasum -a 256`.
 
-3. Put the binary on your path as `check`:
+> [!WARNING]
+> If this prints `fingerprint differs`, don't run the binary. Delete it and download it again.
 
-   ```sh
-   mkdir -p ~/.local/bin
-   install -m 755 "$bin" ~/.local/bin/check
-   ```
+### Adding it to your path
 
-   If your shell can't find `check` afterwards, add `export PATH="$HOME/.local/bin:$PATH"` to its profile and open a new terminal.
+Once the fingerprint matches, install the binary as `check` in a folder on your path:
 
-## Build from source
+```sh
+mkdir -p ~/.local/bin
+install -m 755 "$bin" ~/.local/bin/check
+```
 
-This needs stable Rust 1.88 or later and a C compiler:
+If your shell can't find `check` afterwards, add `export PATH="$HOME/.local/bin:$PATH"` to its profile and open a new terminal.
+
+## Building from source
+
+If you already use Rust, Cargo can build and install the same release. You need stable Rust 1.88 or later and a C compiler:
 
 ```sh
 cargo install --locked --git https://github.com/checkablelaw/checkable-cli --tag v0.1.0 checkable-cli
 ```
 
-## Confirm it works
+## Supported versions
+
+Each standard has its own version number, separate from Checkable CLI's. To see which versions your copy checks against, use the `--supports` option:
 
 ```sh
 check --supports
 ```
-
-It prints the version of each standard this release checks against:
 
 ```text
 check 0.1.0
@@ -65,15 +81,16 @@ check 0.1.0
   register  VCRS 0.2.0-beta.2
 ```
 
-VLRS 0.1.0-beta.2 is a draft, and release 0.1.0 can't check a file that names it.
+> [!NOTE]
+> The current draft of VLRS is 0.1.0-beta.2. Release 0.1.0 fails a file that names that version.
 
 ## Network use
 
-`check` reads only the files you give it. It connects to a publisher only when you pass `--fetch`.
+By default, `check` works offline and reads only the files you give it. When it needs a publisher's file you don't have, pass `--fetch` and it downloads the file from the publisher.
 
-## Next
+## Next steps
 
-[Run your first check](first-check.md).
+With `check` installed, [run your first check](first-check.md).
 
 ---
 
