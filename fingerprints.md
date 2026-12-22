@@ -11,7 +11,7 @@
 
 A fingerprint is a short value computed from the bytes of a file. The same bytes always give the same fingerprint, on any machine and with any tool. If two people compute the same one, they hold the same file, and neither has to send it to the other to find out.
 
-Every Checkable Law standard uses the fingerprint that [Seal](https://github.com/checkablelaw/seal/blob/main/SPEC.md#1-fingerprint) defines: the SHA-256 of the bytes, written as `sha256:` and 64 lowercase hexadecimal characters.
+Every Checkable Law standard uses the fingerprint that [SEAL](https://github.com/checkablelaw/seal/blob/main/SPEC.md#1-fingerprint) defines: the SHA-256 of the bytes, written as `sha256:` and 64 lowercase hexadecimal characters.
 
 ## Taking a fingerprint
 
@@ -75,7 +75,7 @@ sha256:21e15bd7f77a30fef3f21276e3d98cb363575f826663a994911cb1bc95674f01
 sha256:080d51f49b27c73d17f51f3b808515a425d16218aa40021eed2ca1d204e59224
 ```
 
-When the data matters and the layout doesn't, Seal takes the fingerprint over the canonical form of the JSON. That form sorts the fields and drops the spacing, so both files become the same bytes. The `canonical` command prints it:
+When the data matters and the layout doesn't, SEAL takes the fingerprint over the canonical form of the JSON. That form sorts the fields and drops the spacing, so both files become the same bytes. The `canonical` command prints it:
 
 ```sh
 check seal canonical two.json
@@ -93,7 +93,7 @@ Each standard adds something to it:
 
 - A VLRS citation says which law and which passage you mean, so a reader can get the publisher's file and compare.
 - A VCRS manifest has one fingerprint for a whole register, so a later change to any record shows.
-- A Seal statement can be stamped in time, which shows that the file existed no later than that moment.
+- A SEAL statement can be stamped in time, which shows that the file existed no later than that moment.
 
 ## Next steps
 

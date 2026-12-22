@@ -4,7 +4,7 @@
 - [Choosing a standard](#choosing-a-standard)
 - [VLRS](#vlrs)
 - [VCRS](#vcrs)
-- [Seal](#seal)
+- [SEAL](#seal)
 - [Versions and citing](#versions-and-citing)
 - [Building your own checker](#building-your-own-checker)
 
@@ -19,9 +19,9 @@ These docs explain how to use the standards. The rules are in the standards them
 | Cite a law so that someone else can check it | [VLRS](#vlrs) |
 | Report that one provision refers to another that no longer exists | [VLRS](#vlrs) |
 | Show who stands behind a collective action | [VCRS](#vcrs) |
-| Show that a file existed no later than a certain time | [Seal](#seal) |
+| Show that a file existed no later than a certain time | [SEAL](#seal) |
 
-VLRS and VCRS both rest on Seal for their fingerprints, so you use it even when you don't read it.
+VLRS and VCRS both rest on SEAL for their fingerprints, so you use it even when you don't read it.
 
 ## VLRS
 
@@ -37,9 +37,9 @@ If you sit on the board of a representative organisation, [the self-assessment](
 
 The current release is 0.2.0-beta.1, and 0.2.0-beta.2 is open for comment. The source is in [checkablelaw/vcrs](https://github.com/checkablelaw/vcrs).
 
-## Seal
+## SEAL
 
-Seal covers the fingerprint, the canonical form of JSON and the statement that names sealed files. [The specification](https://github.com/checkablelaw/seal/blob/main/SPEC.md) is short enough to read in one sitting. The current release is 1.0.
+SEAL covers the fingerprint, the canonical form of JSON and the statement that names sealed files. [The specification](https://github.com/checkablelaw/seal/blob/main/SPEC.md) is short enough to read in one sitting. The current release is 1.0.
 
 ## Versions and citing
 

@@ -19,7 +19,7 @@ When `check` prints `ok`, it has compared something specific, and what it compar
 | A reference | The same for its source, and for its target if it cites one. A result it states follows from its dates | Whether the drafter meant that article, and what the law says about it |
 | A run's folder | Every row has the right format, and every version named is the one checked | Whether the bytes behind each row match |
 | A register | The grades, counts, root and manifest follow from the facts in the export | Whether those facts are true, and which level the register meets |
-| A seal | The statement follows Seal's rules, and the files you give are the ones it names | When it was sealed and who sealed it |
+| A seal | The statement follows SEAL's rules, and the files you give are the ones it names | When it was sealed and who sealed it |
 
 None of these checks gives a legal opinion. A matching file may also be a consolidated text instead of the authentic law. The citation should then carry the caveat [`not_authentic`](citations-and-dates.md#caveats), but `check` passes one without it. For a register, an auditor establishes which level it can claim.
 

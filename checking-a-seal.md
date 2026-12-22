@@ -102,7 +102,7 @@ the proof (OpenTimestamps) is not checked by this tool
 
 The `stated_at` field in a statement is the issuer's own clock, so it proves nothing by itself. The time comes from the proof, a separate file that OpenTimestamps makes. It leads from the statement's fingerprint to a Bitcoin block. The statement existed no later than the time of that block, which is accurate to a few hours.
 
-Checkable CLI doesn't check that proof. [Section 5 of the Seal specification](https://github.com/checkablelaw/seal/blob/main/SPEC.md#5-checking-a-seal) shows how to do it with the OpenTimestamps client and a block explorer.
+Checkable CLI doesn't check that proof. [Section 5 of the SEAL specification](https://github.com/checkablelaw/seal/blob/main/SPEC.md#5-checking-a-seal) shows how to do it with the OpenTimestamps client and a block explorer.
 
 > [!NOTE]
 > A seal says nothing about who made or sent a file. It isn't an electronic signature, an electronic seal or a qualified time stamp under the EU eIDAS Regulation.

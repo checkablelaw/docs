@@ -21,9 +21,9 @@ A standard sets what a claim must state and how anyone checks it. There are thre
 |---|---|
 | [VLRS](https://vlrs.org), the Verified Legal Reference Standard | How to cite a text of law down to the byte, and how to resolve a reference between provisions against a date |
 | [VCRS](https://vcrs.org), the Verified Claimant Register Standard | How a claimant register shows who stands behind a collective action |
-| [Seal](https://github.com/checkablelaw/seal) | The fingerprint, the canonical JSON and the statement that VLRS and VCRS rest on |
+| [SEAL](https://github.com/checkablelaw/seal) | The fingerprint, the canonical JSON and the statement that VLRS and VCRS rest on |
 
-VLRS and VCRS are drafts for consultation. Seal 1.0 is released.
+VLRS and VCRS are drafts for consultation. SEAL 1.0 is released.
 
 ## The tools
 
