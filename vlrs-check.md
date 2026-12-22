@@ -10,7 +10,7 @@
 
 ## Introduction
 
-[VLRS check](https://github.com/checkablelaw/actions/tree/main/vlrs-check) is a GitHub Action for projects that report faults in legal references. On every push it reads your `formalisation.json` and your fault rows and tells you whether they still match the format VLRS shares with other projects.
+[VLRS check](https://github.com/checkablelaw/actions/tree/main/vlrs-check) is one of Checkable Law's [GitHub Actions](https://github.com/checkablelaw/actions). It's for projects that report faults in legal references. On every push it reads your `formalisation.json` and your fault rows and tells you whether they still match the format VLRS shares with other projects.
 
 It looks for mistakes that slip in while a project grows: an id used twice, a date that doesn't exist, a row without a source, or a summary whose counts no longer equal the rows. It needs no token, and by default it opens no connection.
 

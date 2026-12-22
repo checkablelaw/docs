@@ -15,15 +15,18 @@ Imagine your application tells a customer what article 119a said on 1 June 2019.
 
 ## The standards
 
-A standard sets what a claim must state and how anyone checks it. There are three:
+A standard sets what a claim must state and how anyone checks it. There are four, each at its own stage:
 
 | Standard | What it covers |
 |---|---|
 | [VLRS](https://vlrs.org), the Verified Legal Reference Standard | How to cite a text of law down to the byte, and how to resolve a reference between provisions against a date |
 | [VCRS](https://vcrs.org), the Verified Claimant Register Standard | How a claimant register shows who stands behind a collective action |
 | [SEAL](https://github.com/checkablelaw/seal) | The fingerprint, the canonical JSON and the statement that VLRS and VCRS rest on |
+| [CLFS](https://github.com/checkablelaw/clfs) | A proposed format for exchanging reports about faults in published law |
 
-VLRS and VCRS are drafts for consultation. SEAL 1.0 is released.
+VLRS, VCRS and CLFS are drafts for consultation. SEAL 1.0 is released.
+
+You can comment on the CLFS format, but you can't submit a report about a fault: no intake is open. [The standards](standards.md#clfs) says where to comment.
 
 ## The tools
 
@@ -33,11 +36,11 @@ You don't have to implement a standard to use it. These tools run the checks for
 |---|---|
 | [Checkable CLI](https://github.com/checkablelaw/cli) | Checks law, registers and seals from your terminal with one command, `check` |
 | [VCRS for PHP](https://github.com/checkablelaw/vcrs-php) | Validates a claimant register from PHP |
-| [VLRS check](https://github.com/checkablelaw/actions/tree/main/vlrs-check) | Checks in GitHub Actions that a project's `formalisation.json` and fault rows match the shared format. A fault row is one entry that describes a possible problem with a reference |
+| [GitHub Actions](https://github.com/checkablelaw/actions) | Runs a check in your repository's workflow. [VLRS check](vlrs-check.md) tests that a project's `formalisation.json` and fault rows match the shared format. A fault row is one entry that describes a possible problem with a reference |
 
-Checkable CLI and VCRS for PHP are pre-releases. VLRS check is in alpha and has no release yet.
+Checkable CLI and VCRS for PHP are pre-releases. The GitHub Actions are in alpha and have no release yet. Release 0.1.0 of Checkable CLI doesn't check CLFS.
 
-If you would rather write your own, each standard publishes test vectors: cases with the answer an implementation must give.
+If you would rather write your own, VLRS, VCRS and SEAL publish test vectors: cases with the answer an implementation must give.
 
 ## What a check covers
 

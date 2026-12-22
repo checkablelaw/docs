@@ -11,7 +11,7 @@
 
 A fingerprint is a short value computed from the bytes of a file. The same bytes always give the same fingerprint, on any machine and with any tool. If two people compute the same one, they hold the same file, and neither has to send it to the other to find out.
 
-Every Checkable Law standard uses the fingerprint that [SEAL](https://github.com/checkablelaw/seal/blob/main/SPEC.md#1-fingerprint) defines: the SHA-256 of the bytes, written as `sha256:` and 64 lowercase hexadecimal characters.
+VLRS and VCRS use the fingerprint that [SEAL](https://github.com/checkablelaw/seal/blob/main/SPEC.md#1-fingerprint) defines: the SHA-256 of the bytes, written as `sha256:` and 64 lowercase hexadecimal characters.
 
 ## Taking a fingerprint
 
@@ -89,7 +89,7 @@ check seal canonical two.json
 
 A matching fingerprint shows that two files are the same, byte for byte. It doesn't show who made the file, when it was made or whether its contents are true.
 
-Each standard adds something to it:
+VLRS, VCRS and SEAL each add something to it:
 
 - A VLRS citation says which law and which passage you mean, so a reader can get the publisher's file and compare.
 - A VCRS manifest has one fingerprint for a whole register, so a later change to any record shows.
