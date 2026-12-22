@@ -47,7 +47,7 @@ The VLRS repository holds a real case in which the second date changes the answe
 
 Both versions apply from 20 January 2012. The publisher's list of versions, read on 10 December 2026, says that the second replaced the first on 13 June 2012. So that list selects a different file for each of the two dates. The words of the article are the same in both.
 
-The list doesn't show what a reader downloaded in 2012. Both citations say so with the caveat `windows_as_stated_now`, which is [explained below](#caveats).
+A list read in 2026 can't show what a reader downloaded in 2012, because the publisher may have changed its dates since. That's why both citations carry [the caveat](#caveats) `windows_as_stated_now`.
 
 To check both citations, clone the [VLRS repository](https://github.com/checkablelaw/vlrs) if you haven't already, and pass the case to `check law`:
 

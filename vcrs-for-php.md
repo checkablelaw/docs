@@ -92,7 +92,7 @@ php check.php
 stated values match
 ```
 
-The `counts` method gives the active records per grade, and the number that aren't active. Three other methods each answer a question of their own:
+The `counts` method gives the active records per grade, and the number that aren't active. Use these three methods to judge the export as a whole:
 
 | Method | What it tells you |
 |---|---|
@@ -100,7 +100,7 @@ The `counts` method gives the active records per grade, and the number that aren
 | `consistent()` | Whether the export can be read in only one way, without a record id used twice, for example |
 | `level()` | The highest level whose export conditions all hold, or `null` if there is none |
 
-None of them says that the register meets the level Verified, which also takes an auditor. Every problem is in `findings`, with a pointer to the place in the export. The example has none.
+None of them shows that the register meets a level. That also takes an auditor's check. Every problem is in `findings`, with a pointer to the place in the export. The example has none.
 
 ### Handling an invalid export
 
