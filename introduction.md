@@ -31,7 +31,7 @@ You don't have to implement a standard to use it. These tools run the checks for
 
 | Tool | What it does |
 |---|---|
-| [Checkable CLI](https://github.com/checkablelaw/checkable-cli) | Checks law, registers and seals from your terminal with one command, `check` |
+| [Checkable CLI](https://github.com/checkablelaw/cli) | Checks law, registers and seals from your terminal with one command, `check` |
 | [VCRS for PHP](https://github.com/checkablelaw/vcrs-php) | Validates a claimant register from PHP |
 | [VLRS check](https://github.com/checkablelaw/vlrs-check) | Checks in GitHub Actions that a project's `formalisation.json` and fault rows match the shared format. A fault row is one entry that describes a possible problem with a reference |
 

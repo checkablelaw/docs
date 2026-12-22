@@ -57,7 +57,7 @@ For a Mac with an M1 chip or later:
 
 ```sh
 bin=check-0.1.0-aarch64-apple-darwin
-release=https://github.com/checkablelaw/checkable-cli/releases/download/v0.1.0
+release=https://github.com/checkablelaw/cli/releases/download/v0.1.0
 curl -fLO "$release/$bin" -fLO "$release/SHA256SUMS"
 grep "  $bin\$" SHA256SUMS | sed 's/^sha256://' | shasum -a 256 -c -
 ```
@@ -68,7 +68,7 @@ For a Mac with an Intel processor:
 
 ```sh
 bin=check-0.1.0-x86_64-apple-darwin
-release=https://github.com/checkablelaw/checkable-cli/releases/download/v0.1.0
+release=https://github.com/checkablelaw/cli/releases/download/v0.1.0
 curl -fLO "$release/$bin" -fLO "$release/SHA256SUMS"
 grep "  $bin\$" SHA256SUMS | sed 's/^sha256://' | shasum -a 256 -c -
 ```
@@ -79,7 +79,7 @@ For a computer or server with a 64-bit Intel or AMD processor:
 
 ```sh
 bin=check-0.1.0-x86_64-unknown-linux-musl
-release=https://github.com/checkablelaw/checkable-cli/releases/download/v0.1.0
+release=https://github.com/checkablelaw/cli/releases/download/v0.1.0
 curl -fLO "$release/$bin" -fLO "$release/SHA256SUMS"
 grep "  $bin\$" SHA256SUMS | sed 's/^sha256://' | sha256sum -c -
 ```
@@ -90,7 +90,7 @@ For a computer or server with a 64-bit Arm processor:
 
 ```sh
 bin=check-0.1.0-aarch64-unknown-linux-musl
-release=https://github.com/checkablelaw/checkable-cli/releases/download/v0.1.0
+release=https://github.com/checkablelaw/cli/releases/download/v0.1.0
 curl -fLO "$release/$bin" -fLO "$release/SHA256SUMS"
 grep "  $bin\$" SHA256SUMS | sed 's/^sha256://' | sha256sum -c -
 ```
@@ -117,7 +117,7 @@ You can use `check` in this terminal right away. To have it in every new one, ad
 If you already use Rust, Cargo can build and install the same release. You need stable Rust 1.88 or later and a C compiler:
 
 ```sh
-cargo install --locked --git https://github.com/checkablelaw/checkable-cli --tag v0.1.0 checkable-cli
+cargo install --locked --git https://github.com/checkablelaw/cli --tag v0.1.0 checkable-cli
 ```
 
 ## Supported versions
