@@ -4,6 +4,8 @@
 - [Running it](#running-it)
 - [Reading the result](#reading-the-result)
 - [Testing your own tool](#testing-your-own-tool)
+    - [The missing edition](#the-missing-edition)
+    - [Cases of your own](#cases-of-your-own)
 - [What a result doesn't show](#what-a-result-doesnt-show)
 - [Next steps](#next-steps)
 
@@ -91,6 +93,34 @@ target/release/checkable-benchmark run --suite suite.json --adapter ./my-adapter
 ```
 
 The four that pass look at the made-up files themselves and not at your tool. From here, `call["operation"]` tells you what the runner asks: `install`, `lookup` or `verify-citation`. [The adapter protocol](https://github.com/checkablelaw/benchmark/blob/main/docs/adapter.md) says what each one needs in return. For complete examples, see the answers in `recordings/engine-728f1f8.json` and the packages in `fixtures`.
+
+### The missing edition
+
+The case `missing-edition` asks for a day whose edition the Source lists but doesn't hold. The right answer is `edition_not_held`, with the name of that edition and no text. The runner checks the outcome and the name separately, as you can see in the result for the recorded answers:
+
+```sh
+grep -A 5 '"id": "synthetic-nl/missing-edition' out/result.json
+```
+
+```text
+      "id": "synthetic-nl/missing-edition/outcome",
+      "kind": "missing_edition",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "edition_not_held",
+      "outcome": "expected_refusal",
+--
+      "id": "synthetic-nl/missing-edition/edition",
+      "kind": "missing_edition",
+      "known_issue": null,
+      "layer": "editions",
+      "observed": "2023-01-01_0",
+      "outcome": "success",
+```
+
+This differs from a day for which the publisher lists two editions, such as [1 January 2024 for Book 7 of the Dutch Civil Code](citations-and-dates.md#one-day-in-the-law-two-files). There, nothing is missing, and a second date settles which one you get. The Benchmark has no case for that yet.
+
+### Cases of your own
 
 You can also write [cases of your own](https://github.com/checkablelaw/benchmark/blob/main/docs/pack.md), about real law if you like. Keep those outside the repository.
 

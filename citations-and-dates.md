@@ -62,6 +62,15 @@ ok   vlrs/releases/0.1.0-beta.1/vectors/nl/known-on-changes-the-document.json na
 ok   vlrs/releases/0.1.0-beta.1/vectors/nl/known-on-changes-the-document.json 2 citation(s): fingerprint and span re-hashed from the publisher bytes
 ```
 
+The same happens with Book 7 of the Dutch Civil Code on 1 January 2024. The publisher's list, read on 23 December 2026, has two versions for that day, and [section 4.3 of VLRS](https://github.com/checkablelaw/vlrs/blob/main/core.md#43-resolving-a-moment-to-a-rendition) picks one by the second date:
+
+| `as_of` | `as_known_on` | Rendition |
+|---|---|---|
+| 2024-01-01 | 1 January to 12 February 2024 | `2024-01-01_0` |
+| 2024-01-01 | 13 February 2024 or later | `2024-01-01_1` |
+
+If your tool gets only the first date, it should ask for the second before it quotes. When both versions were shown on the second date as well, section 4.3 picks one by fixed rules, and the answer has to name the one it passed over.
+
 ### Choosing your dates
 
 For most questions, `as_of` is the day something happened: the purchase, the decision, the accident. If you want to know what the register shows today, use today's date for `as_known_on`. If you want to know which version the register showed at an earlier time, use that day. For Dutch law, that answer rests on the dates the publisher states now.
@@ -87,4 +96,4 @@ Read [how fingerprints work](fingerprints.md), or go straight to [checking a cit
 
 ---
 
-Checked on 22 December 2026 with Checkable CLI 0.1.0 and `checkablelaw/vlrs` at commit `8bdc2ca`, on macOS, Apple silicon.
+Checked on 22 December 2026 with Checkable CLI 0.1.0 and `checkablelaw/vlrs` at commit `8bdc2ca`, on macOS, Apple silicon. The two versions of Book 7 were read from the publisher's list on 23 December 2026.

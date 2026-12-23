@@ -6,6 +6,7 @@
     - [Fetching the publisher's file](#fetching-the-publishers-file)
 - [Checking a reference](#checking-a-reference)
 - [Checking a run](#checking-a-run)
+    - [Repeating one control](#repeating-one-control)
 - [Checking against another version](#checking-against-another-version)
 - [Next steps](#next-steps)
 
@@ -164,7 +165,135 @@ check law vlrs/runs/nl | grep -A 3 '^FAIL'
 This run has no failures, so nothing is printed. The exit code of this pipe is that of `grep`, so don't use it to tell whether the run passed.
 
 > [!WARNING]
-> For a run, `check law` checks the format of each row. It doesn't compare the rows with the publisher's files. See [what a check proves](what-a-check-proves.md#runs-are-checked-for-format).
+> For a run, `check law` checks the format of each row. It doesn't compare the rows with the publisher's files, so a pass doesn't repeat the run. See [what a check proves](what-a-check-proves.md#runs-are-checked-for-format).
+
+### Repeating one control
+
+A run also holds controls: references that were broken on purpose, to see whether the method notices. You can repeat one from the publisher's files. Control `nl-ctl-seeded-23` starts from article 435 of Book 1 of the Dutch Civil Code, which refers to article 287 of the Bankruptcy Act. The control changes that number to 287zq, which doesn't exist.
+
+You need Git, Python 3.9 or later and 165 MB of disk space. Start in an empty folder, with the VLRS repository at the commit this page was tested on:
+
+```sh
+git clone https://github.com/checkablelaw/vlrs
+git -C vlrs checkout --quiet b856840
+```
+
+Save this script as `repeat_control.py` in the same folder:
+
+```python
+import hashlib
+import http.client
+import json
+import pathlib
+import re
+import sys
+import urllib.request
+import xml.etree.ElementTree as ET
+
+BASE = "https://repository.officiele-overheidspublicaties.nl/bwb"
+FILES = pathlib.Path("publisher-files")
+
+
+def stop(reason):
+    sys.exit(f"STOPPED, no result: {reason}")
+
+
+def fetch(address):
+    path = FILES / address.rsplit("/", 1)[1]
+    if not path.exists():
+        try:
+            path.write_bytes(urllib.request.urlopen(f"{BASE}/{address}", timeout=120).read())
+        except (OSError, http.client.HTTPException) as error:
+            path.unlink(missing_ok=True)
+            stop(f"can't get {address}: {error}")
+    return path.read_bytes()
+
+
+def parse(name, data):
+    try:
+        return ET.fromstring(data)
+    except ET.ParseError as error:
+        stop(f"{name} isn't complete XML: {error}")
+
+
+FILES.mkdir(exist_ok=True)
+controls = pathlib.Path("vlrs/runs/nl/controls/seeded.jsonl")
+if not controls.exists():
+    stop("run this in the folder that holds your clone of vlrs")
+rows = controls.read_text("utf-8").splitlines()
+row = json.loads(rows[22]) if len(rows) == 25 else {}
+if row.get("id") != "nl-ctl-seeded-23":
+    stop("line 23 isn't nl-ctl-seeded-23. Check out commit b856840")
+law, day = row["target_regulation"], row["as_known_on"]
+changed = row["target_unit"].removeprefix("artikel ")
+original = changed.removesuffix("zq")
+expected = int(re.search(r"\((\d+) renditions", row["explanation"])[1])
+
+# The reference, in the publisher's own file.
+name = f"{row['source_regulation']}_{row['source_rendition']}.xml"
+source = fetch(f"{row['source_regulation']}/{row['source_rendition']}/xml/{name}")
+if "sha256:" + hashlib.sha256(source).hexdigest() != row["source_fingerprint"]:
+    stop(f"{name} doesn't have the fingerprint in the row")
+if f"artikel={original}\"".encode() not in source[row["reference_span_start"]:row["reference_span_end"]]:
+    stop(f"the reference in {name} isn't to article {original}")
+print(f"{name} refers to article {original}, and the control changes it to {changed}")
+
+# Every edition the publisher had listed on the day of the run.
+editions = [
+    edition for edition in parse("the publisher's list", fetch(f"{law}/manifest.xml")).findall("expression")
+    if edition.findtext("metadata/tijdstip_toegevoegd")[:10] <= day
+]
+if len(editions) != expected:
+    stop(f"the publisher lists {len(editions)} editions, and the run counted {expected}")
+
+shown = has_original = has_changed = other_digest = 0
+all_files = hashlib.sha256()
+for edition in editions:
+    label = edition.get("label")
+    data = fetch(f"{law}/{label}/xml/{law}_{label}.xml")
+    labels = {article.get("label") for article in parse(label, data).iter("artikel")}
+    if hashlib.sha512(data).hexdigest() != edition.findtext("manifestation[@label='xml']/metadata/hashcode"):
+        # The publisher's list states another digest for its editions up to October 2005.
+        if label > "2005-10-15_0":
+            stop(f"{label} doesn't have the digest in the publisher's list")
+        other_digest += 1
+    shown += edition.findtext("metadata/zichtdatum_start") <= day <= edition.findtext("metadata/zichtdatum_eind")
+    has_original += f"Artikel {original}" in labels
+    has_changed += changed.encode() in data
+    all_files.update(f"{label} {hashlib.sha256(data).hexdigest()}\n".encode())
+
+print(f"{len(editions)} editions read, {shown} of them shown on {day}")
+print(f"article {original} is in {has_original}, and {changed} is in {has_changed}")
+print(f"{other_digest} files have another digest than the publisher's list states")
+print(f"all files together: sha256:{all_files.hexdigest()}")
+if has_original != expected or has_changed or row["resolution"] != "dangling":
+    sys.exit("DIFFERENT from the published row")
+print("SAME as the published row: dangling")
+```
+
+Then run it. The first time, it downloads 80 files from the publisher into `publisher-files`, which takes a few minutes:
+
+```sh
+python3 repeat_control.py
+```
+
+```text
+BWBR0002656_2025-07-05_0.xml refers to article 287, and the control changes it to 287zq
+78 editions read, 73 of them shown on 2026-12-09
+article 287 is in 78, and 287zq is in 0
+11 files have another digest than the publisher's list states
+all files together: sha256:c1ec103fc0fd74d2dd1b3cda333735fd6a1dfe5b8265979c382a6c5378d873bf
+SAME as the published row: dangling
+```
+
+`SAME` means that you got the result in the published row, from the publisher's files and without the program that made the run. The run read the editions through the Bron API, and looked in those the publisher showed on 9 December 2026. The script also looks in the five the publisher no longer showed on that day.
+
+The script stops with `STOPPED, no result` and exit code 1 when a file is missing, isn't complete or has another digest than the publisher states. A missing file never counts as a missing article.
+
+> [!NOTE]
+> For the 11 editions up to October 2005, the publisher's list states another digest than the files have. For those, the script only checks that the XML is complete. If your last fingerprint, for all files together, is the one above, you read the same bytes as we did.
+
+One control says nothing about the other rows. To repeat the whole run, follow [its own instructions](https://github.com/checkablelaw/vlrs/blob/b856840/runs/nl/src/README.md).
 
 ## Checking against another version
 
@@ -178,4 +307,4 @@ To use the results in a script, read about [output and exit codes](output.md). T
 
 ---
 
-Checked on 22 December 2026 with Checkable CLI 0.1.0 and `checkablelaw/vlrs` at commit `8bdc2ca`, on macOS, Apple silicon. The commands also ran on 23 December 2026 at commit `b856840`, on Debian 13, x86_64.
+Checked on 22 December 2026 with Checkable CLI 0.1.0 and `checkablelaw/vlrs` at commit `8bdc2ca`, on macOS, Apple silicon. The commands also ran on 23 December 2026 at commit `b856840`, on Debian 13, x86_64. The control was repeated there from a new clone, with Python 3.13.5.
