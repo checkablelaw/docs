@@ -11,7 +11,7 @@
 
 ## Introduction
 
-[SEAL for PHP](https://github.com/steddle/seal) takes fingerprints, and writes and reads [SEAL](https://checkablelaw.org/standards/seal) statements in your own PHP application. Steddle maintains it, as the Composer package `steddle/seal`.
+[SEAL for PHP](https://github.com/steddle/seal) takes fingerprints, and writes and reads [SEAL](https://github.com/checkablelaw/seal) statements in your own PHP application. Steddle maintains it, as the Composer package `steddle/seal`.
 
 The library doesn't make or check the proof that ties a statement to a time. [Checking a seal](checking-a-seal.md#checking-when-it-was-sealed) explains that step.
 

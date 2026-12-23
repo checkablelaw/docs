@@ -10,7 +10,7 @@
 
 ## Introduction
 
-[VCRS for PHP](https://github.com/checkablelaw/vcrs-php) checks a claimant register against [VCRS](https://checkablelaw.org/standards/vcrs) in your own PHP application. You can grade the records, measure coverage and compute the snapshot root as part of your export, before anyone else sees it.
+[VCRS for PHP](https://github.com/checkablelaw/vcrs-php) checks a claimant register against [VCRS](https://github.com/checkablelaw/vcrs) in your own PHP application. You can grade the records, measure coverage and compute the snapshot root as part of your export, before anyone else sees it.
 
 It was written apart from Checkable CLI, so the two can check each other. On the standard's example register, they print the same report.
 

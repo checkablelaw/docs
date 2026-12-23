@@ -33,14 +33,14 @@ A standard says what a claim must state and how anyone checks it. There are four
 
 | Standard | What it covers | State |
 |---|---|---|
-| [VLRS](https://checkablelaw.org/standards/vlrs), the Verified Legal Reference Standard | How to cite a law, and how to follow a reference from one provision to another on a given day | Draft for consultation, latest release 0.1.0-beta.1 |
-| [VCRS](https://checkablelaw.org/standards/vcrs), the Verified Claimant Register Standard | How a claimant register shows who stands behind a collective action | Draft for consultation, latest release 0.2.0-beta.1 |
-| [SEAL](https://checkablelaw.org/standards/seal) | How to take a file's fingerprint and fix it in time. VLRS and VCRS use its fingerprints | Released, version 1.0 |
-| [CLFS](https://checkablelaw.org/standards/clfs) | How to report a fault in published law | Draft for comment, without a release |
+| [VLRS](https://github.com/checkablelaw/vlrs), the Verified Legal Reference Standard | How to cite a law, and how to follow a reference from one provision to another on a given day | Draft for consultation, latest release 0.1.0-beta.1 |
+| [VCRS](https://github.com/checkablelaw/vcrs), the Verified Claimant Register Standard | How a claimant register shows who stands behind a collective action | Draft for consultation, latest release 0.2.0-beta.1 |
+| [SEAL](https://github.com/checkablelaw/seal) | How to take a file's fingerprint and fix it in time. VLRS and VCRS use its fingerprints | Released, version 1.0 |
+| [CLFS](https://github.com/checkablelaw/clfs) | How to report a fault in published law | Draft for comment, without a release |
 
 These docs explain how to use the standards. The rules are in the standards themselves, and where the two differ, the standard decides.
 
-Each released version of VLRS and VCRS keeps its own address, which you can cite in a filing or a contract. Find it under [the versions of VLRS](https://checkablelaw.org/standards/vlrs/versions) or [of VCRS](https://checkablelaw.org/standards/vcrs/versions).
+Each released version of VLRS and VCRS keeps its files as released, so you can name it in a filing or a contract. Find them in the releases folder of [VLRS](https://github.com/checkablelaw/vlrs/tree/main/releases) or [VCRS](https://github.com/checkablelaw/vcrs/tree/main/releases).
 
 ## The tools
 

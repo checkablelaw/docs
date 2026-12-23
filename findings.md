@@ -25,7 +25,7 @@ A report, a registered fault and the format each have their own name:
 |---|---|
 | Submission | A private report about one fault, before anyone has reviewed it |
 | CLF | Short for Checkable Law Finding: one fault that has been registered, with its own ID |
-| [CLFS](https://checkablelaw.org/standards/clfs) | The draft format for a submission |
+| [CLFS](https://github.com/checkablelaw/clfs) | The draft format for a submission |
 
 A submission doesn't become a CLF by itself. Someone other than the reporter has to review it first. No CLF has been registered so far.
 
