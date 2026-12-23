@@ -22,6 +22,7 @@ The guides repeat short parts of these works. Each part keeps the licence of the
 | [Checkable CLI](https://github.com/checkablelaw/cli) | Its messages, and the commands that install it | Apache 2.0 |
 | [VCRS for PHP](https://github.com/checkablelaw/vcrs-php) | Its commands, class names and results, and a few sentences from its README | Apache 2.0 |
 | [GitHub Actions](https://github.com/checkablelaw/actions) | The example workflow and the report of `vlrs-check` | Apache 2.0 |
-| Basiswettenbestand, the Dutch register of legislation | Identifiers, file addresses and a few words of law | CC0 1.0 |
+| [Source template](https://github.com/checkablelaw/source-template) | Its example law, its output and parts of its README | Apache 2.0 for the code, CC BY 4.0 for the text |
+| Basiswettenbestand, the Dutch register of legislation | Identifiers, file addresses, the field names of its manifest and a few words of law | CC0 1.0 |
 
 The pages follow the shape of [Laravel's documentation](https://github.com/laravel/docs). None of their text was copied from it.

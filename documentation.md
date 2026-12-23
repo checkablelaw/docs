@@ -16,6 +16,8 @@
 - ## Other tools
     - [GitHub Actions](github-actions.md)
     - [Benchmark](benchmark.md)
+- ## Sources
+    - [Building a Source](building-a-source.md)
 - ## SDKs
     - [VCRS for PHP](vcrs-for-php.md)
 - ## Standards

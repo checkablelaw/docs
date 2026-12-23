@@ -52,6 +52,8 @@ You can't download a Source yet, and the Engine isn't public. The first Source h
 
 You can already cite a law from the publisher's own file, without a Source. [Checking law](checking-law.md#checking-your-own-citation) shows how.
 
+You can build a Source of your own from a template, check it and ask for a review. [Building a Source](building-a-source.md) takes you through it.
+
 ## Next steps
 
 To see why every answer depends on two dates, read [citations and dates](citations-and-dates.md). To test how a program handles these answers, use the [Benchmark](benchmark.md).
