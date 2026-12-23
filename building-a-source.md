@@ -417,6 +417,10 @@ An absence only counts when nothing is left where the article could be. Otherwis
 - for an article, any part inside another article that `witness.py` returns without a number, such as a list
 - for a paragraph, the text of its article outside the paragraphs, so all of an article without paragraphs
 - markup, titles and other parts without law where the number occurs
+- an article or paragraph whose number could cover several, such as `5-9`, `7 and 8` or `5 ff.`
+- a file in `RETRIEVAL.tsv` that belongs to no edition in `facts.json`, such as an annex the publisher keeps apart
+
+`ARTICLE` in `witness.py` is the pattern for the number of one article. Make sure a range doesn't fit it: a pattern such as `.+` takes `5-9` for one article, and then article 7 can wrongly count as absent.
 
 In the file about tea, article 7 could still be in the annex, which contains a 7. Read the annex, then record its bytes, their SHA-256 and what they hold instead:
 
@@ -432,6 +436,14 @@ This command gives the SHA-256 of those bytes. Here `skip` is the start and `cou
 ```sh
 dd bs=1 skip=22 count=25 if=<file> 2>/dev/null | shasum -a 256
 ```
+
+For a separate file, read all of it and give its path in `file` instead of `at`, with its SHA-256 from `RETRIEVAL.tsv`:
+
+```json
+{"file": "inputs/<law>/annex.xml", "sha256": "<its SHA-256>", "reason": "the annex lists tide times and has no articles"}
+```
+
+No command notices an annex that isn't in `inputs/`, even when the law refers to it. Check whether the publisher keeps annexes apart before you state an absence.
 
 Give every place its own mention and its own reason. A reason that you copy to another entry proves neither. Don't quote a protected text in it. The absence is unproven again when a place changes, is missing or doesn't belong there.
 
@@ -541,4 +553,4 @@ To cite an article from your files, read [checking law](checking-law.md#checking
 
 ---
 
-Checked on 23 December 2026 with `checkablelaw/source-template` at commit `7ce6859`, Python 3.15.2 and 3.9.6, on macOS, Apple silicon.
+Checked on 23 December 2026 with `checkablelaw/source-template` at commit `7ce6859`, Python 3.15.2 and 3.9.6, on macOS, Apple silicon. The commands on the template's own example and the separate annex also ran at commit `cf9f8a0`, on Debian 13, x86_64.
