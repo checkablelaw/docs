@@ -17,7 +17,7 @@ Each Source covers one publisher, such as the Dutch register of legislation. It 
 
 - the publisher's files, byte for byte, each with a [fingerprint](fingerprints.md)
 - the days on which each edition was in force, and the days on which the publisher showed it
-- an index that says where every article starts and ends in each file
+- an index that says where every article starts and ends in each file the Source can read
 
 The Engine is the program that installs a Source and answers questions from it. You give it an article and a day. It picks the edition that was in force, and returns the passage with the name of the edition, the place in the file and the fingerprint. That is what a [checkable citation](citations-and-dates.md) needs.
 
@@ -29,7 +29,7 @@ When a program can't find an article, that doesn't mean the article doesn't exis
 |---|---|
 | Found | The edition in force on that day has the article, and here it is |
 | Absent | The whole edition was checked, by a program or a person, and it doesn't have the article |
-| Not indexed | The article wasn't found, but the check didn't cover the whole edition. It may still be there |
+| Not indexed | The article wasn't found, but its absence isn't proven. It may still be there |
 | Edition not held | An edition was in force on that day, but this Source doesn't have its file |
 | Outside coverage | The Source makes no claim about that day |
 
