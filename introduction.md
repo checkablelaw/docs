@@ -37,7 +37,7 @@ You don't have to implement a standard to use it. These tools run the checks for
 |---|---|---|
 | [Checkable CLI](installation.md) | Checks law, registers and seals from your terminal with one command, `check` | Release 0.1.0 |
 | [VCRS for PHP](vcrs-for-php.md) | Checks a claimant register from your own PHP code | No release yet |
-| [GitHub Actions](github-actions.md) | Check the format of a project's list of faulty references on every push | Alpha, no release yet |
+| [GitHub Actions](github-actions.md) | Run checks in your repository's workflow. The first, `vlrs-check`, checks the format of a project's list of faulty references on every push | Alpha, no release yet |
 | [Benchmark](benchmark.md) | Tests how a tool looks up and cites the law of a given day, on made-up law | Alpha, no release yet |
 
 If you would rather write your own checker, VLRS, VCRS and SEAL publish test vectors: cases with the answer an implementation must give.
