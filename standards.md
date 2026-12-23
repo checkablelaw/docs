@@ -45,12 +45,7 @@ SEAL covers the fingerprint, the canonical form of JSON and the statement that n
 
 ## CLFS
 
-CLFS is a proposed format for exchanging reports about faults in published law. It's a draft for comment and has no release. [Its README](https://github.com/checkablelaw/clfs#formats) lists the formats and the state of each one. Release 0.1.0 of Checkable CLI doesn't check them.
-
-> [!WARNING]
-> Don't put a real report in an issue. Issues are public, and no intake for reports is open.
-
-To comment on the format, [open an issue](https://github.com/checkablelaw/clfs/issues).
+CLFS is a proposed format for reporting a fault in published law. It's a draft for comment and has no release. You can't send in a report yet. [Findings and CLFS](findings.md) shows how to check the example report and where to comment. The source is in [checkablelaw/clfs](https://github.com/checkablelaw/clfs).
 
 ## Versions and citing
 

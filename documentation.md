@@ -6,6 +6,8 @@
     - [Citations and dates](citations-and-dates.md)
     - [Fingerprints](fingerprints.md)
     - [What a check proves](what-a-check-proves.md)
+    - [Sources](sources.md)
+    - [Findings and CLFS](findings.md)
 - ## Checkable CLI
     - [Checking law](checking-law.md)
     - [Checking a register](checking-a-register.md)
@@ -13,6 +15,7 @@
     - [Output and exit codes](output.md)
 - ## Other tools
     - [GitHub Actions](github-actions.md)
+    - [Benchmark](benchmark.md)
 - ## SDKs
     - [VCRS for PHP](vcrs-for-php.md)
 - ## Standards

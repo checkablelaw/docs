@@ -1,46 +1,53 @@
 # Introduction
 
-- [Meet Checkable Law](#meet-checkable-law)
+- [What you can do with it](#what-you-can-do-with-it)
 - [The standards](#the-standards)
 - [The tools](#the-tools)
+- [What isn't open yet](#what-isnt-open-yet)
 - [What a check covers](#what-a-check-covers)
 - [Who runs it](#who-runs-it)
 - [Next steps](#next-steps)
 
-## Meet Checkable Law
+## What you can do with it
 
-Checkable Law publishes open standards and tools for legal claims that anyone can check. If your software, your research or your register says something about the law, these help someone else verify it without having to trust you.
+Checkable Law helps you show what the law said on a given day, so that someone else can check it without having to trust you. It also covers two other things people have to take on trust: who stands behind a collective action, and whether a file has changed.
 
-Imagine your application tells a customer what article 119a said on 1 June 2019. To check that, the customer needs to know which version of the law you read, where the article sits in it and which bytes you saw. A checkable citation states all three. Anyone with a copy of the publisher's file can then check it against the fingerprint and read the same bytes you did.
+Suppose your application, or your legal opinion, says what article 119a said on 1 June 2019. To check that, a reader needs to know which version of the law you read, where the article sits in it and which bytes you saw. A checkable citation states all three. Anyone with a copy of the publisher's file can then compare it with the fingerprint and read what you read.
+
+If you're a lawyer, start with [what a check proves](what-a-check-proves.md). It says what you can rely on and what you still have to judge yourself. If you build software, [install Checkable CLI](installation.md) and [run your first check](first-check.md).
 
 ## The standards
 
-A standard sets what a claim must state and how anyone checks it. There are four:
+A standard says what a claim must state and how anyone checks it. There are four:
 
-| Standard | What it covers |
-|---|---|
-| [VLRS](https://vlrs.org), the Verified Legal Reference Standard | How to cite a text of law down to the byte, and how to resolve a reference between provisions against a date |
-| [VCRS](https://vcrs.org), the Verified Claimant Register Standard | How a claimant register shows who stands behind a collective action |
-| [SEAL](https://github.com/checkablelaw/seal) | The fingerprint, the canonical JSON and the statement that VLRS and VCRS rest on |
-| [CLFS](https://github.com/checkablelaw/clfs) | A proposed format for exchanging reports about faults in published law |
+| Standard | What it covers | State |
+|---|---|---|
+| [VLRS](https://vlrs.org), the Verified Legal Reference Standard | How to cite a law, and how to follow a reference from one provision to another on a given day | Draft for consultation |
+| [VCRS](https://vcrs.org), the Verified Claimant Register Standard | How a claimant register shows who stands behind a collective action | Draft for consultation |
+| [SEAL](https://github.com/checkablelaw/seal) | How to take a file's fingerprint and fix it in time. VLRS and VCRS use its fingerprints | Released, version 1.0 |
+| [CLFS](https://github.com/checkablelaw/clfs) | How to report a fault in published law | Draft for comment, without a release |
 
-VLRS, VCRS and CLFS are drafts for consultation. SEAL 1.0 is released.
-
-You can comment on the CLFS format, but you can't submit a report about a fault: no intake is open. [The standards](standards.md#clfs) says where to comment.
+[The standards](standards.md) helps you choose one and says how to cite it.
 
 ## The tools
 
 You don't have to implement a standard to use it. These tools run the checks for you:
 
-| Tool | What it does |
-|---|---|
-| [Checkable CLI](https://github.com/checkablelaw/cli) | Checks law, registers and seals from your terminal with one command, `check` |
-| [VCRS for PHP](https://github.com/checkablelaw/vcrs-php) | Validates a claimant register from PHP |
-| [GitHub Actions](https://github.com/checkablelaw/actions) | Run a check in your repository's workflow. [The first one](github-actions.md) tests that a project's `formalisation.json` and fault rows match the shared format. A fault row is one entry that describes a possible problem with a reference |
+| Tool | What it does | State |
+|---|---|---|
+| [Checkable CLI](installation.md) | Checks law, registers and seals from your terminal with one command, `check` | Release 0.1.0 |
+| [VCRS for PHP](vcrs-for-php.md) | Checks a claimant register from your own PHP code | No release yet |
+| [GitHub Actions](github-actions.md) | Check the format of a project's list of faulty references on every push | Alpha, no release yet |
+| [Benchmark](benchmark.md) | Tests how a tool looks up and cites the law of a given day, on made-up law | Alpha, no release yet |
 
-Checkable CLI and VCRS for PHP are pre-releases. The GitHub Actions are in alpha and have no release yet. Release 0.1.0 of Checkable CLI doesn't check CLFS.
+If you would rather write your own checker, VLRS, VCRS and SEAL publish test vectors: cases with the answer an implementation must give.
 
-If you would rather write your own, VLRS, VCRS and SEAL publish test vectors: cases with the answer an implementation must give.
+## What isn't open yet
+
+Two parts of Checkable Law are still being built:
+
+- **Looking up the law.** [Sources](sources.md) hold the publishers' files, and a program called the Engine finds the passage that was in force on a day. You can't download either yet.
+- **Reporting a fault.** [Findings](findings.md) will record faults in published law. You can follow a made-up example and comment on the format, but you can't send in a report.
 
 ## What a check covers
 
@@ -53,7 +60,9 @@ When `check` passes a citation, the bytes it points at match its fingerprints. I
 
 ## Who runs it
 
-[Steddle Group B.V.](https://steddle.com) hosts Checkable Law and drafts the standards. It also runs services that implement them, so it has an interest in them. Conformance never depends on a Steddle product. [The draft governance](https://github.com/checkablelaw/.github/blob/main/GOVERNANCE.md) says who decides.
+[Steddle Group B.V.](https://steddle.com) runs Checkable Law for now. It drafts the standards, maintains the tools and pays for the hosting. It also runs services that implement the standards, so it has an interest in them.
+
+You never need a Steddle product to meet a standard. The texts and the tools are free to use, and anyone may build their own. The aim is for Checkable Law to stand on its own, with its own legal entity and more than one maintainer. [The draft governance](https://github.com/checkablelaw/.github/blob/main/GOVERNANCE.md) says who decides until then.
 
 ## Next steps
 
