@@ -1,88 +1,108 @@
 # Your first check
 
 - [Introduction](#introduction)
-- [Checking a citation](#checking-a-citation)
-- [Reading the citation](#reading-the-citation)
+- [Writing the citation](#writing-the-citation)
+- [Checking the citation](#checking-the-citation)
 - [Breaking the citation](#breaking-the-citation)
 - [Verifying it without Checkable CLI](#verifying-it-without-checkable-cli)
 - [Troubleshooting](#troubleshooting)
 
 ## Introduction
 
-Check a real citation of Dutch law, break it and watch the check fail. Then verify the same citation with standard commands, so you don't have to take our tool's word for it.
+You bought a TV in a Dutch shop on 15 June 2022, and it broke eight months later. Under article 18a of Book 7 of the Dutch Civil Code, a fault that shows within a year is presumed to have been there at delivery, with exceptions. Until 26 April 2022, that period was six months.
 
-Before you start, [install Checkable CLI](installation.md) and make sure you have [Git](installation.md#what-you-need).
+In this guide you check a citation of that article, break it and watch the check fail. Then you repeat the check with standard commands, so you don't have to take our tool's word for it.
 
-## Checking a citation
+Before you start, [install Checkable CLI](installation.md).
 
-The VLRS repository holds test citations together with the publisher's files they cite. Clone it to get both. It takes about 116 MB on disk:
+## Writing the citation
 
-```sh
-git clone --depth 1 https://github.com/checkablelaw/vlrs
-```
-
-One of those files cites article 119a of Book 6 of the Dutch Civil Code. To check it, pass the file to `check law`. The `--cache` option names the folder that holds the publisher's files, so the check runs offline:
-
-```sh
-check law vlrs/releases/0.1.0-beta.1/vectors/nl/citation-verifies.json --cache vlrs/checker/cache
-```
-
-All three checks report `ok`, and the exit code is 0:
-
-```text
-checking a test vector
-ok   vlrs/releases/0.1.0-beta.1/vectors/nl/citation-verifies.json against vector.schema.json
-ok   vlrs/releases/0.1.0-beta.1/vectors/nl/citation-verifies.json names the version checked, 0.1.0-beta.1
-ok   vlrs/releases/0.1.0-beta.1/vectors/nl/citation-verifies.json 1 citation(s): fingerprint and span re-hashed from the publisher bytes
-```
-
-## Reading the citation
-
-The last of those checks compared the citation with the publisher's file. The JSON file you passed is a test vector, a case with its expected answer, and it holds the citation under `expected.citation`. These are the fields the check needed:
+Save this as `tv.json`:
 
 ```json
-"rendition": "2019-04-01_0",
-"unit": {
+{
+  "register": "bwb",
+  "jurisdiction": "nl",
+  "regulation": "BWBR0005290",
+  "rendition": "2022-04-27_0",
+  "unit": {
     "kind": "artikel",
-    "number": "119a"
-},
-"fingerprint": "sha256:c0c5433f5c4ca92aeee2faca17d1cfdef3597d8ec7ec1036b7b03971321af8a3",
-"span": {
-    "start": 349072,
-    "end": 361267,
-    "fingerprint": "sha256:431de57aef280d91267fbd297ee4745143852dc85d7ccf977df0f6bf4ec60e3b"
+    "number": "18a"
+  },
+  "fingerprint": "sha256:b6804df838b721ecec2209bfaafc2c73de66876214d4dbd11222f93f59c07a17",
+  "span": {
+    "start": 114518,
+    "end": 118839,
+    "fingerprint": "sha256:0d35f1a264643d6bdcf4fd2eb6aeb064e347ce9a2e78259c32ef6efad8fc388a"
+  },
+  "in_force": {
+    "from": "2022-04-27",
+    "until": "2022-06-30"
+  },
+  "as_of": "2022-06-15",
+  "as_known_on": "2026-12-23",
+  "publisher_url": "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0005290/2022-04-27_0/xml/BWBR0005290_2022-04-27_0.xml",
+  "caveats": [
+    {
+      "kind": "windows_as_stated_now",
+      "manifest_read_on": "2026-12-23"
+    },
+    {
+      "kind": "not_authentic",
+      "authentic_in": ["Staatsblad"]
+    }
+  ],
+  "basis": "mechanical"
 }
 ```
 
-The `rendition` is the publisher's label for this version of Book 6, and `fingerprint` is the SHA-256 of the whole file. The `span` says where the article starts and ends in that file, in bytes, with a fingerprint of those bytes alone.
+These fields do the work:
 
-The citation also states two dates. The `as_of` date is the day whose law you ask about, here 1 June 2019. The `as_known_on` date is the day whose view of the register counts, here 1 January 2020. [Section 4 of VLRS](https://github.com/checkablelaw/vlrs/blob/main/core.md#4-two-dates) explains why a citation needs both.
+- `regulation` and `rendition` name Book 7 and the publisher's label for one version of it.
+- `fingerprint` is the SHA-256 of the whole file.
+- `span` says where the article starts and ends in that file, in bytes, with a fingerprint of those bytes alone.
+- `as_of` is the day whose law you ask about, here the day you bought the TV. `in_force` is the period the publisher states for this version.
+
+[Citations and dates](citations-and-dates.md) explains the second date, `as_known_on`, and the caveats. The rule behind the two dates is in [section 4 of VLRS](https://github.com/checkablelaw/vlrs/blob/main/core.md#4-two-dates).
+
+## Checking the citation
+
+Pass the file to `check law`. The `--fetch` option downloads the publisher's file, about 4 MB, and keeps it in a cache on your machine:
+
+```sh
+check law tv.json --fetch
+```
+
+Both checks report `ok`, and the exit code is 0:
+
+```text
+got  https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0005290/2022-04-27_0/xml/BWBR0005290_2022-04-27_0.xml
+checking a citation
+ok   tv.json against citation.schema.json
+ok   tv.json: fingerprint and span re-hashed from the publisher bytes
+```
+
+The first says that the citation has the right format. The second says that the file and the article have the fingerprints the citation states.
 
 > [!WARNING]
-> `check` compares fingerprints with bytes. It doesn't compare the article number or the dates. If you change the number to 120, or `as_of` to 1 June 2025, this citation still passes. Read the bytes to confirm that they are the article the citation names, and compare `as_of` with the period the publisher states for that version. [What a check proves](what-a-check-proves.md#labels-and-dates-are-not-checked) shows both examples.
+> `check` doesn't compare the article number or the dates. If you change `as_of` to 15 June 2020, this citation still passes, although the period was six months then. Read the article, and compare `as_of` with the period the publisher states for the version. [What a check proves](what-a-check-proves.md#labels-and-dates-are-not-checked) shows more examples.
 
 ## Breaking the citation
 
 To see a check fail, copy the citation and end its span one byte early:
 
 ```sh
-sed 's/361267/361266/' vlrs/releases/0.1.0-beta.1/vectors/nl/citation-verifies.json > broken.json
+sed 's/118839/118838/' tv.json > broken.json
+check law broken.json
 ```
 
-Now check the copy:
-
-```sh
-check law broken.json --cache vlrs/checker/cache
-```
-
-This time the last check fails, and the exit code is 1. The message says that the bytes in the span no longer have the fingerprint the citation states:
+This time you don't need `--fetch`, because the file is in the cache. The last check fails, and the exit code is 1. The message says that the bytes in the span don't have the fingerprint the citation states:
 
 ```text
-checking a test vector
-ok   broken.json against vector.schema.json
-ok   broken.json names the version checked, 0.1.0-beta.1
-FAIL broken.json 1 citation(s): fingerprint and span re-hashed from the publisher bytes
-    the span of sha256:c0c5433f5c4ca92aeee2faca17d1cfdef3597d8ec7ec1036b7b03971321af8a3 is not sha256:431de57aef280d91267fbd297ee4745143852dc85d7ccf977df0f6bf4ec60e3b
+checking a citation
+ok   broken.json against citation.schema.json
+FAIL broken.json: fingerprint and span re-hashed from the publisher bytes
+    the span of sha256:b6804df838b721ecec2209bfaafc2c73de66876214d4dbd11222f93f59c07a17 is not sha256:0d35f1a264643d6bdcf4fd2eb6aeb064e347ce9a2e78259c32ef6efad8fc388a
 ```
 
 ## Verifying it without Checkable CLI
@@ -90,35 +110,37 @@ FAIL broken.json 1 citation(s): fingerprint and span re-hashed from the publishe
 You can repeat the check with commands your system already has. Start by downloading the file from the Dutch publisher and computing its fingerprint. On Linux, use `sha256sum` in place of `shasum -a 256`:
 
 ```sh
-curl -fsS -o book6.xml https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0005289/2019-04-01_0/xml/BWBR0005289_2019-04-01_0.xml
-shasum -a 256 book6.xml
+curl -fsS -o book7.xml https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0005290/2022-04-27_0/xml/BWBR0005290_2022-04-27_0.xml
+shasum -a 256 book7.xml
 ```
 
 ```text
-c0c5433f5c4ca92aeee2faca17d1cfdef3597d8ec7ec1036b7b03971321af8a3  book6.xml
+b6804df838b721ecec2209bfaafc2c73de66876214d4dbd11222f93f59c07a17  book7.xml
 ```
 
-That is the `fingerprint` in the citation, so the publisher serves the file the citation names. The offline check couldn't show that, because it read [the copy in the VLRS repository](what-a-check-proves.md#an-offline-check-doesnt-show-the-origin).
+That is the `fingerprint` in the citation, so the publisher serves the file the citation names.
 
-Next, cut the article out of the file. The span starts at 349072, but `tail` counts from 1, so you pass 349073. The article is 361267 - 349072 = 12195 bytes long:
+Next, cut the article out of the file. The span starts at 114518, but `tail` counts from 1, so you pass 114519. The article is 118839 - 114518 = 4321 bytes long:
 
 ```sh
-tail -c +349073 book6.xml | head -c 12195 > article.xml
+tail -c +114519 book7.xml | head -c 4321 > article.xml
 shasum -a 256 article.xml
 ```
 
 ```text
-431de57aef280d91267fbd297ee4745143852dc85d7ccf977df0f6bf4ec60e3b  article.xml
+0d35f1a264643d6bdcf4fd2eb6aeb064e347ce9a2e78259c32ef6efad8fc388a  article.xml
 ```
 
-That is the fingerprint of the span. Finally, open `article.xml` and read it. Its first tag carries `label="Artikel 119a"`, so these bytes are the article the citation names.
+That is the fingerprint of the span. Finally, open `article.xml` and read it. Its first tag carries `label="Artikel 18a"`, and its second paragraph has the words `binnen één jaar na aflevering`, "within one year of delivery".
+
+You have now checked the text. Whether it decides your case is a separate question, and here the law answers part of it: [article 196a of the act on transitional law](https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0002565/2022-04-27_0/xml/BWBR0002565_2022-04-27_0.xml) keeps the old rule for anything a consumer bought before 27 April 2022. That's why the citation asks about the day you bought the TV and not the day it broke.
 
 ## Troubleshooting
 
-If `check` reports that a file `is not in the cache`, it can't find the publisher's file. Run the command from the folder that holds `vlrs`, or add `--fetch` to download the file from the publisher. With `--fetch`, a `skip` line means that the publisher has updated its list of versions since the citation was made.
+If `check` reports that a file `is not in the cache`, add `--fetch` to download it from the publisher. Read the address first, because `check` downloads from any address the citation gives.
 
-If you see `names 0.1.0-beta.2, not 0.1.0-beta.1` or `the keyword 'maxProperties' is not implemented`, you're checking the current draft of VLRS, which release 0.1.0 doesn't support. Use the files under `vlrs/releases/0.1.0-beta.1`.
+If it says that `the publisher served other bytes`, the file at that address isn't the one the citation was made from. The publisher may have replaced it, or the citation may name the wrong version.
 
 ---
 
-Checked on 22 December 2026 with Checkable CLI 0.1.0 and `checkablelaw/vlrs` at commit `8bdc2ca`, on macOS, Apple silicon. The checks before "Verifying it without Checkable CLI" also ran on Ubuntu 24.04, x86_64. The changed number and date were checked on 23 December 2026 at commit `e78a71b`, on Debian 13, x86_64.
+Checked on 23 December 2026 with Checkable CLI 0.1.0, on Debian 13, x86_64.

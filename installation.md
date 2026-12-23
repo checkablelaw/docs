@@ -16,7 +16,7 @@ Checkable CLI gives you one command, `check`, which checks citations, registers 
 
 ## What you need
 
-You need `curl` and your system's CA certificates to download the binary, and Git to get the files for [your first check](first-check.md).
+You need `curl` and your system's CA certificates to download the binary, and Git for the guides that use files from our repositories. [Your first check](first-check.md) doesn't need Git.
 
 macOS comes with `curl` and the certificates. If `git --version` fails, install Git with Apple's command line tools:
 

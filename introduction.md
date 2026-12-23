@@ -10,11 +10,22 @@
 
 ## What you can do with it
 
-Checkable Law helps you show what the law said on a given day, so that someone else can check it without having to trust you. It also covers two other things people have to take on trust: who stands behind a collective action, and whether a file has changed.
+Checkable Law builds open tools for software that uses the law. They let you show people the passage behind an answer, the date it applied and the publisher's original file, so they can check it themselves.
 
-Suppose your application, or your legal opinion, says what article 119a of Book 6 of the Dutch Civil Code said on 1 June 2019. To check that, a reader needs to know which version of the law you read and where the article stands in it. A checkable citation states both. It also gives the file's [fingerprint](fingerprints.md), a code that changes when the file changes. Anyone can then fetch the publisher's file, compare the fingerprint and read what you read.
+Take a TV that breaks eight months after you bought it in a Dutch shop. Who has to prove when the fault began? That depends on the day you bought it:
 
-If you're a lawyer, start with [what a check proves](what-a-check-proves.md). It says what you can rely on and what you still have to judge yourself. If you build software, [install Checkable CLI](installation.md) and [run your first check](first-check.md).
+| You bought it on | A fault is presumed to have been there at delivery if it shows within | Dutch Civil Code |
+|---|---|---|
+| 15 June 2020 | six months | Article 7:18(2) |
+| 15 June 2022 | one year | Article 7:18a(2) |
+
+Both rules have exceptions, and neither sets the length of a warranty. An app that always answers from the latest text gets the first TV wrong, and its user can't see why.
+
+A checkable citation names the article, the version of the law and the day you asked about. It also gives the file's [fingerprint](fingerprints.md), a code that changes when the file changes. Anyone can then fetch the publisher's file, compare the fingerprint and read what you read.
+
+If you're a lawyer, start with [what a check proves](what-a-check-proves.md). It says what you can rely on and what you still have to judge yourself. If you build software, [install Checkable CLI](installation.md) and [check the citation for the second TV](first-check.md).
+
+The same approach covers two other things people have to take on trust: [who stands behind a collective action](checking-a-register.md), and [whether a file has changed](checking-a-seal.md).
 
 ## The standards
 
@@ -65,4 +76,4 @@ You never need a Steddle product to meet a standard. The texts and the tools are
 
 ## Next steps
 
-[Install Checkable CLI](installation.md), then [run your first check](first-check.md) on a real citation of Dutch law. If you work with a claimant register or a sealed file, go from the installation to [checking a register](checking-a-register.md) or [checking a seal](checking-a-seal.md).
+[Install Checkable CLI](installation.md), then [run your first check](first-check.md) on the law behind the TV. If you work with a claimant register or a sealed file, go from the installation to [checking a register](checking-a-register.md) or [checking a seal](checking-a-seal.md).
