@@ -30,7 +30,7 @@ You make four things:
 | The second reading | Finds them again by another route, so a mistake in the reader shows |
 | The answers | Lookups you worked out from the publisher's file yourself, which the reader has to match |
 
-When the second reading and the answers agree with the reader, you can build a package: the files, with an index of what the reader found in them. The Engine installs that package and answers lookups from it.
+When the second reading and the answers agree with the reader, you can build a package: the files, with an index of what the reader found in them. The Engine, Checkable Law's program for looking up law, installs that package and answers from it.
 
 > [!NOTE]
 > The Engine isn't public, so you can't install your package yourself. You can write, check and test the whole Source without it.
@@ -256,7 +256,7 @@ python3 -c 'import sys; d = open(sys.argv[1], "rb").read(); t = sys.argv[2].enco
 
 The first number is how often the text occurs. When it isn't 1, the command gives the place of the first one only. Pass a text of several lines as `"$(printf 'Article 1\nTea is hot.')"`.
 
-Give every edition your reader can read at least one `found` case. Include a whole article, a paragraph, a letter outside ASCII and a repealed paragraph when the law has them. Add the first and the last day of an edition too, because a wrong date shows there first.
+Give every edition your reader can read at least one `found` case. Also add a case for an article that isn't there, with the outcome `not_indexed` or `absent_in_edition`, because the tests fail without one. Include a whole article, a paragraph, a letter outside ASCII and a repealed paragraph when the law has them. Add the first and the last day of an edition too, because a wrong date shows there first.
 
 ## Reading each file twice
 
