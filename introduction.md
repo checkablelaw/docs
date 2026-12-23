@@ -33,12 +33,14 @@ A standard says what a claim must state and how anyone checks it. There are four
 
 | Standard | What it covers | State |
 |---|---|---|
-| [VLRS](https://vlrs.org), the Verified Legal Reference Standard | How to cite a law, and how to follow a reference from one provision to another on a given day | Draft for consultation |
-| [VCRS](https://vcrs.org), the Verified Claimant Register Standard | How a claimant register shows who stands behind a collective action | Draft for consultation |
-| [SEAL](https://github.com/checkablelaw/seal) | How to take a file's fingerprint and fix it in time. VLRS and VCRS use its fingerprints | Released, version 1.0 |
-| [CLFS](https://github.com/checkablelaw/clfs) | How to report a fault in published law | Draft for comment, without a release |
+| [VLRS](https://checkablelaw.org/standards/vlrs), the Verified Legal Reference Standard | How to cite a law, and how to follow a reference from one provision to another on a given day | Draft for consultation, latest release 0.1.0-beta.1 |
+| [VCRS](https://checkablelaw.org/standards/vcrs), the Verified Claimant Register Standard | How a claimant register shows who stands behind a collective action | Draft for consultation, latest release 0.2.0-beta.1 |
+| [SEAL](https://checkablelaw.org/standards/seal) | How to take a file's fingerprint and fix it in time. VLRS and VCRS use its fingerprints | Released, version 1.0 |
+| [CLFS](https://checkablelaw.org/standards/clfs) | How to report a fault in published law | Draft for comment, without a release |
 
-[The standards](standards.md) helps you choose one and shows where to find the version to cite.
+These docs explain how to use the standards. The rules are in the standards themselves, and where the two differ, the standard decides.
+
+Each released version of VLRS and VCRS keeps its own address, which you can cite in a filing or a contract. Find it under [the versions of VLRS](https://checkablelaw.org/standards/vlrs/versions) or [of VCRS](https://checkablelaw.org/standards/vcrs/versions).
 
 ## The tools
 
@@ -52,7 +54,7 @@ You don't have to implement a standard to use it. These tools run the checks for
 | [GitHub Actions](github-actions.md) | Run checks in your repository's workflow. The first, `vlrs-check`, checks the format of a project's list of faulty references on every push | Alpha, no release yet |
 | [Benchmark](benchmark.md) | Tests how a tool looks up and cites the law of a given day, on made-up law | Alpha, no release yet |
 
-If you would rather write your own checker, VLRS, VCRS and SEAL publish test vectors: cases with the answer an implementation must give.
+If you would rather write your own checker, VLRS, VCRS and SEAL publish test vectors in the `vectors` folder of their repositories: cases with the answer an implementation must give.
 
 ## What isn't open yet
 

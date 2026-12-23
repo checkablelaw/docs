@@ -22,7 +22,10 @@
     - [VCRS for PHP](vcrs-php.md)
     - [SEAL for PHP](seal-php.md)
 - ## Standards
-    - [The standards](standards.md)
+    - [VLRS](https://checkablelaw.org/standards/vlrs)
+    - [VCRS](https://checkablelaw.org/standards/vcrs)
+    - [SEAL](https://checkablelaw.org/standards/seal)
+    - [CLFS](https://checkablelaw.org/standards/clfs)
 - ## Contributing
     - [Contribution guide](https://github.com/checkablelaw/.github/blob/main/CONTRIBUTING.md)
     - [Governance](https://github.com/checkablelaw/.github/blob/main/GOVERNANCE.md)

@@ -12,7 +12,7 @@
 
 Laws change, and so do the files that publish them. A citation that names only an article leaves the reader guessing which text you read. VLRS citations close that gap by naming one version of the text, the bytes you read and the dates your answer depends on.
 
-The rules themselves are in [VLRS](https://vlrs.org/core).
+The rules themselves are in [the core of VLRS](https://checkablelaw.org/standards/vlrs/core), which is the same in every jurisdiction. An annex then maps it to one publisher's register. The Netherlands has [the first annex](https://github.com/checkablelaw/vlrs/blob/main/annexes/nl.md).
 
 ## What a citation points at
 

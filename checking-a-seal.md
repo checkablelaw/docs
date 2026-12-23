@@ -12,6 +12,8 @@
 
 A seal shows that a file is identical to one that existed no later than a certain time. It has two parts: a statement, which names files by their fingerprints, and a proof, which ties that statement to a block in the Bitcoin blockchain. The `check seal` command checks the statement and the files. You check the proof with other tools, as [described below](#checking-when-it-was-sealed).
 
+The rules are in [SEAL](https://checkablelaw.org/standards/seal), which is short enough to read in one sitting.
+
 ## Writing a statement
 
 If someone gave you a sealed file, you already have a statement and can skip to [checking it](#checking-the-statement). To try the command without one, create a file and take its [fingerprint](fingerprints.md):

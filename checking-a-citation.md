@@ -11,7 +11,7 @@
 
 ## Introduction
 
-The `check law` command checks citations of law and references between provisions against [VLRS](https://vlrs.org). Give it one file or folder. The first line of the output says what `check` took it for.
+The `check law` command checks citations of law and references between provisions against [VLRS](https://checkablelaw.org/standards/vlrs). Give it one file or folder. The first line of the output says what `check` took it for.
 
 | You pass | `check law` checks |
 |---|---|
