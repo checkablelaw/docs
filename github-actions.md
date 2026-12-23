@@ -1,4 +1,4 @@
-# VLRS check
+# GitHub Actions
 
 - [Introduction](#introduction)
 - [Adding the workflow](#adding-the-workflow)
@@ -10,12 +10,12 @@
 
 ## Introduction
 
-[VLRS check](https://github.com/checkablelaw/actions/tree/main/vlrs-check) is one of Checkable Law's [GitHub Actions](https://github.com/checkablelaw/actions). It's for projects that report faults in legal references. On every push it reads your `formalisation.json` and your fault rows and tells you whether they still match the format VLRS shares with other projects.
+Checkable Law's [GitHub Actions](https://github.com/checkablelaw/actions) run a check in your repository's workflow. You can use one today, [`vlrs-check`](https://github.com/checkablelaw/actions/tree/main/vlrs-check). It's for projects that report faults in legal references. On every push it reads your `formalisation.json` and your fault rows and tells you whether they still match the format VLRS shares with other projects.
 
 It looks for mistakes that slip in while a project grows: an id used twice, a date that doesn't exist, a row without a source, or a summary whose counts no longer equal the rows. It needs no token, and by default it opens no connection.
 
 > [!NOTE]
-> VLRS check reads the format of your rows. To compare a citation with the publisher's file, use [`check law`](checking-law.md).
+> `vlrs-check` reads the format of your rows. To compare a citation with the publisher's file, use [`check law`](checking-law.md).
 
 ## Adding the workflow
 
@@ -34,7 +34,7 @@ jobs:
       - uses: checkablelaw/actions/vlrs-check@509b61e44523bd5b9d5d9d3a3bde933aae1c0964
 ```
 
-Both actions are pinned to a commit, so a later change to either one can't alter your build without your review. VLRS check has no tagged release yet.
+Both actions are pinned to a commit, so a later change to either one can't alter your build without your review. `vlrs-check` has no tagged release yet.
 
 After the next push, open the run on GitHub. The job summary holds a table with each check, how many values it tested and how many issues it found.
 

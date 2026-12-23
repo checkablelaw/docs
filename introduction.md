@@ -36,7 +36,7 @@ You don't have to implement a standard to use it. These tools run the checks for
 |---|---|
 | [Checkable CLI](https://github.com/checkablelaw/cli) | Checks law, registers and seals from your terminal with one command, `check` |
 | [VCRS for PHP](https://github.com/checkablelaw/vcrs-php) | Validates a claimant register from PHP |
-| [GitHub Actions](https://github.com/checkablelaw/actions) | Runs a check in your repository's workflow. [VLRS check](vlrs-check.md) tests that a project's `formalisation.json` and fault rows match the shared format. A fault row is one entry that describes a possible problem with a reference |
+| [GitHub Actions](https://github.com/checkablelaw/actions) | Run a check in your repository's workflow. [The first one](github-actions.md) tests that a project's `formalisation.json` and fault rows match the shared format. A fault row is one entry that describes a possible problem with a reference |
 
 Checkable CLI and VCRS for PHP are pre-releases. The GitHub Actions are in alpha and have no release yet. Release 0.1.0 of Checkable CLI doesn't check CLFS.
 

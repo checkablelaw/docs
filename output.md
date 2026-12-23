@@ -122,7 +122,7 @@ check law missing.json --json
 
 ## Next steps
 
-To run checks on every push, see [VLRS check](vlrs-check.md). To check a register from PHP, see [VCRS for PHP](vcrs-for-php.md).
+To run checks on every push, see [GitHub Actions](github-actions.md). To check a register from PHP, see [VCRS for PHP](vcrs-for-php.md).
 
 ---
 

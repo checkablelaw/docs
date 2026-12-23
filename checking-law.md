@@ -174,7 +174,7 @@ To use the schemas in a copy of the standard instead of the built-in ones, pass 
 
 ## Next steps
 
-To use the results in a script, read about [output and exit codes](output.md). To check a repository on every push, use [VLRS check](vlrs-check.md).
+To use the results in a script, read about [output and exit codes](output.md). To check a repository on every push, use [GitHub Actions](github-actions.md).
 
 ---
 
