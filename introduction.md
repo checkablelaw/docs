@@ -47,7 +47,8 @@ You don't have to implement a standard to use it. These tools run the checks for
 | Tool | What it does | State |
 |---|---|---|
 | [Checkable CLI](installation.md) | Checks law, registers and seals from your terminal with one command, `check` | Release 0.1.0 |
-| [VCRS for PHP](vcrs-for-php.md) | Checks a claimant register from your own PHP code | No release yet |
+| [VCRS for PHP](vcrs-php.md) | Checks a claimant register from your own PHP code | No release yet |
+| [SEAL for PHP](seal-php.md) | Takes fingerprints and writes and reads SEAL statements from your own PHP code. Maintained by Steddle | Release 0.1.1 |
 | [GitHub Actions](github-actions.md) | Run checks in your repository's workflow. The first, `vlrs-check`, checks the format of a project's list of faulty references on every push | Alpha, no release yet |
 | [Benchmark](benchmark.md) | Tests how a tool looks up and cites the law of a given day, on made-up law | Alpha, no release yet |
 

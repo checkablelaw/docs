@@ -83,7 +83,7 @@ When you pass a citation on, pass its caveats on too. Without them, the answer c
 
 ## Next steps
 
-Read [how fingerprints work](fingerprints.md), or go straight to [checking law](checking-law.md) with your own citations.
+Read [how fingerprints work](fingerprints.md), or go straight to [checking a citation](checking-a-citation.md) of your own.
 
 ---
 

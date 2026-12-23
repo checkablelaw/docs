@@ -23,7 +23,7 @@ composer require checkablelaw/vcrs-php:dev-main checkablelaw/vcrs:dev-main
 ```
 
 > [!WARNING]
-> Neither package has a tagged release under this name yet, so this installs the current development version, which implements the VCRS 0.2.0-beta.2 draft. Commit your `composer.lock`, so every install uses the same commit.
+> Neither package has a tagged release under this name yet, so this installs the current development version, which implements the VCRS 0.2.0-beta.2 draft. It rejects an export that names the released version, 0.2.0-beta.1. Commit your `composer.lock`, so every install uses the same commit.
 
 You name both packages because Composer installs a development version of a dependency only when you ask for it yourself.
 
@@ -129,4 +129,4 @@ If a check passes where it should fail, [report it privately](https://github.com
 
 ---
 
-Checked on 22 December 2026 with `checkablelaw/vcrs-php` at commit `23cda15`, `checkablelaw/vcrs` at commit `369e9ad` and PHP 8.5.13, on macOS, Apple silicon.
+Checked on 22 December 2026 with `checkablelaw/vcrs-php` at commit `23cda15`, `checkablelaw/vcrs` at commit `369e9ad` and PHP 8.5.13, on macOS, Apple silicon. The installation and both checks ran again on 23 December 2026 at commits `e7594d4` and `3e2fc4d`, with PHP 8.4.29 on Debian 13, x86_64.

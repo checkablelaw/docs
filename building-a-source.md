@@ -549,7 +549,7 @@ There is no form or command to submit a Source. Passing tests don't prove that y
 
 ## Next steps
 
-To cite an article from your files, read [checking law](checking-law.md#checking-your-own-citation). To see what a matching fingerprint does and doesn't tell you, read [what a check proves](what-a-check-proves.md).
+To cite an article from your files, read [checking a citation](checking-a-citation.md#checking-your-own-citation). To see what a matching fingerprint does and doesn't tell you, read [what a check proves](what-a-check-proves.md).
 
 ---
 

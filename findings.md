@@ -99,7 +99,7 @@ CLFS is a draft for comment and has no release. If a field is missing or a rule 
 
 ## Next steps
 
-To cite the passage behind a fault, read [checking law](checking-law.md). If your project already keeps a list of faulty references, [check its format on every push](github-actions.md).
+To cite the passage behind a fault, read [checking a citation](checking-a-citation.md). If your project already keeps a list of faulty references, [check its format on every push](github-actions.md).
 
 ---
 

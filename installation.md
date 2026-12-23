@@ -135,8 +135,8 @@ check 0.1.0
   register  VCRS 0.2.0-beta.2
 ```
 
-> [!NOTE]
-> The current draft of VLRS is 0.1.0-beta.2. Release 0.1.0 fails a file that names that version.
+> [!WARNING]
+> Release 0.1.0 takes the released version of VLRS but the draft of VCRS. It rejects a register export that names VCRS 0.2.0-beta.1, the released version, and accepts only 0.2.0-beta.2, the draft. For law it's the other way round: it fails a file that names VLRS 0.1.0-beta.2, the draft.
 
 ## Network use
 

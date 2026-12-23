@@ -1,4 +1,4 @@
-# Checking law
+# Checking a citation
 
 - [Introduction](#introduction)
 - [Checking your own citation](#checking-your-own-citation)
@@ -178,4 +178,4 @@ To use the results in a script, read about [output and exit codes](output.md). T
 
 ---
 
-Checked on 22 December 2026 with Checkable CLI 0.1.0 and `checkablelaw/vlrs` at commit `8bdc2ca`, on macOS, Apple silicon.
+Checked on 22 December 2026 with Checkable CLI 0.1.0 and `checkablelaw/vlrs` at commit `8bdc2ca`, on macOS, Apple silicon. The commands also ran on 23 December 2026 at commit `b856840`, on Debian 13, x86_64.

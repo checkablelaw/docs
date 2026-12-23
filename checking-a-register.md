@@ -29,6 +29,18 @@ An export has two parts: `register.json` describes the action, the class and the
 
 ## Checking an export
 
+> [!WARNING]
+> Checkable CLI 0.1.0 only accepts an export that names VCRS 0.2.0-beta.2, the current draft. It rejects one that names the released version, 0.2.0-beta.1, or an older one.
+
+The example you cloned names the draft. For an export under the released version, the check stops with exit code 1:
+
+```text
+The input is not valid:
+  /vcrs: this validator implements VCRS 0.2.0-beta.2, and the export names "0.2.0-beta.1".
+```
+
+This says nothing about the register itself. Don't change only the version in the file: the manifest covers it, so the check then reports `manifest_differs`.
+
 Pass the register, and name the records with the `--records` option:
 
 ```sh
@@ -146,8 +158,8 @@ If the export doesn't verify, the command drafts nothing and stops with exit cod
 
 ## Next steps
 
-To use these results in a script, read about [output and exit codes](output.md). If your application runs on PHP, [VCRS for PHP](vcrs-for-php.md) does the same check in your own code.
+To use these results in a script, read about [output and exit codes](output.md). If your application runs on PHP, [VCRS for PHP](vcrs-php.md) does the same check in your own code.
 
 ---
 
-Checked on 22 December 2026 with Checkable CLI 0.1.0 and `checkablelaw/vcrs` at commit `369e9ad`, on macOS, Apple silicon.
+Checked on 22 December 2026 with Checkable CLI 0.1.0 and `checkablelaw/vcrs` at commit `369e9ad`, on macOS, Apple silicon. The commands also ran on 23 December 2026 at commit `3e2fc4d`, with exports that name both versions, on Debian 13, x86_64.

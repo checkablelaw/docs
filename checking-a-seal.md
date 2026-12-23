@@ -109,7 +109,7 @@ Checkable CLI doesn't check that proof. [Section 5 of the SEAL specification](ht
 
 ## Next steps
 
-To act on the result in a script, read about [output and exit codes](output.md).
+To act on the result in a script, read about [output and exit codes](output.md). To write or read statements in your own PHP code, use [SEAL for PHP](seal-php.md).
 
 ---
 

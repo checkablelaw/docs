@@ -9,7 +9,7 @@
     - [Sources](sources.md)
     - [Findings and CLFS](findings.md)
 - ## Checkable CLI
-    - [Checking law](checking-law.md)
+    - [Checking a citation](checking-a-citation.md)
     - [Checking a register](checking-a-register.md)
     - [Checking a seal](checking-a-seal.md)
     - [Output and exit codes](output.md)
@@ -18,8 +18,9 @@
     - [Benchmark](benchmark.md)
 - ## Sources
     - [Building a Source](building-a-source.md)
-- ## SDKs
-    - [VCRS for PHP](vcrs-for-php.md)
+- ## Libraries
+    - [VCRS for PHP](vcrs-php.md)
+    - [SEAL for PHP](seal-php.md)
 - ## Standards
     - [The standards](standards.md)
 - ## Contributing

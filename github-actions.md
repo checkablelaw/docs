@@ -15,7 +15,7 @@ Checkable Law's [GitHub Actions](https://github.com/checkablelaw/actions) run a 
 It looks for mistakes that slip in while a project grows: an id used twice, a date that doesn't exist, a row without a source, or a summary whose counts no longer equal the rows. It needs no token, and by default it opens no connection.
 
 > [!NOTE]
-> `vlrs-check` reads the format of your rows. To compare a citation with the publisher's file, use [`check law`](checking-law.md).
+> `vlrs-check` reads the format of your rows. To compare a citation with the publisher's file, use [`check law`](checking-a-citation.md).
 
 The repository also has a folder `submit-finding`. That action is still being tested on made-up cases and has nowhere to send a report, so don't use it yet.
 
@@ -102,7 +102,7 @@ It comes with nine maps, made for existing projects, that you can copy from. [Th
 
 ## Next steps
 
-To check the citations behind your rows, read [checking law](checking-law.md).
+To check the citations behind your rows, read [checking a citation](checking-a-citation.md).
 
 ---
 

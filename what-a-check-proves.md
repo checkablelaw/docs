@@ -93,7 +93,7 @@ A run is a batch of checks published together. It can hold thousands of rows, an
 > [!WARNING]
 > A run still passes when a row states the wrong fingerprint.
 
-To check the bytes behind a reference in a run, copy its `source` to a file of its own. If the row doesn't say where the file came from, as in the VLRS repository's Dutch run, add the publisher's address as `publisher_url`. Then [check it as a citation](checking-law.md#checking-your-own-citation) with `--fetch`.
+To check the bytes behind a reference in a run, copy its `source` to a file of its own. If the row doesn't say where the file came from, as in the VLRS repository's Dutch run, add the publisher's address as `publisher_url`. Then [check it as a citation](checking-a-citation.md#checking-your-own-citation) with `--fetch`.
 
 ## Reporting a result
 
@@ -101,7 +101,7 @@ Say what you checked and with what. "Checked with Checkable CLI 0.1.0 against VL
 
 ## Next steps
 
-Continue with [checking law](checking-law.md), [checking a register](checking-a-register.md) or [checking a seal](checking-a-seal.md).
+Continue with [checking a citation](checking-a-citation.md), [checking a register](checking-a-register.md) or [checking a seal](checking-a-seal.md).
 
 ---
 

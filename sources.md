@@ -48,7 +48,7 @@ The files keep their publisher's terms. The licences of Checkable Law don't cove
 
 You can't download a Source yet, and the Engine isn't public. The first Source holds a few Dutch laws, so most Dutch law isn't in it.
 
-You can already cite a law from the publisher's own file, without a Source. [Checking law](checking-law.md#checking-your-own-citation) shows how.
+You can already cite a law from the publisher's own file, without a Source. [Checking a citation](checking-a-citation.md#checking-your-own-citation) shows how.
 
 You can build a Source of your own from a template, check it and ask for a review. [Building a Source](building-a-source.md) takes you through it.
 
