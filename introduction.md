@@ -44,10 +44,9 @@ If you would rather write your own checker, VLRS, VCRS and SEAL publish test vec
 
 ## What isn't open yet
 
-Two parts of Checkable Law are still being built:
+You can't look up the law with Checkable Law yet. [Sources](sources.md) hold the publishers' files, and a program called the Engine finds the passage that was in force on a day. Both are still being built, and you can't download either.
 
-- **Looking up the law.** [Sources](sources.md) hold the publishers' files, and a program called the Engine finds the passage that was in force on a day. You can't download either yet.
-- **Reporting a fault.** [Findings](findings.md) will record faults in published law. You can follow a made-up example and comment on the format, but you can't send in a report.
+You can't report a fault yet either. [Findings](findings.md) will record faults in published law. For now you can follow a made-up example and comment on the format.
 
 ## What a check covers
 
