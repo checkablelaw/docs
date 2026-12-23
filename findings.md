@@ -19,7 +19,7 @@ With this page you can check a report on a made-up law, see what makes it fail a
 
 ## From a report to a CLF
 
-Three names come back on this page:
+A report, a registered fault and the format each have their own name:
 
 | Name | What it is |
 |---|---|

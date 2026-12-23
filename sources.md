@@ -11,8 +11,6 @@
 
 A Source is a collection of one publisher's files of law, kept exactly as published, with the days each edition was in force. With it, a program can find an article as it stood on a given day and show where in the publisher's file it stands.
 
-This page explains what a Source holds and how to read an answer that comes from one.
-
 ## What a Source holds
 
 Each Source covers one publisher, such as the Dutch register of legislation. It has three parts:
@@ -40,9 +38,9 @@ Only the second answer says that the article isn't there. After any of the last 
 ## What a Source doesn't tell you
 
 > [!WARNING]
-> A Source shows what the publisher's file says. It doesn't show that the publisher made no mistake, what the text means or whether it governs your case.
+> A Source shows what the publisher's file says. The publisher can still have made a mistake. What the text means, and whether it governs your case, is for you to judge.
 
-A Source doesn't update itself either. It holds the editions its maintainer collected, up to the day they were collected.
+A Source doesn't update itself. It holds the editions its maintainer collected, up to the day they were collected.
 
 The files keep their publisher's terms. The licences of Checkable Law don't cover them, so read those terms before you copy a file.
 
