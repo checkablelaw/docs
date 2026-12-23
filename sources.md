@@ -30,8 +30,8 @@ When a program can't find an article, that doesn't mean the article doesn't exis
 | The answer | What it means |
 |---|---|
 | Found | The edition in force on that day has the article, and here it is |
-| Absent | Someone checked that edition and recorded that it doesn't have the article |
-| Not indexed | The article wasn't found, but nobody checked that it's absent. It may still be there |
+| Absent | The whole edition was checked, by a program or a person, and it doesn't have the article |
+| Not indexed | The article wasn't found, but the check didn't cover the whole edition. It may still be there |
 | Edition not held | An edition was in force on that day, but this Source doesn't have its file |
 | Outside coverage | The Source makes no claim about that day |
 
@@ -42,7 +42,7 @@ Only the second answer says that the article isn't there. After any of the last 
 > [!WARNING]
 > A Source shows what the publisher's file says. It doesn't show that the publisher made no mistake, what the text means or whether it governs your case.
 
-A Source doesn't follow the law by itself either. It holds the editions its maintainer collected, up to the day they were collected.
+A Source doesn't update itself either. It holds the editions its maintainer collected, up to the day they were collected.
 
 The files keep their publisher's terms. The licences of Checkable Law don't cover them, so read those terms before you copy a file.
 

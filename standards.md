@@ -40,7 +40,7 @@ VCRS is a draft for consultation. Its latest release is 0.2.0-beta.1, and 0.2.0-
 
 ## SEAL
 
-SEAL covers the fingerprint, the canonical form of JSON and the statement that names sealed files. [The specification](https://github.com/checkablelaw/seal/blob/main/SPEC.md) is short enough to read in one sitting. The current release is 1.0.
+SEAL covers how to take a file's fingerprint, how to write JSON data so that the same data always gives the same fingerprint, and the statement that names sealed files. [The specification](https://github.com/checkablelaw/seal/blob/main/SPEC.md) is short enough to read in one sitting. The current release is 1.0.
 
 ## CLFS
 
@@ -48,4 +48,6 @@ CLFS is a proposed format for reporting a fault in published law. It's a draft f
 
 ## Next steps
 
-[The standards page](https://checkablelaw.org/standards) compares the four, says how to cite a version in a filing or a contract and links the test vectors for your own checker. To see which versions your copy of Checkable CLI checks against, read [supported versions](installation.md#supported-versions).
+Each released version of VLRS and VCRS keeps its own address, which you can cite in a filing or a contract. Find it under [the versions of VLRS](https://vlrs.org/versions) or [of VCRS](https://vcrs.org/versions). To build your own checker, use the test cases in the `vectors` folder of VLRS, VCRS or SEAL.
+
+To see which versions your copy of Checkable CLI checks against, read [supported versions](installation.md#supported-versions).

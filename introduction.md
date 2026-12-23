@@ -27,7 +27,7 @@ A standard says what a claim must state and how anyone checks it. There are four
 | [SEAL](https://github.com/checkablelaw/seal) | How to take a file's fingerprint and fix it in time. VLRS and VCRS use its fingerprints | Released, version 1.0 |
 | [CLFS](https://github.com/checkablelaw/clfs) | How to report a fault in published law | Draft for comment, without a release |
 
-[The standards](standards.md) helps you choose one and says how to cite it.
+[The standards](standards.md) helps you choose one and shows where to find the version to cite.
 
 ## The tools
 
