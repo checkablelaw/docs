@@ -91,6 +91,8 @@ core lookup EX-LANTERN 2 2024-05-01 --paragraph 1
 
 > [!WARNING]
 > `lookup` also answers `found` when nothing confirms the place. Only the list in `confirmed_by` is shorter then.
+>
+> A `found` result means the text was located. Check the publisher's notice before relying on it: the provision may not yet be in force.
 
 A lookup gives one of these outcomes. [What an answer tells you](sources.md#what-an-answer-tells-you) says what the main ones mean to someone who reads the law:
 
