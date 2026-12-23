@@ -12,12 +12,12 @@
 
 Checkable Law builds open tools for software that uses the law. They let you show people the passage behind an answer, the date it applied and the publisher's original file, so they can check it themselves.
 
-Take a TV that breaks eight months after you bought it in a Dutch shop. Who has to prove when the fault began? That depends on the day you bought it:
+Take a TV that breaks eight months after you bought it in a Dutch shop. Who has to prove when the fault began? The Dutch Civil Code presumes that a fault was there at delivery if it shows soon enough. How soon depends on the day you bought the TV:
 
-| You bought it on | A fault is presumed to have been there at delivery if it shows within | Dutch Civil Code |
+| Bought on | Shows within | Article |
 |---|---|---|
-| 15 June 2020 | six months | Article 7:18(2) |
-| 15 June 2022 | one year | Article 7:18a(2) |
+| 15 June 2020 | six months | 7:18(2) |
+| 15 June 2022 | one year | 7:18a(2) |
 
 Both rules have exceptions, and neither sets the length of a warranty. An app that always answers from the latest text gets the first TV wrong, and its user can't see why.
 
