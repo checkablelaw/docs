@@ -171,7 +171,7 @@ This run has no failures, so nothing is printed. The exit code of this pipe is t
 
 A run also holds controls: references that were broken on purpose, to see whether the method notices. You can repeat one from the publisher's files. Control `nl-ctl-seeded-23` starts from article 435 of Book 1 of the Dutch Civil Code, which refers to article 287 of the Bankruptcy Act. The control changes that number to 287zq, which doesn't exist.
 
-You need Git, Python 3.9 or later and 165 MB of disk space. Start in an empty folder, with the VLRS repository at the commit this page was tested on:
+You need Git, Python 3.9 or later and 290 MB of disk space. Start in an empty folder, with the VLRS repository at the commit this page was tested on:
 
 ```sh
 git clone https://github.com/checkablelaw/vlrs
