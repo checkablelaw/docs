@@ -25,7 +25,7 @@ The Engine is the program that installs a Source and answers questions from it. 
 
 ## What an answer tells you
 
-A program that can't find an article often says that it doesn't exist. A Source keeps the possible reasons apart, because they mean different things to a lawyer:
+When a program can't find an article, that doesn't mean the article doesn't exist. A Source gives each reason its own answer. These are the main ones:
 
 | The answer | What it means |
 |---|---|

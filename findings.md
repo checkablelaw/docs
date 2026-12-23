@@ -33,7 +33,7 @@ A submission doesn't become a CLF by itself. Someone other than the reporter has
 
 ## Checking the example report
 
-The CLFS repository holds an example report about the Harbour Act of Port Évrane, a made-up law. Article 9(2) says 'Article 3', but its link opens article 13. The report shows this in two editions.
+The CLFS repository holds example reports about the Harbour Act of Port Évrane, a made-up law. Article 9(2) says 'Article 3', but its link opens article 13. This page uses the report in which both editions have the wrong link.
 
 You need Git and Python 3.10 or later. Clone the repository and go to its folder:
 

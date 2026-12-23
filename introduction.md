@@ -12,7 +12,7 @@
 
 Checkable Law helps you show what the law said on a given day, so that someone else can check it without having to trust you. It also covers two other things people have to take on trust: who stands behind a collective action, and whether a file has changed.
 
-Suppose your application, or your legal opinion, says what article 119a said on 1 June 2019. To check that, a reader needs to know which version of the law you read, where the article sits in it and which bytes you saw. A checkable citation states all three. Anyone with a copy of the publisher's file can then compare it with the fingerprint and read what you read.
+Suppose your application, or your legal opinion, says what article 119a of Book 6 of the Dutch Civil Code said on 1 June 2019. To check that, a reader needs to know which version of the law you read and where the article stands in it. A checkable citation states both. It also gives the file's [fingerprint](fingerprints.md), a code that changes when the file changes. Anyone can then fetch the publisher's file, compare the fingerprint and read what you read.
 
 If you're a lawyer, start with [what a check proves](what-a-check-proves.md). It says what you can rely on and what you still have to judge yourself. If you build software, [install Checkable CLI](installation.md) and [run your first check](first-check.md).
 
@@ -51,7 +51,7 @@ Two parts of Checkable Law are still being built:
 
 ## What a check covers
 
-When `check` passes a citation, the bytes it points at match its fingerprints. It leaves the reading to you: open those bytes and confirm that they are the article the citation names.
+When `check` passes a citation, you have the exact file and passage it points at. It leaves the reading to you: open the passage and confirm that it's the article the citation names.
 
 > [!WARNING]
 > A pass doesn't show what the text means, that it governs your case or that the publisher still serves the same file. The publisher's file may itself be a consolidated text, while the authentic law is published elsewhere. Nothing here is legal advice.

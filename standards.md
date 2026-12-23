@@ -6,8 +6,7 @@
 - [VCRS](#vcrs)
 - [SEAL](#seal)
 - [CLFS](#clfs)
-- [Versions and citing](#versions-and-citing)
-- [Building your own checker](#building-your-own-checker)
+- [Next steps](#next-steps)
 
 ## Introduction
 
@@ -29,7 +28,7 @@ VLRS and VCRS both rest on SEAL for their fingerprints, so you use it even when 
 
 The Verified Legal Reference Standard covers citations of law and references between provisions. Start with [the core](https://vlrs.org/core), which is the same in every jurisdiction. An annex then maps it to one publisher's register. The Netherlands has [the first annex](https://github.com/checkablelaw/vlrs/blob/main/annexes/nl.md).
 
-The current release is 0.1.0-beta.1, and 0.1.0-beta.2 is open for comment. The source is in [checkablelaw/vlrs](https://github.com/checkablelaw/vlrs).
+VLRS is a draft for consultation. Its latest release is 0.1.0-beta.1, and 0.1.0-beta.2 is open for comment. The source is in [checkablelaw/vlrs](https://github.com/checkablelaw/vlrs).
 
 ## VCRS
 
@@ -37,7 +36,7 @@ The Verified Claimant Register Standard covers the register of people behind a c
 
 If you sit on the board of a representative organisation, [the self-assessment](https://github.com/checkablelaw/vcrs/blob/main/checklist/self-assessment.md) asks the same things as plain questions.
 
-The current release is 0.2.0-beta.1, and 0.2.0-beta.2 is open for comment. The source is in [checkablelaw/vcrs](https://github.com/checkablelaw/vcrs).
+VCRS is a draft for consultation. Its latest release is 0.2.0-beta.1, and 0.2.0-beta.2 is open for comment. The source is in [checkablelaw/vcrs](https://github.com/checkablelaw/vcrs).
 
 ## SEAL
 
@@ -47,21 +46,6 @@ SEAL covers the fingerprint, the canonical form of JSON and the statement that n
 
 CLFS is a proposed format for reporting a fault in published law. It's a draft for comment and has no release. You can't send in a report yet. [Findings and CLFS](findings.md) shows how to check the example report and where to comment. The source is in [checkablelaw/clfs](https://github.com/checkablelaw/clfs).
 
-## Versions and citing
+## Next steps
 
-A released version never changes and keeps its own address, so you can cite it in a filing or a contract. A draft changes until its release. [VLRS](https://vlrs.org/versions) and [VCRS](https://vcrs.org/versions) each list their versions.
-
-Name the version, the core and the annex, with the address of that version:
-
-```text
-VLRS 0.1.0-beta.1, core and Annex NL, https://vlrs.org/v/0.1.0-beta.1
-```
-
-> [!NOTE]
-> A tool has its own version number. Run `check --supports` to see [which versions of the standards](installation.md#supported-versions) your copy checks against.
-
-## Building your own checker
-
-You don't need our tools to follow a standard. VLRS, VCRS and SEAL publish test vectors, which are cases with the answer an implementation must give. If your program gives every answer, it agrees with the standard on every case the vectors cover.
-
-You'll find them in the `vectors` folder of each of those repositories. The text, the schemas and the vectors of these three standards are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[The standards page](https://checkablelaw.org/standards) compares the four, says how to cite a version in a filing or a contract and links the test vectors for your own checker. To see which versions your copy of Checkable CLI checks against, read [supported versions](installation.md#supported-versions).

@@ -10,12 +10,14 @@
 
 ## Introduction
 
-Checkable Law's [GitHub Actions](https://github.com/checkablelaw/actions) run a check in your repository's workflow. You can use one today, [`vlrs-check`](https://github.com/checkablelaw/actions/tree/main/vlrs-check). It's for projects that report faults in legal references. On every push it reads your `formalisation.json` and your fault rows and tells you whether they still match the format VLRS shares with other projects.
+Checkable Law's [GitHub Actions](https://github.com/checkablelaw/actions) run a check in your repository's workflow. You can use one today, [`vlrs-check`](https://github.com/checkablelaw/actions/tree/main/vlrs-check). It's for projects that keep a list of faulty legal references. On every push it reads two things: `formalisation.json`, which describes your project, and your fault rows, a list with one possible fault per row. It tells you whether they still match the format VLRS shares with other projects. [Section 10 of VLRS](https://github.com/checkablelaw/vlrs/blob/main/core.md#10-the-extension-to-the-shared-files) defines both. If your project doesn't have them yet, start with [your own fault file](#using-your-own-fault-file).
 
 It looks for mistakes that slip in while a project grows: an id used twice, a date that doesn't exist, a row without a source, or a summary whose counts no longer equal the rows. It needs no token, and by default it opens no connection.
 
 > [!NOTE]
 > `vlrs-check` reads the format of your rows. To compare a citation with the publisher's file, use [`check law`](checking-law.md).
+
+The repository also has a folder `submit-finding`. That action is still being tested on made-up cases and has nowhere to send a report, so don't use it yet.
 
 ## Adding the workflow
 
@@ -75,7 +77,7 @@ Then set `VC_PATH` to the folder you want to check:
 VC_PATH=vlrs/runs/nl python3 -I -B actions/vlrs-check/vlrs_check.py
 ```
 
-The report opens with the files it found, followed by the table you see on GitHub:
+The report is the one you see on GitHub. It starts with the files it found and the first checks:
 
 ```text
 ## VLRS check: `nl`
@@ -104,4 +106,4 @@ To check the citations behind your rows, read [checking law](checking-law.md).
 
 ---
 
-Checked on 22 December 2026 with `checkablelaw/actions` at commit `509b61e44523bd5b9d5d9d3a3bde933aae1c0964` and `checkablelaw/vlrs` at commit `8bdc2ca`, run locally on Linux, x86_64.
+Checked on 23 December 2026 with `checkablelaw/actions` at commit `2ba36df`, whose check is the same file as at the pinned commit, and `checkablelaw/vlrs` at commit `e78a71b`, run locally on Linux, x86_64.
