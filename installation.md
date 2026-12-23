@@ -136,7 +136,7 @@ check 0.1.0
 ```
 
 > [!WARNING]
-> Release 0.1.0 takes the released version of VLRS but the draft of VCRS. It rejects a register export that names VCRS 0.2.0-beta.1, the released version, and accepts only 0.2.0-beta.2, the draft. For law it's the other way round: it fails a file that names VLRS 0.1.0-beta.2, the draft.
+> Release 0.1.0 checks law against the released version of VLRS, but registers against the draft of VCRS. It rejects a register export that names VCRS 0.2.0-beta.1, the released version. It also fails a file of law that names VLRS 0.1.0-beta.2, the draft.
 
 ## Network use
 

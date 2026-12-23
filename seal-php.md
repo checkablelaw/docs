@@ -11,7 +11,7 @@
 
 ## Introduction
 
-[SEAL for PHP](https://github.com/steddle/seal) takes fingerprints and writes and reads [SEAL](https://github.com/checkablelaw/seal) statements in your own PHP application. Steddle maintains it, as the Composer package `steddle/seal`.
+[SEAL for PHP](https://github.com/steddle/seal) takes fingerprints, and writes and reads [SEAL](https://github.com/checkablelaw/seal) statements in your own PHP application. Steddle maintains it, as the Composer package `steddle/seal`.
 
 The library doesn't make or check the proof that ties a statement to a time. [Checking a seal](checking-a-seal.md#checking-when-it-was-sealed) explains that step.
 
@@ -59,7 +59,7 @@ sha256:a38554524329756e535aac3b9c74bbc40de98cd8220e3b576705c4cc58d37341
 
 ## Fingerprinting data
 
-Two systems can store the same data with other spacing or in another order. Turn the data into its canonical form first, so both get the same fingerprint. Save this as `data.php`:
+Two systems can store the same data with different spacing or in a different order. Turn it into its canonical form first, the one way SEAL writes that data, so both get the same fingerprint. Save this as `data.php`:
 
 ```php
 <?php
