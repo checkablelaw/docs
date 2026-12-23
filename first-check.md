@@ -59,7 +59,7 @@ The `rendition` is the publisher's label for this version of Book 6, and `finger
 The citation also states two dates. The `as_of` date is the day whose law you ask about, here 1 June 2019. The `as_known_on` date is the day whose view of the register counts, here 1 January 2020. [Section 4 of VLRS](https://github.com/checkablelaw/vlrs/blob/main/core.md#4-two-dates) explains why a citation needs both.
 
 > [!WARNING]
-> `check` compares fingerprints with bytes. It doesn't compare the labels: if you change the number to 120, this citation still passes. Always read the bytes to confirm that they are the article the citation names.
+> `check` compares fingerprints with bytes. It doesn't compare the article number or the dates. If you change the number to 120, or `as_of` to 1 June 2025, this citation still passes. Read the bytes to confirm that they are the article the citation names, and compare `as_of` with the period the publisher states for that version. [What a check proves](what-a-check-proves.md#labels-and-dates-are-not-checked) shows both examples.
 
 ## Breaking the citation
 
@@ -98,7 +98,9 @@ shasum -a 256 book6.xml
 c0c5433f5c4ca92aeee2faca17d1cfdef3597d8ec7ec1036b7b03971321af8a3  book6.xml
 ```
 
-That is the `fingerprint` in the citation. Next, cut the article out of the file. The span starts at 349072, but `tail` counts from 1, so you pass 349073. The article is 361267 - 349072 = 12195 bytes long:
+That is the `fingerprint` in the citation, so the publisher serves the file the citation names. The offline check couldn't show that, because it read [the copy in the VLRS repository](what-a-check-proves.md#an-offline-check-doesnt-show-the-origin).
+
+Next, cut the article out of the file. The span starts at 349072, but `tail` counts from 1, so you pass 349073. The article is 361267 - 349072 = 12195 bytes long:
 
 ```sh
 tail -c +349073 book6.xml | head -c 12195 > article.xml
@@ -119,4 +121,4 @@ If you see `names 0.1.0-beta.2, not 0.1.0-beta.1` or `the keyword 'maxProperties
 
 ---
 
-Checked on 22 December 2026 with Checkable CLI 0.1.0 and `checkablelaw/vlrs` at commit `8bdc2ca`, on macOS, Apple silicon. The checks before "Verifying it without Checkable CLI" also ran on Ubuntu 24.04, x86_64.
+Checked on 22 December 2026 with Checkable CLI 0.1.0 and `checkablelaw/vlrs` at commit `8bdc2ca`, on macOS, Apple silicon. The checks before "Verifying it without Checkable CLI" also ran on Ubuntu 24.04, x86_64. The changed number and date were checked on 23 December 2026 at commit `e78a71b`, on Debian 13, x86_64.
