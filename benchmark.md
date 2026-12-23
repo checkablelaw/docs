@@ -90,7 +90,7 @@ target/release/checkable-benchmark run --suite suite.json --adapter ./my-adapter
 | **All checks** | 4 | 0 | 102 | 2 | 0 | 0 |
 ```
 
-The four that pass look at the made-up files themselves and not at your tool. From here, `call["operation"]` tells you what the runner asks: `install`, `lookup` or `verify-citation`. [The adapter protocol](https://github.com/checkablelaw/benchmark/blob/main/docs/adapter.md) says what each one needs in return.
+The four that pass look at the made-up files themselves and not at your tool. From here, `call["operation"]` tells you what the runner asks: `install`, `lookup` or `verify-citation`. [The adapter protocol](https://github.com/checkablelaw/benchmark/blob/main/docs/adapter.md) says what each one needs in return. For complete examples, see the answers in `recordings/engine-728f1f8.json` and the packages in `fixtures`.
 
 You can also write [cases of your own](https://github.com/checkablelaw/benchmark/blob/main/docs/pack.md), about real law if you like. Keep those outside the repository.
 
