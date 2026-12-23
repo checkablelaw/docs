@@ -192,6 +192,8 @@ import xml.etree.ElementTree as ET
 
 BASE = "https://repository.officiele-overheidspublicaties.nl/bwb"
 FILES = pathlib.Path("publisher-files")
+# All 78 editions together, from the SHA-256 that Bron recorded for each file.
+REFERENCE = "sha256:c1ec103fc0fd74d2dd1b3cda333735fd6a1dfe5b8265979c382a6c5378d873bf"
 
 
 def stop(reason):
@@ -262,10 +264,17 @@ for edition in editions:
     has_changed += changed.encode() in data
     all_files.update(f"{label} {hashlib.sha256(data).hexdigest()}\n".encode())
 
+together = f"sha256:{all_files.hexdigest()}"
+if together != REFERENCE:
+    stop(
+        f"the {len(editions)} files aren't the ones this script was written for. Together they have\n"
+        f"  {together}, and that should be\n  {REFERENCE}.\n"
+        "Delete publisher-files and run the script again. If it stops here again, the publisher may have changed a file."
+    )
 print(f"{len(editions)} editions read, {shown} of them shown on {day}")
 print(f"article {original} is in {has_original}, and {changed} is in {has_changed}")
 print(f"{other_digest} files have another digest than the publisher's list states")
-print(f"all files together: sha256:{all_files.hexdigest()}")
+print(f"all files together: {together}, as recorded")
 if has_original != expected or has_changed or row["resolution"] != "dangling":
     sys.exit("DIFFERENT from the published row")
 print("SAME as the published row: dangling")
@@ -282,16 +291,16 @@ BWBR0002656_2025-07-05_0.xml refers to article 287, and the control changes it t
 78 editions read, 73 of them shown on 2026-12-09
 article 287 is in 78, and 287zq is in 0
 11 files have another digest than the publisher's list states
-all files together: sha256:c1ec103fc0fd74d2dd1b3cda333735fd6a1dfe5b8265979c382a6c5378d873bf
+all files together: sha256:c1ec103fc0fd74d2dd1b3cda333735fd6a1dfe5b8265979c382a6c5378d873bf, as recorded
 SAME as the published row: dangling
 ```
 
 `SAME` means that you got the result in the published row, from the publisher's files and without the program that made the run. The run read the editions through the Bron API, and looked in those the publisher showed on 9 December 2026. The script also looks in the five the publisher no longer showed on that day.
 
-The script stops with `STOPPED, no result` and exit code 1 when a file is missing, isn't complete or has another digest than the publisher states. A missing file never counts as a missing article.
+The script stops with `STOPPED, no result` and exit code 1 when a file is missing, isn't complete or differs from the one recorded for this control, even by one letter. A missing file never counts as a missing article.
 
 > [!NOTE]
-> For the 11 editions up to October 2005, the publisher's list states another digest than the files have. For those, the script only checks that the XML is complete. If your last fingerprint, for all files together, is the one above, you read the same bytes as we did.
+> For the 11 editions up to October 2005, the publisher's list states another digest than the files have. The script counts them and doesn't stop for that. It compares all 78 files with a second record instead: one fingerprint made from the SHA-256 that [Bron](https://bron.steddle.com) recorded for each file. Steddle runs Bron, and the run used it too. A match shows that you read the same bytes as Bron did. It doesn't explain why the publisher's digests differ.
 
 One control says nothing about the other rows. To repeat the whole run, follow [its own instructions](https://github.com/checkablelaw/vlrs/blob/b856840/runs/nl/src/README.md).
 
