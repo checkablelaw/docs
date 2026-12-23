@@ -11,7 +11,7 @@
 
 You bought a TV in a Dutch shop on 15 June 2022, and it broke eight months later. Under article 18a of Book 7 of the Dutch Civil Code, a fault that shows within a year is presumed to have been there at delivery, with exceptions. Until 26 April 2022, that period was six months.
 
-In this guide you check a citation of that article, break it and watch the check fail. Then you repeat the check with standard commands, so you don't have to take our tool's word for it.
+Check a citation of that article, break it and watch the check fail. Then repeat the check with standard commands, so you don't have to take our tool's word for it.
 
 Before you start, [install Checkable CLI](installation.md).
 
@@ -56,7 +56,7 @@ Save this as `tv.json`:
 }
 ```
 
-These fields do the work:
+The citation names the text and the day in these fields:
 
 - `regulation` and `rendition` name Book 7 and the publisher's label for one version of it.
 - `fingerprint` is the SHA-256 of the whole file.
@@ -133,7 +133,7 @@ shasum -a 256 article.xml
 
 That is the fingerprint of the span. Finally, open `article.xml` and read it. Its first tag carries `label="Artikel 18a"`, and its second paragraph has the words `binnen één jaar na aflevering`, "within one year of delivery".
 
-You have now checked the text. Whether it decides your case is a separate question, and here the law answers part of it: [article 196a of the act on transitional law](https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0002565/2022-04-27_0/xml/BWBR0002565_2022-04-27_0.xml) keeps the old rule for anything a consumer bought before 27 April 2022. That's why the citation asks about the day you bought the TV and not the day it broke.
+The check doesn't tell you which day's law decides your case. Here, [article 196a of the act on transitional law](https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0002565/2022-04-27_0/xml/BWBR0002565_2022-04-27_0.xml) keeps the old rule for anything a consumer bought before 27 April 2022. That's why `as_of` is the day you bought the TV.
 
 ## Troubleshooting
 

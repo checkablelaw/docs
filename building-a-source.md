@@ -437,7 +437,7 @@ This command gives the SHA-256 of those bytes. Here `skip` is the start and `cou
 dd bs=1 skip=22 count=25 if=<file> 2>/dev/null | shasum -a 256
 ```
 
-For a separate file, read all of it and give its path in `file` instead of `at`, with its SHA-256 from `RETRIEVAL.tsv`:
+For a separate file, read all of it. Then add a mention with its path in `file` instead of `at`, and its SHA-256 from `RETRIEVAL.tsv`:
 
 ```json
 {"file": "inputs/<law>/annex.xml", "sha256": "<its SHA-256>", "reason": "the annex lists tide times and has no articles"}
