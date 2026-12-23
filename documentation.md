@@ -11,8 +11,9 @@
     - [Checking a register](checking-a-register.md)
     - [Checking a seal](checking-a-seal.md)
     - [Output and exit codes](output.md)
-- ## Other tools
+- ## GitHub Actions
     - [VLRS check](vlrs-check.md)
+- ## SDKs
     - [VCRS for PHP](vcrs-for-php.md)
 - ## Standards
     - [The standards](standards.md)
