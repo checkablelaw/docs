@@ -9,7 +9,7 @@ Open an issue for a question or an error, or a pull request with the fix. [The c
 - Give each page one task or one subject, and a line in `documentation.md`.
 - Run every command you add or change, and paste the output it printed. State the versions you ran it with at the end of the page.
 - Link to a standard's text instead of restating its rules. The standard decides.
-- Describe what a reader can use today.
+- Describe what a reader can use today. Keep instructions for anything unreleased out of this repository until its release.
 - Link to another page by its file name, such as `[Installation](installation.md)`, so the link works on GitHub.
 
 ## Writing a page
