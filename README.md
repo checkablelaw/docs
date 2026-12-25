@@ -14,8 +14,6 @@ Open an issue for a question or an error, or a pull request with the fix. [The c
 
 ## Writing a page
 
-The pages follow the shape of [Laravel's documentation](https://github.com/laravel/docs):
-
 - Open with the list of sections, then say what the reader can do with this page.
 - Introduce every code block with a sentence that says when the reader needs it or what it does.
 - Show the default first and the options after it.
