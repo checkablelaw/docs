@@ -33,7 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: checkablelaw/actions/vlrs-check@509b61e44523bd5b9d5d9d3a3bde933aae1c0964
+      - uses: checkablelaw/actions/vlrs-check@ff0201b07a16f1bb3b0e25542743f0c02a50581a
 ```
 
 Both actions are pinned to a commit, so a later change to either one can't alter your build without your review. `vlrs-check` has no tagged release yet.
@@ -45,7 +45,7 @@ After the next push, open the run on GitHub. The job summary holds a table with 
 By default the action reports issues and lets the build pass, so you can add it to a project that still has some. Once your rows are clean, set `fail-on` to `issues` to keep them that way:
 
 ```yaml
-      - uses: checkablelaw/actions/vlrs-check@509b61e44523bd5b9d5d9d3a3bde933aae1c0964
+      - uses: checkablelaw/actions/vlrs-check@ff0201b07a16f1bb3b0e25542743f0c02a50581a
         with:
           fail-on: issues
 ```
@@ -55,7 +55,7 @@ By default the action reports issues and lets the build pass, so you can add it 
 The action looks in the root of your repository, in a folder named `vlrs` and one folder down from the root. If your files live somewhere else, name the folder with `path`:
 
 ```yaml
-      - uses: checkablelaw/actions/vlrs-check@509b61e44523bd5b9d5d9d3a3bde933aae1c0964
+      - uses: checkablelaw/actions/vlrs-check@ff0201b07a16f1bb3b0e25542743f0c02a50581a
         with:
           path: research/results-2026
 ```
@@ -106,4 +106,4 @@ To check the citations behind your rows, read [checking a citation](checking-a-c
 
 ---
 
-Checked on 23 December 2026 with `checkablelaw/actions` at commit `2ba36df`, whose check is the same file as at the pinned commit, and `checkablelaw/vlrs` at commit `e78a71b`, run locally on Linux, x86_64.
+Checked on 25 December 2026 with `checkablelaw/actions` at the pinned commit `ff0201b` and `checkablelaw/vlrs` at commit `d4e2dff`, run locally on Linux, x86_64.
