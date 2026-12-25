@@ -24,7 +24,7 @@ macOS comes with `curl` and the certificates. If `git --version` fails, install 
 xcode-select --install
 ```
 
-A new Ubuntu or Debian system can lack all three. This installs them:
+A new Ubuntu or Debian system can lack all three. This installs them. In a container you're often root and have no `sudo`: leave `sudo` out there.
 
 ```sh
 sudo apt-get update

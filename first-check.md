@@ -39,6 +39,9 @@ Save this as `tv.json`:
     "from": "2022-04-27",
     "until": "2022-06-30"
   },
+  "shown": {
+    "from": "2022-04-27"
+  },
   "as_of": "2022-06-15",
   "as_known_on": "2026-12-23",
   "publisher_url": "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0005290/2022-04-27_0/xml/BWBR0005290_2022-04-27_0.xml",
@@ -62,6 +65,7 @@ The citation names the text and the day in these fields:
 - `fingerprint` is the SHA-256 of the whole file.
 - `span` says where the article starts and ends in that file, in bytes, with a fingerprint of those bytes alone.
 - `as_of` is the day whose law you ask about, here the day you bought the TV. `in_force` is the period the publisher states for this version.
+- `shown` is the period in which the publisher's register shows this version. It has no `until`, because the publisher still shows it.
 
 [Citations and dates](citations-and-dates.md) explains the second date, `as_known_on`, and the caveats. The rule behind the two dates is in [section 4 of VLRS](https://github.com/checkablelaw/vlrs/blob/main/core.md#4-two-dates).
 

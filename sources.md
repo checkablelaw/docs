@@ -27,7 +27,7 @@ When a program can't find an article, that doesn't mean the article doesn't exis
 
 | The answer | What it means |
 |---|---|
-| Found | The edition in force on that day has the article, and here it is |
+| Found | The edition in force on that day has the article, and here it is. Check the publisher's notice before you rely on it: the article may not be in force yet |
 | Absent | The whole edition was checked, by a program or a person, and it doesn't have the article |
 | Not indexed | The article wasn't found, but its absence isn't proven. It may still be there |
 | Edition not held | An edition was in force on that day, but this Source doesn't have its file |
@@ -46,7 +46,7 @@ The files keep their publisher's terms. The licences of Checkable Law don't cove
 
 ## What you can use today
 
-You can't download a Source yet, and the Engine isn't public. The first Source holds a few Dutch laws, so most Dutch law isn't in it.
+You can't download a Source yet, and the Engine isn't public. We're building several, and [our sources](https://checkablelaw.org/sources) says how far each one is. You can look through the one with Dutch legislation. It holds four laws, so most Dutch law isn't in it.
 
 You can already cite a law from the publisher's own file, without a Source. [Checking a citation](checking-a-citation.md#checking-your-own-citation) shows how.
 

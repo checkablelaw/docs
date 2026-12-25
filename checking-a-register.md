@@ -11,11 +11,11 @@
 
 ## Introduction
 
-A claimant register records the people who support or join a collective action. The `check register` command reads an export of that register and works out from the facts what [VCRS](https://github.com/checkablelaw/vcrs) says about it: the grade of every record, the coverage of the class and the fingerprints that fix the register on a day.
+A claimant register records the people who support or join a collective action. The `check register` command reads an export of that register and works out from the facts what [VCRS](https://checkablelaw.org/standards/vcrs) says about it: the grade of every record, the coverage of the class and the fingerprints that fix the register on a day.
 
 The class is everyone the representative acts for, whether or not they signed up. Each record gets a grade from A to D, which says how well it is shown to be a real, distinct member of that class. A level, such as Verified, is what the representative claims for the register as a whole.
 
-[The core of VCRS](https://github.com/checkablelaw/vcrs/blob/main/releases/0.2.0-beta.1/core.md) holds the rules that are the same in every country. Each annex covers one country. It keeps apart what the law requires, what VCRS asks beyond the law before you can claim a level, and what it only recommends. If you sit on the board of a representative organisation, [the self-assessment](https://github.com/checkablelaw/vcrs/blob/main/checklist/self-assessment.md) asks the same things as plain questions.
+[The core of VCRS](https://checkablelaw.org/standards/vcrs/core) holds the rules that are the same in every country. Each annex covers one country. It keeps apart what the law requires, what VCRS asks beyond the law before you can claim a level, and what it only recommends. If you sit on the board of a representative organisation, [the self-assessment](https://github.com/checkablelaw/vcrs/blob/main/checklist/self-assessment.md) asks the same things as plain questions.
 
 The check runs on your own machine and sends the export nowhere.
 

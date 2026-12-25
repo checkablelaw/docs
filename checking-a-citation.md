@@ -12,7 +12,7 @@
 
 ## Introduction
 
-The `check law` command checks citations of law and references between provisions against [VLRS](https://github.com/checkablelaw/vlrs). Give it one file or folder. The first line of the output says what `check` took it for.
+The `check law` command checks citations of law and references between provisions against [VLRS](https://checkablelaw.org/standards/vlrs). Give it one file or folder. The first line of the output says what `check` took it for.
 
 | You pass | `check law` checks |
 |---|---|
@@ -58,7 +58,7 @@ The `basis` says how you arrived at the citation: `mechanical` if a program comp
 
 These fields are enough for a check. If your answer depends on a day, VLRS asks for more: [the two dates](citations-and-dates.md#the-two-dates), the period the version applied (`in_force`), the period the register showed it (`shown`, where the register states one) and the caveats that apply. The [full test vector](https://github.com/checkablelaw/vlrs/blob/main/releases/0.1.0-beta.1/vectors/nl/citation-verifies.json) has them all.
 
-To cite another article, take its fingerprints and its position from the publisher's file. This script finds article 119a by its label. It prints the fingerprint of the file, the fingerprint of the article, and the bytes where the article starts and ends:
+To cite another article, take its fingerprints and its position from the publisher's file. This script finds article 119a by its label. It prints the fingerprint of the file, the fingerprint of the article, and the bytes where the article starts and ends. It needs Python 3, which the check itself doesn't:
 
 ```sh
 curl -fsS -o book6.xml https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0005289/2019-04-01_0/xml/BWBR0005289_2019-04-01_0.xml
