@@ -20,12 +20,12 @@ Open an issue for a question or an error, or a pull request with the fix. [The c
 - Let the prose carry the reader from one step to the next. Keep tables for comparing things.
 - Put a limit or a risk in a `> [!WARNING]` and an aside in a `> [!NOTE]`, beside the step it concerns.
 - Write headings in sentence case, and leave out words such as "simply" and "easily".
-- Mark a code block `sh`, `php` or `yaml` when a reader can run it, and `json` or `text` when it shows data or output. For code we wrote, the mark decides the licence.
+- Mark a code block `sh`, `php`, `python` or `yaml` when a reader can run it, and `json` or `text` when it shows data or output. For code we wrote, the mark decides the licence.
 - Add a line to [the list of works](CONTRIBUTORS.md#works-the-guides-use) when a page uses someone else's text, code or data.
 
 ## Licence
 
-The text is under Creative Commons Attribution 4.0 International (CC BY 4.0). See [the licence](LICENSE.txt). The executable examples, the code blocks marked `sh`, `php` or `yaml`, are under [the Apache License 2.0](LICENSE-2.0.txt). What comes from elsewhere keeps its own licence. [The notice](NOTICE) says what falls under which.
+The text is under Creative Commons Attribution 4.0 International (CC BY 4.0). See [the licence](LICENSE.txt). The executable examples, the code blocks marked `sh`, `php`, `python` or `yaml`, are under [the Apache License 2.0](LICENSE-2.0.txt). What comes from elsewhere keeps its own licence. [The notice](NOTICE) says what falls under which.
 
 To credit the text, write "Checkable Law documentation, The Checkable Law contributors, CC BY 4.0", link to the page you used and to [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and say whether you changed the text.
 
