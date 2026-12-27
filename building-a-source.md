@@ -124,14 +124,15 @@ cargo build --release --locked --offline --manifest-path rust/Cargo.toml
 
 ## Starting from the template
 
-The remaining examples use a separate revision, `a3be14e`, with `facts.json` and `reader.conf`. Don't apply those edits to a `Source.toml` checkout. For this exercise on macOS or Linux, install Git, [Rust 1.88 or later and a C linker](https://doc.rust-lang.org/book/ch01-01-installation.html). Start in a fresh directory:
+The remaining examples use a separate revision, `a3be14e`, with `facts.json` and `reader.conf`. Don't apply those edits to a `Source.toml` checkout. For this exercise on macOS or Linux, install Git, [Rust 1.88 or later and a C linker](https://doc.rust-lang.org/book/ch01-01-installation.html). The later examples also use `curl`, Perl and `shasum`. Start in a fresh directory. Keep the same terminal open so the `core` function stays available when you change directories:
 
 ```sh
-git clone https://github.com/checkablelaw/source-template.git example-reader
-cd example-reader
-git checkout --quiet --detach a3be14eaa71f503477e12282522d4b8c1e8da11a
-cargo build --release --locked --offline --manifest-path rust/Cargo.toml
-alias core="\"$PWD/rust/target/release/checkable-source\""
+git clone https://github.com/checkablelaw/source-template.git example-reader &&
+cd example-reader &&
+git checkout --quiet --detach a3be14eaa71f503477e12282522d4b8c1e8da11a &&
+cargo build --release --locked --offline --manifest-path rust/Cargo.toml &&
+reader_dir=$PWD
+core() { "$reader_dir/rust/target/release/checkable-source" "$@"; }
 ```
 
 This revision needs no external crates. Run the check:
@@ -206,17 +207,20 @@ You now replace the example with your own law. You write these files:
 | `cases.json` | The right answers |
 | `outline.json` | Articles you state to be absent |
 
-Leave `rust/` as it is, unless you [write the reader in Rust](#writing-the-reader-in-code). Remove the example's files and outlines first:
+Leave `rust/` as it is, unless you [write the reader in Rust](#writing-the-reader-in-code). From `example-reader`, make a separate copy for your law. Remove the example's files and reset the outline only in that copy:
 
 ```sh
-rm -r inputs/EX-LANTERN
-echo '{}' > outline.json
+git clone --quiet . ../my-source && (
+    cd ../my-source &&
+    git rm -r -- inputs/EX-LANTERN &&
+    echo '{}' > outline.json
+)
 ```
 
-The check now reports `missing_file` for each file of the example, until you describe your own in `facts.json`. Also remove the lines that start with `second.` from `reader.conf` for now. Every command except `build-package` works without them.
+In `my-source`, the check now reports `missing_file` for each file of the example, until you describe your own in `facts.json`. Also remove the lines that start with `second.` from `reader.conf` for now. Every command except `build-package` works without them.
 
 > [!NOTE]
-> Later commands on this page that name `EX-LANTERN` use the template's example. Run those in a second, unchanged copy of the template.
+> Your terminal stays in `example-reader`. Run the later `EX-LANTERN` examples there. Make your own changes in `my-source`.
 
 ## Choosing how to write the reader
 
@@ -239,7 +243,14 @@ Put each law in its own folder under `inputs/`: the editions as the publisher se
 > [!WARNING]
 > Check that the publisher lets you redistribute the files before you make your repository public. Record what you found under `rights` in `facts.json`.
 
-Give each file a row in `inputs/RETRIEVAL.tsv` with its address, the time you retrieved it, its size (`wc -c <file>`) and its SHA-256 (`shasum -a 256 <file>`). Then rewrite `inputs/PROVENANCE.md` for your files and `CONTRIBUTORS.md` for your repository. In `NOTICE`, keep the lines about the code and replace the ones about the example.
+Give each file a row in `inputs/RETRIEVAL.tsv` with its address, the time you retrieved it, its size in bytes and its SHA-256. Try these commands in `example-reader` and compare both results with the recorded row:
+
+```sh
+wc -c inputs/EX-LANTERN/EX-LANTERN_2024-01-01.xml
+shasum -a 256 inputs/EX-LANTERN/EX-LANTERN_2024-01-01.xml
+```
+
+In `my-source`, rewrite `inputs/PROVENANCE.md` for your files and `CONTRIBUTORS.md` for your repository. In `NOTICE`, keep the lines about the code and replace the ones about the example.
 
 Your SHA-256 shows that a file hasn't changed since you retrieved it. To show that it's the file the publisher describes, you also need a digest from the publisher. Some publishers state one in their list of editions. The core compares it when it's a SHA-512.
 
@@ -330,7 +341,7 @@ other = title in act
 > [!WARNING]
 > `not read` in the output of `check-inputs` can also mean a mistake in your settings. Check that you only see it for files you know the reader can't read.
 
-To find out why a file isn't read, run `core read edition <file>`. It prints the reason and the byte where reading stopped. This is the template's 2024 edition with the `other` line removed from `reader.conf`. Byte 171 is where `<title>` starts:
+In `example-reader`, `core read edition inputs/EX-LANTERN/EX-LANTERN_2024-01-01.xml` prints the 2024 edition's articles and paragraphs. If you remove the `other` line from `reader.conf`, the same command prints the reason and the byte where reading stopped. Byte 171 is where `<title>` starts:
 
 ```text
 {"unreadable": {"reason": "unsupported_structure", "at": 171}}
@@ -338,17 +349,19 @@ To find out why a file isn't read, run `core read edition <file>`. It prints the
 
 ### Reading Book 6 of the Dutch Civil Code
 
-Settings are enough for a real law too. In an empty folder, get one edition of Book 6 and the BWB's manifest:
+Settings are enough for a real law too. From `example-reader`, make a new folder for Book 6 and download one edition and the BWB's manifest. Stop if any command fails:
 
 ```sh
-curl -fsS -o book6.xml https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0005289/2019-04-01_0/xml/BWBR0005289_2019-04-01_0.xml
+mkdir ../book6 &&
+cd ../book6 &&
+curl -fsS -o book6.xml https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0005289/2019-04-01_0/xml/BWBR0005289_2019-04-01_0.xml &&
 curl -fsS -o manifest.xml https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0005289/manifest.xml
 ```
 
 Describe both in a `reader.conf` in that folder:
 
 ```sh
-cat > reader.conf <<'CONF'
+(set -C; cat > reader.conf <<'CONF'
 format = bwb_xml
 root = toestand
 work = @bwb-id
@@ -379,6 +392,7 @@ second.no_law = meta-data kop
 
 article.looks_like = 9a | 9:9a
 CONF
+)
 ```
 
 `kop/nr` is the `<nr>` inside the article's heading, `<kop>`. An article without a number, such as a closing article called `Slotartikel`, falls back to `kop/label`.
@@ -388,11 +402,12 @@ There is no `edition` line, because settings can't read the edition this file st
 > [!WARNING]
 > Without an `edition` line, only the file's name and the manifest tie a file to its edition. The check refuses two swapped files by their digests. It passes them when the digests in the manifest, `facts.json` and `RETRIEVAL.tsv` are swapped too, and a lookup then answers from the wrong edition. A [reader in code](#writing-the-reader-in-code) that returns `2019-04-01_0` from the first tag makes the check refuse that as `file_names_another_edition`.
 
-Count the articles the core finds, and then the articles and paragraphs together:
+Count the articles the core finds, then the articles and paragraphs together. Return to `example-reader` for the next examples:
 
 ```sh
 core read edition book6.xml | grep -o '"paragraph": null' | wc -l
 core read edition book6.xml | grep -o '"path"' | wc -l
+cd "$reader_dir"
 ```
 
 ```text
@@ -505,10 +520,10 @@ Annex
 Cups hold 7 ounces.
 ```
 
-This writes a `parts.sh` for it. In `reader.conf` you name it with `parts.program = sh parts.sh`:
+This writes `parts.sh` in a new folder for the tea example. To use it in a Source, put the script beside that Source's `reader.conf` and set `parts.program = sh parts.sh` there:
 
 ```sh
-cat > parts.sh <<'SH'
+mkdir ../tea && cat > ../tea/parts.sh <<'SH'
 #!/bin/sh
 # The SHA-256 is that of the file: article 1, then the annex.
 case $(shasum -a 256 | cut -c 1-64) in
@@ -562,11 +577,14 @@ For the file about tea, the outline looks like this:
 > [!WARNING]
 > Read the whole file yourself before you state an absence, annexes included. No command notices an annex that isn't in `inputs/`, even when the law refers to it.
 
-`mentions` accounts for each place where the article could still be. The annex about tea contains a 7, so article 7 could be there. You read it, then record its bytes, their SHA-256 and what they hold instead. This command gives the SHA-256, where `skip` is the start and `count` is the end minus the start:
+`mentions` accounts for each place where the article could still be. The annex about tea contains a 7, so article 7 could be there. You read it, then record its bytes, their SHA-256 and what they hold instead. This example sends the four lines straight to `dd` without writing a file. Skip the first 22 bytes and read the next 25 (47 minus 22):
 
 ```sh
-dd bs=1 skip=22 count=25 if=<file> 2>/dev/null | shasum -a 256
+printf '%s\n' 'Article 1' 'Tea is hot.' 'Annex' 'Cups hold 7 ounces.' |
+    dd bs=1 skip=22 count=25 | shasum -a 256
 ```
+
+Compare the digest with `sha256` in the outline above. It should match exactly. The final line break falls outside the 25 bytes.
 
 As long as a place is left without a mention, the answer stays `not_indexed` and `check-inputs` prints `absence not proven` with the bytes to read. Give every place its own reason, and don't quote a protected text in it. In a large law this can take hundreds of mentions.
 
@@ -614,10 +632,10 @@ These outcomes only concern the day in `--as-known-on`:
 
 ## Building the package
 
-Build the package in an empty folder outside your repository:
+From `example-reader`, build the package in a new folder outside the repository:
 
 ```sh
-mkdir ../my-package
+mkdir ../my-package &&
 core build-package ../my-package
 ```
 
