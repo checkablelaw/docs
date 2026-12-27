@@ -52,7 +52,7 @@ Save this as `tv.json`:
     },
     {
       "kind": "not_authentic",
-      "authentic_in": ["Staatsblad"]
+      "authentic_in": ["Staatsblad", "Staatscourant", "Tractatenblad"]
     }
   ],
   "basis": "mechanical"
@@ -84,12 +84,14 @@ got  https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0005290/2022-0
 checking a citation
 ok   tv.json against citation.schema.json
 ok   tv.json: fingerprint and span re-hashed from the publisher bytes
+integrity / document: confirmed (document digest matches)
+integrity / passage: confirmed (passage digest matches)
 ```
 
 The first says that the citation has the right format. The second says that the file and the article have the fingerprints the citation states.
 
 > [!WARNING]
-> `check` doesn't compare the article number or the dates. If you change `as_of` to 15 June 2020, this citation still passes, although the period was six months then. Read the article, and compare `as_of` with the period the publisher states for the version. [What a check proves](what-a-check-proves.md#labels-and-dates-are-not-checked) shows more examples.
+> This command doesn't compare the article number or the dates. If you change `as_of` to 15 June 2020, this citation still passes, although the period was six months then. Read the article, and compare `as_of` with the period the publisher states for the version. [What a check proves](what-a-check-proves.md#labels-and-dates-without-a-source) shows more examples.
 
 ## Breaking the citation
 
@@ -105,9 +107,13 @@ This time you don't need `--fetch`, because the file is in the cache. The last c
 ```text
 checking a citation
 ok   broken.json against citation.schema.json
-FAIL broken.json: fingerprint and span re-hashed from the publisher bytes
+FAIL broken.json: citation verification failed
     the span of sha256:b6804df838b721ecec2209bfaafc2c73de66876214d4dbd11222f93f59c07a17 is not sha256:0d35f1a264643d6bdcf4fd2eb6aeb064e347ce9a2e78259c32ef6efad8fc388a
+integrity / document: confirmed (document digest matches)
+integrity / passage: contradicted (passage digest differs)
 ```
+
+CLI 0.1.0 printed `FAIL broken.json: fingerprint and span re-hashed from the publisher bytes` for the same error.
 
 ## Verifying it without Checkable CLI
 
@@ -135,7 +141,15 @@ shasum -a 256 article.xml
 0d35f1a264643d6bdcf4fd2eb6aeb064e347ce9a2e78259c32ef6efad8fc388a  article.xml
 ```
 
-That is the fingerprint of the span. Finally, open `article.xml` and read it. Its first tag carries `label="Artikel 18a"`, and its second paragraph has the words `binnen één jaar na aflevering`, "within one year of delivery".
+That is the fingerprint of the span. Open `article.xml` and read it. Its first tag carries `label="Artikel 18a"`, and its second paragraph has the words `binnen één jaar na aflevering`, "within one year of delivery".
+
+Try adding one line break to the end of the file without changing your copy:
+
+```sh
+(cat book7.xml; echo) | shasum -a 256
+```
+
+The file fingerprint changes even though the article stays the same.
 
 The check doesn't tell you which day's law decides your case. Here, [article 196a of the act on transitional law](https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0002565/2022-04-27_0/xml/BWBR0002565_2022-04-27_0.xml) keeps the old rule for anything a consumer bought before 27 April 2022. That's why `as_of` is the day you bought the TV.
 
@@ -148,3 +162,5 @@ If it says that `the publisher served other bytes`, the file at that address isn
 ---
 
 Checked on 23 December 2026 with Checkable CLI 0.1.0, on Debian 13, x86_64.
+
+On 27 December 2026 we checked `tv.json` with CLI 0.1.0 (`49dd71f`) on Debian 13, x86_64, and compared the file fingerprints before and after adding the line break. We also checked the failure message with the 0.2.0 candidate (`d08f6a6`).

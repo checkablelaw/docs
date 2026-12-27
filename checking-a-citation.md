@@ -4,6 +4,10 @@
 - [Checking your own citation](#checking-your-own-citation)
     - [Writing the citation](#writing-the-citation)
     - [Fetching the publisher's file](#fetching-the-publishers-file)
+- [Integrity, Fidelity and Validity](#integrity-fidelity-and-validity)
+    - [Checking the wording](#checking-the-wording)
+    - [Changing one claim](#changing-one-claim)
+    - [Supported BWB text](#supported-bwb-text)
 - [Checking a reference](#checking-a-reference)
 - [Checking a run](#checking-a-run)
     - [Repeating one control](#repeating-one-control)
@@ -12,7 +16,7 @@
 
 ## Introduction
 
-The `check law` command checks citations of law and references between provisions against [VLRS](https://checkablelaw.org/standards/vlrs). Give it one file or folder. The first line of the output says what `check` took it for.
+The `check law` command checks citations of law and references between provisions against [VLRS](https://checkablelaw.org/standards/vlrs). Give it one file or folder. The table describes the default check without `--source`. Download messages such as `got` go to standard error.
 
 | You pass | `check law` checks |
 |---|---|
@@ -50,11 +54,12 @@ A citation is a small JSON file. This one cites article 119a of Book 6 of the Du
     "fingerprint": "sha256:431de57aef280d91267fbd297ee4745143852dc85d7ccf977df0f6bf4ec60e3b"
   },
   "publisher_url": "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0005289/2019-04-01_0/xml/BWBR0005289_2019-04-01_0.xml",
+  "caveats": [{"kind": "not_authentic", "authentic_in": ["Staatsblad", "Staatscourant", "Tractatenblad"]}],
   "basis": "mechanical"
 }
 ```
 
-The `basis` says how you arrived at the citation: `mechanical` if a program computed it, `reading` if a person or a model found it in the words.
+`not_authentic` names the three publication series required by the [Dutch VLRS annex](https://github.com/checkablelaw/vlrs/blob/4a7c90af558b63664a274e0799860be1e298ec2a/releases/0.1.0-beta.1/annexes/nl.md). Include it for this consolidation even when you cite no date. The `basis` says how you arrived at the citation: `mechanical` if a program computed it, `reading` if a person or a model found it in the words.
 
 These fields are enough for a check. If your answer depends on a day, VLRS asks for more: [the two dates](citations-and-dates.md#the-two-dates), the period the version applied (`in_force`), the period the register showed it (`shown`, where the register states one) and the caveats that apply. The [full test vector](https://github.com/checkablelaw/vlrs/blob/main/releases/0.1.0-beta.1/vectors/nl/citation-verifies.json) has them all.
 
@@ -96,9 +101,106 @@ got  https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0005289/2019-0
 checking a citation
 ok   citation.json against citation.schema.json
 ok   citation.json: fingerprint and span re-hashed from the publisher bytes
+integrity / document: confirmed (document digest matches)
+integrity / passage: confirmed (passage digest matches)
 ```
 
-From then on the same check works without `--fetch`. The cache lives in `~/.cache/checkable`. To keep the files with your project, name another folder with `--cache <dir>`.
+From then on the same check works without `--fetch`. To keep the files with your project, choose a folder with `--cache <dir>`. Otherwise `check` uses `$XDG_CACHE_HOME/checkable` if set, then `$HOME/.cache/checkable`, then a temporary directory if neither variable is set.
+
+Check that `span.fingerprint` is present before you report a match for the passage. [Without it](what-a-check-proves.md#when-the-passage-has-no-fingerprint), CLI 0.2.0 checks only the bounds. CLI 0.1.0 accepts even a passage that ends beyond the file.
+
+> [!WARNING]
+> Changing the article number or `as_of` can leave the fingerprints intact and the default check green. [Check the label and dates yourself](what-a-check-proves.md#labels-and-dates-without-a-source) or compare them with a Source below.
+
+## Integrity, Fidelity and Validity
+
+Article 20 of Book 6 says *echter niet bevoegd* in paragraph 2. If a quotation drops *niet* (not), the citation can still point to the right bytes. CLI 0.3.0 answers three separate questions:
+
+| Check | What it compares |
+|---|---|
+| Integrity | The fingerprints in the citation against the document and the passage, separately |
+| Fidelity (`--source` and `--text`) | The numbered text you show a reader against the words in the cited article |
+| Validity (`--source`) | The article, paragraph, edition and [two dates](citations-and-dates.md#the-two-dates) against the package, including whether it marks the provision as current in that edition |
+
+The checks can't decide whether a debtor may choose an option that's impossible to carry out. That depends on the facts and how the exceptions in paragraph 2 apply.
+
+### Checking the wording
+
+Use CLI 0.3.0, `jq` and the `citation.json` from [writing the citation](#writing-the-citation). CLI 0.2.0 doesn't accept `--source` or `--text` on `check law`.
+
+1. Point the citation at article 20 in the edition of 1 January 2024. The byte positions below belong to that file alone. Check both fingerprints against a fresh download in an empty cache:
+
+    ```sh
+    jq '.rendition = "2024-01-01_0" | .unit.number = "20" |
+        .publisher_url |= gsub("2019-04-01_0"; "2024-01-01_0") |
+        .fingerprint = "sha256:ccc8cf2d9fef3b8fb66c37cfea8d929a712cf292fb96a454176649f898d5d456" |
+        .span = {start:63164, end:65831, fingerprint:"sha256:da897fd40e7e63a18742b282eca8cda2c6f764196e6bd7aeffdb04077ab4ee7e"} |
+        .as_of = "2024-01-01" | .as_known_on = "2026-12-24" |
+        .in_force = {from:"2024-01-01", until:"2024-09-30"} |
+        .shown = {from:"2024-01-01"} |
+        .caveats += [{kind:"windows_as_stated_now", manifest_read_on:"2026-12-27"}]' citation.json > article20.json
+    check law article20.json --fetch --cache book6-cache --json > bytes.json
+    jq -r '.checks.integrity | .document.status, .passage.status' bytes.json
+    ```
+
+    Both lines should say `confirmed`. Stop if either differs.
+
+2. Read the two paragraphs in the cached XML. For this edition, the following command prints the article. Save the words inside the two `al` elements as `quote.txt`, one line per paragraph starting with `1. ` and `2. `. Omit the heading and metadata. When checking someone else's work, use the text they showed the reader.
+
+    ```sh
+    tail -c +63165 book6-cache/blob-ccc8cf2d9fef3b8fb66c37cfea8d929a712cf292fb96a454176649f898d5d456 | head -c 2667
+    ```
+
+3. For the remaining steps you need a built BWB Source in `package/` covering this edition and the expected fingerprint of `package/source.json` from a separate record. Set `PIN` to that value, including `sha256:`.
+
+    > [!NOTE]
+    > We used `source-nl-bwb/index@5` and a publisher's list dated 25 December 2026. The package isn't part of this guide. A different list can change the date results. CLI 0.3.0 doesn't accept the `checkablelaw.source-index/0.4-trial.2` index from source-core 0.19.0.
+
+    Run the comparison offline. Give `--source` one citation and leave out `--fetch`, `--cache` and `--standard`:
+
+    ```sh
+    check law article20.json --source package --pin "${PIN:?Set the Source pin}" --text quote.txt --json > result.json
+    jq -r '.checks.fidelity["bwb-lids-v1"] | .status, .reason' result.json
+    ```
+
+    The intact quotation gives:
+
+    ```text
+    confirmed
+    numbered_paragraphs_match
+    ```
+
+### Changing one claim
+
+Make four copies, each with one change:
+
+```sh
+sed 's/echter niet bevoegd/echter bevoegd/' quote.txt > omitted.txt
+jq '.unit.number = "21"' article20.json > wrong.json
+jq '.as_of = "2024-10-01"' article20.json > october.json
+jq '.as_known_on = "2026-12-27"' article20.json > later.json
+```
+
+Repeat the `check law` command in step 3 with each pair. Read its exit code before running `jq`. Keep the package and pin fixed. Both Integrity checks stay `confirmed` in every row.
+
+| Citation | Text | What the check finds | Exit |
+|---|---|---|---|
+| `article20.json` | `quote.txt` | All requested checks agree | 0 |
+| `article20.json` | `omitted.txt` | Fidelity contradicts the quotation: `number_or_text_differs` | 1 |
+| `wrong.json` | `quote.txt` | The bytes belong to article 20, not 21. Validity contradicts the label. Fidelity lacks a matching article | 1 |
+| `october.json` | `quote.txt` | `as_of` falls outside the stated period. The words still match | 1 |
+| `later.json` | `quote.txt` | The list predates `as_known_on`. The words match, but the list can't establish what the register showed on 27 December (`outside_knowledge`) | 3 |
+
+Read the [individual results](output.md#reading-a-citation-result) even when the command fails. A later knowledge date calls for a newer list. It doesn't show that the article disappeared.
+
+### Supported BWB text
+
+`bwb-lids-v1` needs a unique whole `artikel` without an XML namespace. Its `kop` contains `label` with the word `Artikel` and an `nr`. Each `lid` has a `lidnr` and one plain `al`. Numbers start at 1 and run consecutively. The comparison leaves out the heading and trailing `meta-data`.
+
+Use UTF-8 text with a number, a full stop and whitespace at the start of each paragraph. Blank lines and spacing between words (ASCII whitespace) can vary. Keep each paragraph on one line. Order, numbers, capital letters and punctuation count.
+
+> [!WARNING]
+> A missing numbered paragraph contradicts the text. Joining the same words into one line leaves the boundaries unclear. That gives `insufficient_evidence`, as do nested XML in `al` and markup such as `*niet*`. This check can't assess a paraphrase or a translation.
 
 ## Checking a reference
 
@@ -107,7 +209,7 @@ Laws refer to each other, and a reference can outlive the article it points at. 
 | Result | What the register shows |
 |---|---|
 | `resolved` | The version for that day prints the target |
-| `resolved_at_other_date` | The target isn't printed on that day, but the register shows that it existed |
+| `resolved_at_other_date` | The register prints the target on another date, which can be earlier or later than the source |
 | `dangling` | No version held prints the target or marks it as ended |
 | `undetermined` | The versions held can't settle it, and the reference says why |
 
@@ -306,7 +408,7 @@ One control says nothing about the other rows. To repeat the whole run, follow [
 
 ## Checking against another version
 
-Release 0.1.0 of Checkable CLI checks against VLRS 0.1.0-beta.1. A test vector, a fault row and `formalisation.json` can name the version they were made for, and one that names the 0.1.0-beta.2 draft fails with `names 0.1.0-beta.2, not 0.1.0-beta.1`. A citation or a reference has no field for a version.
+CLI 0.3.0 supports VLRS 0.1.0-beta.1 and the 0.1.0-beta.2 draft. A test vector, a fault row and `formalisation.json` can name the version they were made for. A citation or a reference has no field for a version.
 
 To use the schemas in a copy of the standard instead of the built-in ones, pass its folder with `--standard <dir>`. Release 0.1.0 can't load the draft's schemas this way.
 
@@ -317,3 +419,7 @@ To use the results in a script, read about [output and exit codes](output.md). T
 ---
 
 Checked on 22 December 2026 with Checkable CLI 0.1.0 and `checkablelaw/vlrs` at commit `8bdc2ca`, on macOS, Apple silicon. The commands also ran on 23 December 2026 at commit `b856840`, on Debian 13, x86_64. The control was repeated there from a new clone, with Python 3.13.5.
+
+On 27 December 2026 we checked the citation with CLI 0.1.0 (`49dd71f`) on Debian 13, x86_64, and compared the missing fingerprint case with the 0.2.0 candidate (`d08f6a6`). We didn't repeat the download control.
+
+We checked article 20 on 27 December 2026 with the published CLI 0.3.0 (`190a6a8`) on Debian 13, x86_64. The downloaded file matched the package copy. The package pin was `sha256:43b18b6b13bedbc18b926fa3bab589207115dcd31900d29b393019d400203c65`.
