@@ -48,7 +48,7 @@ Use a Source you trust. Its reader can run programs with your permissions. `Sour
 
 ### Installing the core
 
-1. Start in an empty directory. Get the template and the matching [source-core 0.19.0 release](https://github.com/checkablelaw/source-template/releases/tag/v0.19.0). This step needs the network unless you already have both. Check the archive before unpacking it:
+1. Start in a new, empty directory outside any Cargo workspace. Get the template and the matching [source-core 0.19.0 release](https://github.com/checkablelaw/source-template/releases/tag/v0.19.0). This step needs the network unless you already have both. Check the archive before unpacking it:
 
     ```sh
     git clone https://github.com/checkablelaw/source-template.git examplia
@@ -115,24 +115,28 @@ For a script, use `check source build package-next --json` with a fresh destinat
 
 `check source update` changes which core you trust. Don't use it to repair a failed check.
 
-To compile the core at `8f621af` yourself, use Rust 1.88 or later and a C linker. From `examplia`, fetch the locked dependencies once while online. An empty Cargo cache lacks `toml`, even if the CLI has a core installed. The second command works offline after the fetch:
+To compile the core at `8f621af` yourself, use Rust 1.88 or later and a C linker. If `examplia` is inside a Cargo workspace, repeat [the first step](#installing-the-core) in a new directory outside that workspace. From `examplia`, fetch the locked dependencies once while online. An empty Cargo cache lacks `toml`, even if the CLI has a core installed. The build runs offline. **Stop if the fetch or build fails.**
 
 ```sh
-cargo fetch --locked --manifest-path rust/Cargo.toml
+cargo fetch --locked --manifest-path rust/Cargo.toml &&
 cargo build --release --locked --offline --manifest-path rust/Cargo.toml
 ```
 
 ## Starting from the template
 
-The remaining examples use a separate revision, `a3be14e`, with `facts.json` and `reader.conf`. Don't apply those edits to a `Source.toml` checkout. For this exercise on macOS or Linux, install Git, [Rust 1.88 or later and a C linker](https://doc.rust-lang.org/book/ch01-01-installation.html). The later examples also use `curl`, Perl and `shasum`. Start in a fresh directory. Keep the same terminal open so the `core` function stays available when you change directories:
+The remaining examples use a separate revision, `a3be14e`, with `facts.json` and `reader.conf`. Don't apply those edits to a `Source.toml` checkout. For this exercise on macOS or Linux, install Git, [Rust 1.88 or later and a C linker](https://doc.rust-lang.org/book/ch01-01-installation.html). The later examples also use `curl`, Perl and `shasum`.
+
+Start in a new, empty directory outside any Cargo workspace. **Stop if the build fails.** Only a successful build defines `core`. Keep the same terminal open to use that function in other directories.
 
 ```sh
 git clone https://github.com/checkablelaw/source-template.git example-reader &&
 cd example-reader &&
 git checkout --quiet --detach a3be14eaa71f503477e12282522d4b8c1e8da11a &&
 cargo build --release --locked --offline --manifest-path rust/Cargo.toml &&
-reader_dir=$PWD
-core() { "$reader_dir/rust/target/release/checkable-source" "$@"; }
+{
+    reader_dir=$PWD
+    core() { "$reader_dir/rust/target/release/checkable-source" "$@"; }
+}
 ```
 
 This revision needs no external crates. Run the check:
@@ -405,9 +409,11 @@ There is no `edition` line, because settings can't read the edition this file st
 Count the articles the core finds, then the articles and paragraphs together. Return to `example-reader` for the next examples:
 
 ```sh
-core read edition book6.xml | grep -o '"paragraph": null' | wc -l
-core read edition book6.xml | grep -o '"path"' | wc -l
-cd "$reader_dir"
+edition=$(core read edition book6.xml) && {
+    printf '%s\n' "$edition" | grep -o '"paragraph": null' | wc -l
+    printf '%s\n' "$edition" | grep -o '"path"' | wc -l
+    cd "$reader_dir"
+}
 ```
 
 ```text
