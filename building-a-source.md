@@ -1,6 +1,10 @@
 # Building a Source
 
 - [Introduction](#introduction)
+- [Building with a locked core](#building-with-a-locked-core)
+    - [Installing the core](#installing-the-core)
+    - [Reusing the core offline](#reusing-the-core-offline)
+    - [Recovering from a failed installation](#recovering-from-a-failed-installation)
 - [Starting from the template](#starting-from-the-template)
 - [Choosing how to write the reader](#choosing-how-to-write-the-reader)
 - [Adding the publisher's files](#adding-the-publishers-files)
@@ -36,18 +40,101 @@ One program, the core, compares them. When they agree, it builds a package: the 
 > [!NOTE]
 > The Engine isn't public, so you can't install your package yourself. You can write, check and test the whole Source without it.
 
-You need Git, a GitHub account, Rust 1.88 or later and a C linker. [The Rust book](https://doc.rust-lang.org/book/ch01-01-installation.html) says how to install the last two. If your publisher's format is plain XML, you may not have to write any code. The commands on this page are for a terminal on macOS or Linux.
+## Building with a locked core
+
+On Linux, you can build Examplia, an invented law, without installing Rust. You need [Checkable CLI](installation.md), Git, `curl`, `sha256sum`, `tar` and `cmp`. The installation page gives the 0.3.0 download. Both 0.3.0 and 0.4.0 can build this example. In 0.4.0, run `check docs building-a-source` to read this guide offline.
+
+Use a Source you trust. Its reader can run programs with your permissions. `Source.toml` describes the Source. `Source.lock` pins the core that reads it. The lock identifies the binary by its fingerprint. It can't tell you who approved it.
+
+### Installing the core
+
+1. Start in an empty directory. Get the template and the matching [source-core 0.19.0 release](https://github.com/checkablelaw/source-template/releases/tag/v0.19.0). This step needs the network unless you already have both. Check the archive before unpacking it:
+
+    ```sh
+    git clone https://github.com/checkablelaw/source-template.git examplia
+    git -C examplia checkout --quiet --detach 8f621af068e5ec60d8b694c6ab180a8d04ca381c
+    curl -fsSLO https://github.com/checkablelaw/source-template/releases/download/v0.19.0/source-core-0.19.0.tar.gz
+    echo 'e6e852803400d5d022b8566c4dac3db3a85f602d431f3c960ad610f4a73f77f0  source-core-0.19.0.tar.gz' | sha256sum -c -
+    ```
+
+    Continue only if the checkout and download succeeded and you see `source-core-0.19.0.tar.gz: OK`.
+
+2. This checkout has no `Source.lock`. Copy it unchanged from the verified release to the repository root. The following commands refuse to overwrite an existing regular file:
+
+    ```sh
+    tar -xzf source-core-0.19.0.tar.gz &&
+    cd examplia &&
+    (set -C; cat ../source-core-0.19.0/Source.lock > Source.lock) &&
+    cmp Source.lock ../source-core-0.19.0/Source.lock
+    ```
+
+    Stop if any command fails. `cmp` should print nothing and exit 0. In your own repository, commit the lock with the Source. If a lock already exists, keep it and obtain the release it names. Compare the two locks before installing. Stop if they differ or you can't verify the release.
+
+3. Run the installer from the repository root. `--from` points to the unpacked directory. The CLI reads the repository lock first, compares it with the release lock and checks the binary for your platform. It doesn't download a core or create a missing lock.
+
+    ```sh
+    check source install --from ../source-core-0.19.0
+    ```
+
+    With an empty cache the result is:
+
+    ```text
+    installed source-core 0.19.0 (8f621af068e5)
+    ```
+
+### Reusing the core offline
+
+Keep the same cache and lock. You can put the release directory away. From `examplia`, check the cached installation, test the files and expected answers, then build into a new directory:
+
+```sh
+check source install
+check source test
+check source build package
+```
+
+The first command prints `source-core 0.19.0 (8f621af068e5) is already installed`. The test builds a temporary package. The last command writes nine files under `package/` and reports this fingerprint of `source.json`:
+
+```text
+pin	sha256:4652423b41dd19ec7518c58aa098aef1dbf09752cf139d627b8fccea2094a216
+```
+
+> [!WARNING]
+> The build passes even though the reader can't read the 2023 PDF. Its bytes match the recorded digests. You can't cite an article from that edition on the strength of this build.
+
+For a script, use `check source build package-next --json` with a fresh destination. In CLI 0.4.0, read `warnings` even when `passed` is true. `packages` lists the paths and pins of built packages. For a single package, `pin` also appears at the top level. On failure, read `diagnostics` for the reason, the affected path when known and the recovery step.
+
+### Recovering from a failed installation
+
+| What happened | Safe next step |
+|---|---|
+| `Source.lock` is missing | Restore the committed lock from a trusted copy of this revision. For a new Source, follow [the first installation](#installing-the-core). Never invent a lock or change a digest to make it pass. |
+| The cache is empty or the binary differs | Use the verified matching release and a fresh cache. Pass the same `--cache` directory to `install --from`, `test` and `build`. Keep the suspect copy for inspection. |
+| The lock lacks your platform | Use a listed platform. The 0.19.0 binaries run on Linux x86_64 and Arm64. Don't add a line for another platform. |
+| An input differs from the retrieval record or publisher's digest | Keep the changed file separately. Restore the exact original bytes from a trusted copy for this revision and repeat `check source test`. If you can't verify the original, stop. Leave both digests intact. |
+| The output directory is occupied | Choose a new directory. Leave the existing package intact. |
+
+`check source update` changes which core you trust. Don't use it to repair a failed check.
+
+To compile the core at `8f621af` yourself, use Rust 1.88 or later and a C linker. From `examplia`, fetch the locked dependencies once while online. An empty Cargo cache lacks `toml`, even if the CLI has a core installed. The second command works offline after the fetch:
+
+```sh
+cargo fetch --locked --manifest-path rust/Cargo.toml
+cargo build --release --locked --offline --manifest-path rust/Cargo.toml
+```
 
 ## Starting from the template
 
-[The Source template](https://github.com/checkablelaw/source-template) holds the core and a small, complete Source for an invented law from an invented country. Open it on GitHub, choose 'Use this template' and clone your new repository. In its folder, build the core and give it a short name in this terminal:
+The remaining examples use a separate revision, `a3be14e`, with `facts.json` and `reader.conf`. Don't apply those edits to a `Source.toml` checkout. For this exercise on macOS or Linux, install Git, [Rust 1.88 or later and a C linker](https://doc.rust-lang.org/book/ch01-01-installation.html). Start in a fresh directory:
 
 ```sh
+git clone https://github.com/checkablelaw/source-template.git example-reader
+cd example-reader
+git checkout --quiet --detach a3be14eaa71f503477e12282522d4b8c1e8da11a
 cargo build --release --locked --offline --manifest-path rust/Cargo.toml
 alias core="\"$PWD/rust/target/release/checkable-source\""
 ```
 
-The core has no dependencies and uses no network. Start with the check, to see what a Source without problems looks like:
+This revision needs no external crates. Run the check:
 
 ```sh
 core check-inputs
@@ -576,3 +663,5 @@ To cite an article from your files, read [checking a citation](checking-a-citati
 ---
 
 Checked on 23 December 2026 with `checkablelaw/source-template` at commit `a3be14e`, Rust 1.100.1, on Debian 13, x86_64. Building the core and checking, looking up and packaging the example also ran with Rust 1.88.0, without a network or Python.
+
+On 27 December 2026 we tested the locked build with CLI 0.3.0 and the 0.4.0 candidate on Debian 13, x86_64. We started with empty CLI caches. With Rust 1.88.0 and separate empty Cargo caches, `a3be14e` built offline and `8f621af` needed the fetch first.
