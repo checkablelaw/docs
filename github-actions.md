@@ -10,7 +10,9 @@
 
 ## Introduction
 
-If you maintain a Source, use the [Source check workflow](https://github.com/checkablelaw/actions/tree/a37c72e7f9cae181c75e1faf4888ac14b4da7bbc/source-check). It builds each package with CLI 0.3.0 and the core in `Source.lock`. A passing build doesn't establish that the publisher's list is complete.
+If you maintain a Source, use the [Source check workflow](https://github.com/checkablelaw/actions/tree/bb88f96a3a85c5c8cc0f559b3ac22f5442948e7b/source-check). It builds each package with the CLI pinned in its [`cli.json`](https://github.com/checkablelaw/actions/blob/bb88f96a3a85c5c8cc0f559b3ac22f5442948e7b/source-check/cli.json) and the core in `Source.lock`. To add it, save [`caller.yml`](https://github.com/checkablelaw/actions/blob/bb88f96a3a85c5c8cc0f559b3ac22f5442948e7b/source-check/caller.yml) as `.github/workflows/source-check.yml` with that commit filled in. A passing build doesn't establish that the publisher's list is complete.
+
+`check source init` is in the pre-release CLI 0.5.0-datasets.2 and not in 0.4.0. A Source made with that pre-release has no workflow, and Git ignores its four example files in `originals/EX-LANTERN/`. Add the workflow and commit those files with `git add -f`, or the check fails with `cannot_restore`. On `main`, and from the release after 0.5.0-datasets.2, `check source init` writes the workflow and lets Git keep those files.
 
 If you keep a list of faulty legal references, use [`vlrs-check`](https://github.com/checkablelaw/actions/tree/main/vlrs-check). On every push it reads two things: `formalisation.json`, which describes your project, and your fault rows, a list with one possible fault per row. It tells you whether they still match the format that VLRS, the Verified Legal Reference Standard, shares with other projects. Both come from [a shared draft for projects on formal law](https://github.com/lexifina/awesome-formal-law/blob/main/STANDARDS.md), and [section 10 of VLRS](https://github.com/checkablelaw/vlrs/blob/main/core.md#10-the-extension-to-the-shared-files) adds fields to them. If your project doesn't have them yet, start with [your own fault file](#using-your-own-fault-file).
 
