@@ -18,6 +18,8 @@ Use `check` to check citations, registers and seals on macOS or Linux. [CLI 0.3.
 
 To [build a Source with the locked core](building-a-source.md#building-with-a-locked-core), you also need Linux and [source-core 0.19.0](https://github.com/checkablelaw/source-template/releases/tag/v0.19.0). The CLI runs on both Intel and Apple silicon Macs, but this core release has no macOS binary or matching digest in `Source.lock`. On a Mac, [build the template with Cargo](building-a-source.md#starting-from-the-template).
 
+CLI 0.3.0 with source-core 0.19.0 is the older route, for a Source without datasets. A Source with datasets needs `check source init` and source-core 0.20.0, which this release doesn't have: read [starting a Source with datasets](building-a-source.md#starting-a-source-with-datasets) first.
+
 You need `curl` and your system's CA certificates to download the binary, and Git for the guides that use files from our repositories. [Your first check](first-check.md) doesn't need Git.
 
 macOS comes with `curl` and the certificates. If `git --version` fails, install Git with Apple's command line tools:
@@ -142,7 +144,7 @@ check 0.3.0
 
 ## Network use
 
-By default, `check` works offline. `check source` reads the repository you run it in. When `check law` needs a publisher's file you don't have, pass `--fetch` to download it. It reuses files in the cache.
+By default, `check` works offline. `check source` reads the repository you run it in. On `main`, and from the release after 0.5.0-datasets.2, `check source init`, `install` and `update` download source-core from its releases on GitHub unless you pass `--from`. When `check law` needs a publisher's file you don't have, pass `--fetch` to download it. It reuses files in the cache.
 
 > [!WARNING]
 > The download address comes from the file you check. If someone else wrote that file, make sure its URLs lead to the publisher before you add `--fetch`.

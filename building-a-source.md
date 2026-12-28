@@ -1,6 +1,7 @@
 # Building a Source
 
 - [Introduction](#introduction)
+- [Starting a Source with datasets](#starting-a-source-with-datasets)
 - [Building with a locked core](#building-with-a-locked-core)
     - [Installing the core](#installing-the-core)
     - [Reusing the core offline](#reusing-the-core-offline)
@@ -40,7 +41,24 @@ One program, the core, compares them. When they agree, it builds a package: the 
 > [!NOTE]
 > The Engine isn't public, so you can't install your package yourself. You can write, check and test the whole Source without it.
 
+## Starting a Source with datasets
+
+There are two routes to a first Source, and they don't mix. This one is new: a Source that holds one or more datasets, on source-core 0.20.0. `check source init` starts it. That command is in the pre-release CLI 0.5.0-datasets.2 and not in 0.3.0 or 0.4.0.
+
+On `main`, and from the release after 0.5.0-datasets.2, run this on Linux in an empty folder:
+
+```sh
+check source init
+check source build
+```
+
+`init` downloads [source-core 0.20.0-article-span.2](https://github.com/checkablelaw/source-template/releases/tag/v0.20.0-article-span.2) and keeps it only when it has the SHA-256 that this release's `Source.lock` names. It names the dataset after the folder, writes an invented law with its tests and [the Source check workflow](github-actions.md), and tests them. `check source install` gets the core in a clone, and `check source update` moves a Source to the release that `check` takes by default. With 0.5.0-datasets.2, or offline, unpack the release yourself and run `check source init examplia --from ../release`: then `check` downloads nothing.
+
+source-core 0.19.0 reads no datasets, so `init` starts no Source on it.
+
 ## Building with a locked core
+
+This is the older route: a Source from the template, without datasets, on source-core 0.19.0. CLI 0.3.0 and 0.4.0 take only this route. The rest of this page follows it.
 
 On Linux, you can build Examplia, an invented law, without installing Rust. You need [Checkable CLI](installation.md), Git, `curl`, `sha256sum`, `tar` and `cmp`. The installation page gives the 0.3.0 download. Both 0.3.0 and 0.4.0 can build this example. In 0.4.0, run `check docs building-a-source` to read this guide offline.
 
@@ -70,7 +88,7 @@ Use a Source you trust. Its reader can run programs with your permissions. `Sour
 
     Stop if any command fails. `cmp` should print nothing and exit 0. In your own repository, commit the lock with the Source. If a lock already exists, keep it and obtain the release it names. Compare the two locks before installing. Stop if they differ or you can't verify the release.
 
-3. Run the installer from the repository root. `--from` points to the unpacked directory. The CLI reads the repository lock first, compares it with the release lock and checks the binary for your platform. It doesn't download a core or create a missing lock.
+3. Run the installer from the repository root. `--from` points to the unpacked directory. The CLI reads the repository lock first, compares it with the release lock and checks the binary for your platform. With `--from` it downloads no core, and it never creates a missing lock.
 
     ```sh
     check source install --from ../source-core-0.19.0
@@ -465,7 +483,7 @@ article.looks_like = 9a
 
 The core runs the program with `edition`, `list` or `parts` as its last argument and the file on standard input. The program prints one JSON object. The template's `python/` folder has a working example, which needs Python 3.9 or later. To try it, copy `python/reader.conf` over `reader.conf`. [The core's page](https://github.com/checkablelaw/source-template/blob/main/rust/README.md#write-a-reader-in-python-or-another-language) gives the fields.
 
-With a core that's already built, a reader in Python needs no Rust and no C linker. There is no download of the core yet, so you build it once yourself.
+With a core that's already built, a reader in Python needs no Rust and no C linker. The core of this revision, `a3be14e`, has no download, so you build it once yourself. Only [the locked build](#building-with-a-locked-core) uses a released binary.
 
 > [!WARNING]
 > The core runs that program with your rights. Only run one you trust.
