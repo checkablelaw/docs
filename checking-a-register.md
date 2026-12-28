@@ -11,7 +11,7 @@
 
 ## Introduction
 
-A claimant register records the people who support or join a collective action. The `check register` command reads an export of that register and works out from the facts what [VCRS](https://checkablelaw.org/standards/vcrs) says about it: the grade of every record, the coverage of the class and the fingerprints that fix the register on a day.
+A claimant register records the people who support or join a collective action. The `check register` command reads an export of that register and works out from the facts what [VCRS](https://checkablelaw.org/standards/vcrs), the Verified Claimant Register Standard, says about it: the grade of every record, the coverage of the class and the fingerprints that fix the register on a day.
 
 The class is everyone the representative acts for, whether or not they signed up. Each record gets a grade from A to D, which says how well it is shown to be a real, distinct member of that class. A level, such as Verified, is what the representative claims for the register as a whole.
 

@@ -13,7 +13,7 @@
 
 By default, `check` prints lines for a person to read. If a script, a build or an AI agent runs it for you, use the exit code to decide what happens next and the `--json` option to find out why.
 
-The examples on this page use the [VLRS](https://github.com/checkablelaw/vlrs) and [VCRS](https://github.com/checkablelaw/vcrs) repositories. Clone both to follow along.
+The examples on this page use the repositories of the [Verified Legal Reference Standard](https://github.com/checkablelaw/vlrs) (VLRS) and the [Verified Claimant Register Standard](https://github.com/checkablelaw/vcrs) (VCRS). Clone both to follow along.
 
 ## Exit codes
 

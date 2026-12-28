@@ -11,7 +11,7 @@
 
 A fingerprint is a short value computed from the bytes of a file. The same bytes always give the same fingerprint, on any machine and with any tool. If two people compute the same one, they hold the same file, and neither has to send it to the other to find out.
 
-VLRS and VCRS use the fingerprint that [SEAL](https://github.com/checkablelaw/seal/blob/main/SPEC.md#1-fingerprint) defines: the SHA-256 of the bytes, written as `sha256:` and 64 lowercase hexadecimal characters.
+The Verified Legal Reference Standard (VLRS) and the Verified Claimant Register Standard (VCRS) use the fingerprint that [SEAL](https://github.com/checkablelaw/seal/blob/main/SPEC.md#1-fingerprint), the Standard for Evidence Anchoring and Linking, defines: the SHA-256 of the bytes, written as `sha256:` and 64 lowercase hexadecimal characters.
 
 ## Taking a fingerprint
 

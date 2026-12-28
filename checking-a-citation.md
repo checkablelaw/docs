@@ -16,7 +16,7 @@
 
 ## Introduction
 
-The `check law` command checks citations of law and references between provisions against [VLRS](https://checkablelaw.org/standards/vlrs). Give it one file or folder. The table describes the default check without `--source`. Download messages such as `got` go to standard error.
+The `check law` command checks citations of law and references between provisions against [VLRS](https://checkablelaw.org/standards/vlrs), the Verified Legal Reference Standard. Give it one file or folder. The table describes the default check without `--source`. Download messages such as `got` go to standard error.
 
 | You pass | `check law` checks |
 |---|---|
