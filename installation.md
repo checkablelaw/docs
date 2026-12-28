@@ -16,7 +16,7 @@ Use `check` to check citations, registers and seals on macOS or Linux. [CLI 0.3.
 
 ## What you need
 
-To build a Source with the locked core, you also need Linux and [source-core 0.19.0](https://github.com/checkablelaw/source-template/releases/tag/v0.19.0). The CLI runs on both Intel and Apple silicon Macs, but this core release has no macOS binary or matching digest in `Source.lock`. On a Mac, [build the template with Cargo](building-a-source.md#starting-from-the-template).
+To [build a Source with the locked core](building-a-source.md#building-with-a-locked-core), you also need Linux and [source-core 0.19.0](https://github.com/checkablelaw/source-template/releases/tag/v0.19.0). The CLI runs on both Intel and Apple silicon Macs, but this core release has no macOS binary or matching digest in `Source.lock`. On a Mac, [build the template with Cargo](building-a-source.md#starting-from-the-template).
 
 You need `curl` and your system's CA certificates to download the binary, and Git for the guides that use files from our repositories. [Your first check](first-check.md) doesn't need Git.
 

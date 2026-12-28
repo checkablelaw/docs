@@ -1,6 +1,10 @@
 # Building a Source
 
 - [Introduction](#introduction)
+- [Building with a locked core](#building-with-a-locked-core)
+    - [Installing the core](#installing-the-core)
+    - [Reusing the core offline](#reusing-the-core-offline)
+    - [Recovering from a failed installation](#recovering-from-a-failed-installation)
 - [Starting from the template](#starting-from-the-template)
 - [Choosing how to write the reader](#choosing-how-to-write-the-reader)
 - [Adding the publisher's files](#adding-the-publishers-files)
@@ -36,18 +40,106 @@ One program, the core, compares them. When they agree, it builds a package: the 
 > [!NOTE]
 > The Engine isn't public, so you can't install your package yourself. You can write, check and test the whole Source without it.
 
-You need Git, a GitHub account, Rust 1.88 or later and a C linker. [The Rust book](https://doc.rust-lang.org/book/ch01-01-installation.html) says how to install the last two. If your publisher's format is plain XML, you may not have to write any code. The commands on this page are for a terminal on macOS or Linux.
+## Building with a locked core
+
+On Linux, you can build Examplia, an invented law, without installing Rust. You need [Checkable CLI](installation.md), Git, `curl`, `sha256sum`, `tar` and `cmp`. The installation page gives the 0.3.0 download. Both 0.3.0 and 0.4.0 can build this example. In 0.4.0, run `check docs building-a-source` to read this guide offline.
+
+Use a Source you trust. Its reader can run programs with your permissions. `Source.toml` describes the Source. `Source.lock` pins the core that reads it. The lock identifies the binary by its fingerprint. It can't tell you who approved it.
+
+### Installing the core
+
+1. Start in a new, empty directory outside any Cargo workspace. Get the template and the matching [source-core 0.19.0 release](https://github.com/checkablelaw/source-template/releases/tag/v0.19.0). This step needs the network unless you already have both. Check the archive before unpacking it:
+
+    ```sh
+    git clone https://github.com/checkablelaw/source-template.git examplia
+    git -C examplia checkout --quiet --detach 8f621af068e5ec60d8b694c6ab180a8d04ca381c
+    curl -fsSLO https://github.com/checkablelaw/source-template/releases/download/v0.19.0/source-core-0.19.0.tar.gz
+    echo 'e6e852803400d5d022b8566c4dac3db3a85f602d431f3c960ad610f4a73f77f0  source-core-0.19.0.tar.gz' | sha256sum -c -
+    ```
+
+    Continue only if the checkout and download succeeded and you see `source-core-0.19.0.tar.gz: OK`.
+
+2. This checkout has no `Source.lock`. Copy it unchanged from the verified release to the repository root. The following commands refuse to overwrite an existing regular file:
+
+    ```sh
+    tar -xzf source-core-0.19.0.tar.gz &&
+    cd examplia &&
+    (set -C; cat ../source-core-0.19.0/Source.lock > Source.lock) &&
+    cmp Source.lock ../source-core-0.19.0/Source.lock
+    ```
+
+    Stop if any command fails. `cmp` should print nothing and exit 0. In your own repository, commit the lock with the Source. If a lock already exists, keep it and obtain the release it names. Compare the two locks before installing. Stop if they differ or you can't verify the release.
+
+3. Run the installer from the repository root. `--from` points to the unpacked directory. The CLI reads the repository lock first, compares it with the release lock and checks the binary for your platform. It doesn't download a core or create a missing lock.
+
+    ```sh
+    check source install --from ../source-core-0.19.0
+    ```
+
+    With an empty cache the result is:
+
+    ```text
+    installed source-core 0.19.0 (8f621af068e5)
+    ```
+
+### Reusing the core offline
+
+Keep the same cache and lock. You can put the release directory away. From `examplia`, check the cached installation, test the files and expected answers, then build into a new directory:
+
+```sh
+check source install
+check source test
+check source build package
+```
+
+The first command prints `source-core 0.19.0 (8f621af068e5) is already installed`. The test builds a temporary package. The last command writes nine files under `package/` and reports this fingerprint of `source.json`:
+
+```text
+pin	sha256:4652423b41dd19ec7518c58aa098aef1dbf09752cf139d627b8fccea2094a216
+```
+
+> [!WARNING]
+> The build passes even though the reader can't read the 2023 PDF. Its bytes match the recorded digests. You can't cite an article from that edition on the strength of this build.
+
+For a script, use `check source build package-next --json` with a fresh destination. In CLI 0.4.0, read `warnings` even when `passed` is true. `packages` lists the paths and pins of built packages. For a single package, `pin` also appears at the top level. On failure, read `diagnostics` for the reason, the affected path when known and the recovery step.
+
+### Recovering from a failed installation
+
+| What happened | Safe next step |
+|---|---|
+| `Source.lock` is missing | Restore the committed lock from a trusted copy of this revision. For a new Source, follow [the first installation](#installing-the-core). Never invent a lock or change a digest to make it pass. |
+| The cache is empty or the binary differs | Use the verified matching release and a fresh cache. Pass the same `--cache` directory to `install --from`, `test` and `build`. Keep the suspect copy for inspection. |
+| The lock lacks your platform | Use a listed platform. The 0.19.0 binaries run on Linux x86_64 and Arm64. Don't add a line for another platform. |
+| An input differs from the retrieval record or publisher's digest | Keep the changed file separately. Restore the exact original bytes from a trusted copy for this revision and repeat `check source test`. If you can't verify the original, stop. Leave both digests intact. |
+| The output directory is occupied | Choose a new directory. Leave the existing package intact. |
+
+`check source update` changes which core you trust. Don't use it to repair a failed check.
+
+To compile the core at `8f621af` yourself, use Rust 1.88 or later and a C linker. If `examplia` is inside a Cargo workspace, repeat [the first step](#installing-the-core) in a new directory outside that workspace. From `examplia`, fetch the locked dependencies once while online. An empty Cargo cache lacks `toml`, even if the CLI has a core installed. The build runs offline. **Stop if the fetch or build fails.**
+
+```sh
+cargo fetch --locked --manifest-path rust/Cargo.toml &&
+cargo build --release --locked --offline --manifest-path rust/Cargo.toml
+```
 
 ## Starting from the template
 
-[The Source template](https://github.com/checkablelaw/source-template) holds the core and a small, complete Source for an invented law from an invented country. Open it on GitHub, choose 'Use this template' and clone your new repository. In its folder, build the core and give it a short name in this terminal:
+The remaining examples use a separate revision, `a3be14e`, with `facts.json` and `reader.conf`. Don't apply those edits to a `Source.toml` checkout. For this exercise on macOS or Linux, install Git, [Rust 1.88 or later and a C linker](https://doc.rust-lang.org/book/ch01-01-installation.html). The later examples also use `curl`, Perl and `shasum`.
+
+Start in a new, empty directory outside any Cargo workspace. **Stop if the build fails.** Only a successful build defines `core`. Keep the same terminal open to use that function in other directories.
 
 ```sh
-cargo build --release --locked --offline --manifest-path rust/Cargo.toml
-alias core="\"$PWD/rust/target/release/checkable-source\""
+git clone https://github.com/checkablelaw/source-template.git example-reader &&
+cd example-reader &&
+git checkout --quiet --detach a3be14eaa71f503477e12282522d4b8c1e8da11a &&
+cargo build --release --locked --offline --manifest-path rust/Cargo.toml &&
+{
+    reader_dir=$PWD
+    core() { "$reader_dir/rust/target/release/checkable-source" "$@"; }
+}
 ```
 
-The core has no dependencies and uses no network. Start with the check, to see what a Source without problems looks like:
+This revision needs no external crates. Run the check:
 
 ```sh
 core check-inputs
@@ -119,17 +211,20 @@ You now replace the example with your own law. You write these files:
 | `cases.json` | The right answers |
 | `outline.json` | Articles you state to be absent |
 
-Leave `rust/` as it is, unless you [write the reader in Rust](#writing-the-reader-in-code). Remove the example's files and outlines first:
+Leave `rust/` as it is, unless you [write the reader in Rust](#writing-the-reader-in-code). From `example-reader`, make a separate copy for your law. Remove the example's files and reset the outline only in that copy:
 
 ```sh
-rm -r inputs/EX-LANTERN
-echo '{}' > outline.json
+git clone --quiet . ../my-source && (
+    cd ../my-source &&
+    git rm -r -- inputs/EX-LANTERN &&
+    echo '{}' > outline.json
+)
 ```
 
-The check now reports `missing_file` for each file of the example, until you describe your own in `facts.json`. Also remove the lines that start with `second.` from `reader.conf` for now. Every command except `build-package` works without them.
+In `my-source`, the check now reports `missing_file` for each file of the example, until you describe your own in `facts.json`. Also remove the lines that start with `second.` from `reader.conf` for now. Every command except `build-package` works without them.
 
 > [!NOTE]
-> Later commands on this page that name `EX-LANTERN` use the template's example. Run those in a second, unchanged copy of the template.
+> Your terminal stays in `example-reader`. Run the later `EX-LANTERN` examples there. Make your own changes in `my-source`.
 
 ## Choosing how to write the reader
 
@@ -152,7 +247,14 @@ Put each law in its own folder under `inputs/`: the editions as the publisher se
 > [!WARNING]
 > Check that the publisher lets you redistribute the files before you make your repository public. Record what you found under `rights` in `facts.json`.
 
-Give each file a row in `inputs/RETRIEVAL.tsv` with its address, the time you retrieved it, its size (`wc -c <file>`) and its SHA-256 (`shasum -a 256 <file>`). Then rewrite `inputs/PROVENANCE.md` for your files and `CONTRIBUTORS.md` for your repository. In `NOTICE`, keep the lines about the code and replace the ones about the example.
+Give each file a row in `inputs/RETRIEVAL.tsv` with its address, the time you retrieved it, its size in bytes and its SHA-256. Try these commands in `example-reader` and compare both results with the recorded row:
+
+```sh
+wc -c inputs/EX-LANTERN/EX-LANTERN_2024-01-01.xml
+shasum -a 256 inputs/EX-LANTERN/EX-LANTERN_2024-01-01.xml
+```
+
+In `my-source`, rewrite `inputs/PROVENANCE.md` for your files and `CONTRIBUTORS.md` for your repository. In `NOTICE`, keep the lines about the code and replace the ones about the example.
 
 Your SHA-256 shows that a file hasn't changed since you retrieved it. To show that it's the file the publisher describes, you also need a digest from the publisher. Some publishers state one in their list of editions. The core compares it when it's a SHA-512.
 
@@ -243,7 +345,7 @@ other = title in act
 > [!WARNING]
 > `not read` in the output of `check-inputs` can also mean a mistake in your settings. Check that you only see it for files you know the reader can't read.
 
-To find out why a file isn't read, run `core read edition <file>`. It prints the reason and the byte where reading stopped. This is the template's 2024 edition with the `other` line removed from `reader.conf`. Byte 171 is where `<title>` starts:
+In `example-reader`, `core read edition inputs/EX-LANTERN/EX-LANTERN_2024-01-01.xml` prints the 2024 edition's articles and paragraphs. If you remove the `other` line from `reader.conf`, the same command prints the reason and the byte where reading stopped. Byte 171 is where `<title>` starts:
 
 ```text
 {"unreadable": {"reason": "unsupported_structure", "at": 171}}
@@ -251,17 +353,19 @@ To find out why a file isn't read, run `core read edition <file>`. It prints the
 
 ### Reading Book 6 of the Dutch Civil Code
 
-Settings are enough for a real law too. In an empty folder, get one edition of Book 6 and the BWB's manifest:
+Settings are enough for a real law too. From `example-reader`, make a new folder for Book 6 and download one edition and the BWB's manifest. Stop if any command fails:
 
 ```sh
-curl -fsS -o book6.xml https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0005289/2019-04-01_0/xml/BWBR0005289_2019-04-01_0.xml
+mkdir ../book6 &&
+cd ../book6 &&
+curl -fsS -o book6.xml https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0005289/2019-04-01_0/xml/BWBR0005289_2019-04-01_0.xml &&
 curl -fsS -o manifest.xml https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0005289/manifest.xml
 ```
 
 Describe both in a `reader.conf` in that folder:
 
 ```sh
-cat > reader.conf <<'CONF'
+(set -C; cat > reader.conf <<'CONF'
 format = bwb_xml
 root = toestand
 work = @bwb-id
@@ -292,6 +396,7 @@ second.no_law = meta-data kop
 
 article.looks_like = 9a | 9:9a
 CONF
+)
 ```
 
 `kop/nr` is the `<nr>` inside the article's heading, `<kop>`. An article without a number, such as a closing article called `Slotartikel`, falls back to `kop/label`.
@@ -301,11 +406,14 @@ There is no `edition` line, because settings can't read the edition this file st
 > [!WARNING]
 > Without an `edition` line, only the file's name and the manifest tie a file to its edition. The check refuses two swapped files by their digests. It passes them when the digests in the manifest, `facts.json` and `RETRIEVAL.tsv` are swapped too, and a lookup then answers from the wrong edition. A [reader in code](#writing-the-reader-in-code) that returns `2019-04-01_0` from the first tag makes the check refuse that as `file_names_another_edition`.
 
-Count the articles the core finds, and then the articles and paragraphs together:
+Count the articles the core finds, then the articles and paragraphs together. Return to `example-reader` for the next examples:
 
 ```sh
-core read edition book6.xml | grep -o '"paragraph": null' | wc -l
-core read edition book6.xml | grep -o '"path"' | wc -l
+edition=$(core read edition book6.xml) && {
+    printf '%s\n' "$edition" | grep -o '"paragraph": null' | wc -l
+    printf '%s\n' "$edition" | grep -o '"path"' | wc -l
+    cd "$reader_dir"
+}
 ```
 
 ```text
@@ -418,10 +526,10 @@ Annex
 Cups hold 7 ounces.
 ```
 
-This writes a `parts.sh` for it. In `reader.conf` you name it with `parts.program = sh parts.sh`:
+This writes `parts.sh` in a new folder for the tea example. To use it in a Source, put the script beside that Source's `reader.conf` and set `parts.program = sh parts.sh` there:
 
 ```sh
-cat > parts.sh <<'SH'
+mkdir ../tea && cat > ../tea/parts.sh <<'SH'
 #!/bin/sh
 # The SHA-256 is that of the file: article 1, then the annex.
 case $(shasum -a 256 | cut -c 1-64) in
@@ -475,11 +583,14 @@ For the file about tea, the outline looks like this:
 > [!WARNING]
 > Read the whole file yourself before you state an absence, annexes included. No command notices an annex that isn't in `inputs/`, even when the law refers to it.
 
-`mentions` accounts for each place where the article could still be. The annex about tea contains a 7, so article 7 could be there. You read it, then record its bytes, their SHA-256 and what they hold instead. This command gives the SHA-256, where `skip` is the start and `count` is the end minus the start:
+`mentions` accounts for each place where the article could still be. The annex about tea contains a 7, so article 7 could be there. You read it, then record its bytes, their SHA-256 and what they hold instead. This example sends the four lines straight to `dd` without writing a file. Skip the first 22 bytes and read the next 25 (47 minus 22):
 
 ```sh
-dd bs=1 skip=22 count=25 if=<file> 2>/dev/null | shasum -a 256
+printf '%s\n' 'Article 1' 'Tea is hot.' 'Annex' 'Cups hold 7 ounces.' |
+    dd bs=1 skip=22 count=25 | shasum -a 256
 ```
+
+Compare the digest with `sha256` in the outline above. It should match exactly. The final line break falls outside the 25 bytes.
 
 As long as a place is left without a mention, the answer stays `not_indexed` and `check-inputs` prints `absence not proven` with the bytes to read. Give every place its own reason, and don't quote a protected text in it. In a large law this can take hundreds of mentions.
 
@@ -527,10 +638,10 @@ These outcomes only concern the day in `--as-known-on`:
 
 ## Building the package
 
-Build the package in an empty folder outside your repository:
+From `example-reader`, build the package in a new folder outside the repository:
 
 ```sh
-mkdir ../my-package
+mkdir ../my-package &&
 core build-package ../my-package
 ```
 
@@ -576,3 +687,5 @@ To cite an article from your files, read [checking a citation](checking-a-citati
 ---
 
 Checked on 23 December 2026 with `checkablelaw/source-template` at commit `a3be14e`, Rust 1.100.1, on Debian 13, x86_64. Building the core and checking, looking up and packaging the example also ran with Rust 1.88.0, without a network or Python.
+
+On 27 December 2026 we tested the locked build with CLI 0.3.0 and the 0.4.0 candidate on Debian 13, x86_64. We started with empty CLI caches. With Rust 1.88.0 and separate empty Cargo caches, `a3be14e` built offline and `8f621af` needed the fetch first.
