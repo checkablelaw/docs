@@ -12,7 +12,7 @@
 - [Network use](#network-use)
 - [Next steps](#next-steps)
 
-Use `check` to check citations, registers and seals on macOS or Linux. [CLI 0.3.0](https://github.com/checkablelaw/cli/releases/tag/v0.3.0) checks the [passage, displayed text and dates](checking-a-citation.md#integrity-fidelity-and-validity) separately. There's no Windows binary.
+Use `check` to check citations, registers and seals on macOS or Linux. [CLI 0.4.0](https://github.com/checkablelaw/cli/releases/tag/v0.4.0) checks the [passage, displayed text and dates](checking-a-citation.md#integrity-fidelity-and-validity) separately. There's no Windows binary.
 
 ## What you need
 
@@ -60,8 +60,8 @@ The commands for your platform download the binary with the fingerprints the rel
 For a Mac with an M1 chip or later:
 
 ```sh
-bin=check-0.3.0-aarch64-apple-darwin
-release=https://github.com/checkablelaw/cli/releases/download/v0.3.0
+bin=check-0.4.0-aarch64-apple-darwin
+release=https://github.com/checkablelaw/cli/releases/download/v0.4.0
 curl -fLO "$release/$bin" -fLO "$release/SHA256SUMS"
 grep "  $bin\$" SHA256SUMS | sed 's/^sha256://' | shasum -a 256 -c -
 ```
@@ -71,8 +71,8 @@ grep "  $bin\$" SHA256SUMS | sed 's/^sha256://' | shasum -a 256 -c -
 For a Mac with an Intel processor:
 
 ```sh
-bin=check-0.3.0-x86_64-apple-darwin
-release=https://github.com/checkablelaw/cli/releases/download/v0.3.0
+bin=check-0.4.0-x86_64-apple-darwin
+release=https://github.com/checkablelaw/cli/releases/download/v0.4.0
 curl -fLO "$release/$bin" -fLO "$release/SHA256SUMS"
 grep "  $bin\$" SHA256SUMS | sed 's/^sha256://' | shasum -a 256 -c -
 ```
@@ -82,8 +82,8 @@ grep "  $bin\$" SHA256SUMS | sed 's/^sha256://' | shasum -a 256 -c -
 For a computer or server with a 64-bit Intel or AMD processor:
 
 ```sh
-bin=check-0.3.0-x86_64-unknown-linux-musl
-release=https://github.com/checkablelaw/cli/releases/download/v0.3.0
+bin=check-0.4.0-x86_64-unknown-linux-musl
+release=https://github.com/checkablelaw/cli/releases/download/v0.4.0
 curl -fLO "$release/$bin" -fLO "$release/SHA256SUMS"
 grep "  $bin\$" SHA256SUMS | sed 's/^sha256://' | sha256sum -c -
 ```
@@ -93,8 +93,8 @@ grep "  $bin\$" SHA256SUMS | sed 's/^sha256://' | sha256sum -c -
 For a computer or server with a 64-bit Arm processor:
 
 ```sh
-bin=check-0.3.0-aarch64-unknown-linux-musl
-release=https://github.com/checkablelaw/cli/releases/download/v0.3.0
+bin=check-0.4.0-aarch64-unknown-linux-musl
+release=https://github.com/checkablelaw/cli/releases/download/v0.4.0
 curl -fLO "$release/$bin" -fLO "$release/SHA256SUMS"
 grep "  $bin\$" SHA256SUMS | sed 's/^sha256://' | sha256sum -c -
 ```
@@ -111,7 +111,7 @@ check --version
 ```
 
 ```text
-check 0.3.0
+check 0.4.0
 ```
 
 You can use `check` in this terminal right away. To have it in every new one, add the `export` line to `~/.zshrc` on macOS or `~/.bashrc` on Ubuntu and Debian.
@@ -121,7 +121,7 @@ You can use `check` in this terminal right away. To have it in every new one, ad
 If you already use Rust, Cargo can build and install the same release. You need stable Rust 1.88 or later and a C compiler:
 
 ```sh
-cargo install --locked --git https://github.com/checkablelaw/cli --tag v0.3.0 checkable-cli
+cargo install --locked --git https://github.com/checkablelaw/cli --tag v0.4.0 checkable-cli
 ```
 
 ## Supported versions
@@ -133,7 +133,7 @@ check --supports
 ```
 
 ```text
-check 0.3.0
+check 0.4.0
   seal      Seal 1.0 (fingerprint, canonical JSON, statement)
   law       VLRS 0.1.0-beta.1, released, and VLRS 0.1.0-beta.2, the current draft
   register  VCRS 0.2.0-beta.2
@@ -158,3 +158,5 @@ With `check` installed, [run your first check](first-check.md).
 Checked on 22 December 2026 with Checkable CLI 0.1.0 on macOS 27 on Apple silicon and Ubuntu 24.04 on x86_64. The macOS file for Intel ran under Rosetta, and the Linux file for Arm in an emulator.
 
 On 27 December 2026 we verified all four SHA-256 digests for CLI 0.3.0. On Debian 13, x86_64, we ran the same 14 examples with the published Linux binary and the build from the Git tag. We ran `check --supports` with the Linux Arm binary under QEMU. The [release jobs](https://github.com/checkablelaw/cli/actions/runs/52137394808) ran the Mac binaries.
+
+On 28 December 2026 we verified all four SHA-256 digests for CLI 0.4.0, and ran `check --version` and `check --supports` with the published Linux binary for x86_64.
