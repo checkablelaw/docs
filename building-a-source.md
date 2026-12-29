@@ -68,7 +68,7 @@ source-core 0.19.0 reads no datasets, so `init` starts no Source on it.
 
 This is the older route: a Source from the template, without datasets, on source-core 0.19.0. CLI 0.3.0 and 0.4.0 take only this route. The rest of this page follows it.
 
-On Linux, you can build Examplia, an invented law, without installing Rust. You need [Checkable CLI](installation.md), Git, `curl`, `sha256sum`, `tar` and `cmp`. The installation page gives the 0.3.0 download. Both 0.3.0 and 0.4.0 can build this example. In 0.4.0, run `check docs building-a-source` to read this guide offline.
+On Linux, you can build Examplia, an invented law, without installing Rust. You need [Checkable CLI](installation.md), Git, `curl`, `sha256sum`, `tar` and `cmp`. The installation page gives the 0.4.0 download. Both 0.3.0 and 0.4.0 can build this example. In 0.4.0, run `check docs building-a-source` to read this guide offline.
 
 Use a Source you trust. Its reader can run programs with your permissions. `Source.toml` describes the Source. `Source.lock` pins the core that reads it. The lock identifies the binary by its fingerprint. It can't tell you who approved it.
 
