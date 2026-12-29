@@ -56,6 +56,12 @@ check source build
 
 Give `--from` only a release folder you trust. `check` tests that the folder agrees with itself: the binary has the SHA-256 in its `Source.lock`, and `source-check.toml` names the SHA-256 of that lock. A lock hash that matches doesn't show where the commit of the Source check workflow in `source-check.toml` comes from, because whoever made the folder wrote both. `check` compares that commit with one it holds only for 0.19.0, 0.20.0-datasets.4 and 0.20.0-article-span.2.
 
+The name that `init` takes from the folder holds only lowercase ASCII letters, digits and `-`. In a folder whose name has a character outside ASCII, such as `Één`, `init` takes no name from it: it stops with exit code 2 and writes nothing, because leaving those letters out would name the dataset `n`. Give the name yourself there:
+
+```sh
+check source init een
+```
+
 source-core 0.19.0 reads no datasets, so `init` starts no Source on it.
 
 ## Building with a locked core
