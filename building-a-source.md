@@ -56,11 +56,21 @@ check source build
 
 Give `--from` only a release folder you trust. `check` tests that the folder agrees with itself: the binary has the SHA-256 in its `Source.lock`, and `source-check.toml` names the SHA-256 of that lock. A lock hash that matches doesn't show where the commit of the Source check workflow in `source-check.toml` comes from, because whoever made the folder wrote both. `check` compares that commit with one it holds only for 0.19.0, 0.20.0-datasets.4 and 0.20.0-article-span.2.
 
-The name that `init` takes from the folder holds only lowercase ASCII letters, digits and `-`. In a folder whose name has a character outside ASCII, such as `Één`, `init` takes no name from it: it stops with exit code 2 and writes nothing, because leaving those letters out would name the dataset `n`. Give the name yourself there:
+`Één` isn't a dataset name, and `een`, in lowercase ASCII letters, is. In a folder named `Één`, give the name yourself. With the pre-release CLI 0.5.0-datasets.2 and the unpacked release in `../release`:
 
 ```sh
-check source init een
+check source init een --from ../release
 ```
+
+It prints the 14 files it writes and the test of the dataset `een`, then these lines and a warning that the example's PDF edition isn't read:
+
+```text
+passed with source-core 0.20.0-article-span.2 (0fc2159b4f9d): the files, and every expected answer
+This dataset is invented. Replace the example and its rights evidence before sharing.
+Git ignores originals/. Keep downloaded files out of Git.
+```
+
+That pre-release writes no Source check workflow: [GitHub Actions](github-actions.md) says how to add it. The stable CLI 0.4.0 has no `check source init`.
 
 source-core 0.19.0 reads no datasets, so `init` starts no Source on it.
 
@@ -715,3 +725,5 @@ To cite an article from your files, read [checking a citation](checking-a-citati
 Checked on 23 December 2026 with `checkablelaw/source-template` at commit `a3be14e`, Rust 1.100.1, on Debian 13, x86_64. Building the core and checking, looking up and packaging the example also ran with Rust 1.88.0, without a network or Python.
 
 On 27 December 2026 we tested the locked build with CLI 0.3.0 and the 0.4.0 candidate on Debian 13, x86_64. We started with empty CLI caches. With Rust 1.88.0 and separate empty Cargo caches, `a3be14e` built offline and `8f621af` needed the fetch first.
+
+On 29 December 2026 we ran `check source init een --from ../release` in a folder named `Één` with the published CLI 0.5.0-datasets.2 and source-core 0.20.0-article-span.2 on Debian 13, x86_64. With CLI 0.4.0, `check source init een` stopped with exit code 2.
