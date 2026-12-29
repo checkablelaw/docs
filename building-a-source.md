@@ -54,6 +54,8 @@ check source build
 
 `init` downloads [source-core 0.20.0-article-span.2](https://github.com/checkablelaw/source-template/releases/tag/v0.20.0-article-span.2) and keeps it only when it has the SHA-256 that this release's `Source.lock` names. It names the dataset after the folder, writes an invented law with its tests and [the Source check workflow](github-actions.md), and tests them. `check source install` gets the core in a clone, and `check source update` moves a Source to the release that `check` takes by default. With 0.5.0-datasets.2, or offline, unpack the release yourself and run `check source init examplia --from ../release`: then `check` downloads nothing.
 
+Give `--from` only a release folder you trust. `check` tests that the folder agrees with itself: the binary has the SHA-256 in its `Source.lock`, and `source-check.toml` names the SHA-256 of that lock. A lock hash that matches doesn't show where the commit of the Source check workflow in `source-check.toml` comes from, because whoever made the folder wrote both. `check` compares that commit with one it holds only for 0.19.0, 0.20.0-datasets.4 and 0.20.0-article-span.2.
+
 source-core 0.19.0 reads no datasets, so `init` starts no Source on it.
 
 ## Building with a locked core
