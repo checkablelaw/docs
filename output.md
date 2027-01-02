@@ -48,7 +48,20 @@ the citation matches
 ```
 
 > [!WARNING]
-> `check law` also exits with 1 when it can't find the publisher's file. The citation may be fine. If the problem says `is not in the cache`, make sure the address it names is the publisher's, add `--fetch` and check again.
+> Without `--source`, `check law` also exits with 1 when it can't get the publisher's file, because the cache lacks it or the download failed. The citation may be fine. If the problem says `is not in the cache`, make sure the address it names is the publisher's, add `--fetch` and check again.
+>
+> With or without `--source`, CLI 0.4.0 also exits with 1 when the cache or the Source holds the file but the citation has no `publisher_url`. The schema allows leaving it out. If the problem says `no source and no publisher_url names the document`, add the publisher's address and check again.
+
+For a single citation, the same problem can give a different code with `--source`:
+
+| Problem | Without `--source` | With `--source` |
+|---|---|---|
+| The file isn't valid JSON | 1 | 2 |
+| The citation doesn't follow the schema | 1, or 2 if `fingerprint`, `span` or `regulation` is missing | 2 |
+| The publisher's file isn't in the cache, or the Source doesn't hold the edition | 1 | 3 if nothing fails |
+| The passage is within bounds but has no `span.fingerprint` | 0 if nothing fails | 3 if nothing fails |
+
+With `--source`, `check` also exits with 2 when a package file it needs is missing or differs from `source.json`.
 
 Code 0 covers what was checked. Read both `note` and `skip` lines, even with `passed: true` and `not_checkable: 0`. For example, [checking a seal](checking-a-seal.md#checking-the-statement) can pass without checking the data or the time proof.
 
@@ -67,7 +80,7 @@ This is the same object, laid out for reading, with the two passing lines left o
 
 ```json
 {
-  "tool": "check 0.3.0",
+  "tool": "check 0.4.0",
   "kind": "a test vector",
   "passed": false,
   "failures": 1,
@@ -98,7 +111,7 @@ the span of sha256:c0c5433f5c4ca92aeee2faca17d1cfdef3597d8ec7ec1036b7b03971321af
 
 ### Reading a citation result
 
-For one citation in CLI 0.3.0, read `checks` as well as `lines`. A quotation can lose a word while every line in `lines` still says `ok`. Use the files from [article 20](checking-a-citation.md#changing-one-claim) to see which claim failed:
+From CLI 0.3.0, read `checks` as well as `lines` for a single citation. A quotation can lose a word while every line in `lines` still says `ok`. Use the files from [article 20](checking-a-citation.md#changing-one-claim) to see which claim failed:
 
 ```sh
 code=0
@@ -122,6 +135,7 @@ Each claim has a `status` (`confirmed`, `contradicted` or `insufficient_evidence
 | `source` | The fingerprint of `source.json` for the package used. A pin identifies the file, not its author |
 | `checks.validity` | `article`, `paragraph`, `unit_status`, `as_of`, `as_known_on` and `edition` when the evidence allows. For a whole article, `whole_article` means the citation names no separate paragraph |
 | `checks.fidelity` | `bwb-lids-v1` when you supply `--text` |
+| `diagnostics` | From CLI 0.4.0, without `--source`: what went wrong with the publisher's file. The `reason` is `document_not_cached`, `publisher_document_mismatch` or `cached_document_mismatch`. A failed download has no entry |
 
 `passed` describes the command as a whole. `failures` counts failed lines and contradictions in Validity and Fidelity. `not_checkable` counts skipped lines and claims with insufficient evidence. A wrong Source pin gives exit 2 and only an `error` in JSON.
 
@@ -167,3 +181,5 @@ Checked on 22 December 2026 with Checkable CLI 0.1.0, `checkablelaw/vlrs` at com
 On 27 December 2026 we reproduced the register counts with VCRS `5633573` and ran the missing file and unknown option examples for `check register` with CLI 0.1.0 (`49dd71f`) on Debian 13, x86_64. We compared the broken vector at VLRS `4a7c90a` with the 0.2.0 candidate (`d08f6a6`).
 
 We checked the single citation results and all four exit codes with the published CLI 0.3.0 (`190a6a8`) on Debian 13, x86_64, on 27 December 2026.
+
+On 2 January 2027 we ran each row of the table and a citation without `publisher_url`, all with and without `--source`. We also ran a wrong pin, missing and altered package files, failed downloads, the three `diagnostics` reasons and a quotation that lost a word. We used made-up citations and packages with CLI 0.4.0 (`044f879`), built from the Git tag with Rust 1.88.0, and with the published binary, on Debian 13, x86_64. CLI 0.3.0 gave the same exit codes and no `diagnostics`. With both 0.4.0 binaries we also ran the broken vector at VLRS `e59ef27`. We didn't run the article 20 example again.
